@@ -27,7 +27,7 @@ h2{font-size:20px;margin:28px 0 8px;font-weight:700}
 .pair{display:inline-flex;align-items:center;gap:6px}
 .pair input[type=range]{width:140px}
 .seg{display:inline-flex;flex-wrap:wrap;gap:2px;background:var(--soft);border-radius:12px;padding:3px}
-.seg button{border:0;background:transparent;font:inherit;font-size:17px;min-height:42px;min-width:44px;padding:6px 12px;border-radius:9px;cursor:pointer;color:var(--muted)}
+.seg button{border:0;background:transparent;font:inherit;font-size:17px;min-height:44px;min-width:44px;padding:6px 12px;border-radius:9px;cursor:pointer;color:var(--muted)}
 .seg button[aria-pressed="true"]{background:#fff;color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .btn{font:inherit;font-size:17px;min-height:44px;padding:6px 16px;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;color:var(--ink)}
 .btn.primary{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:600}
@@ -134,10 +134,33 @@ details.panel summary{min-height:44px}
 <canvas id="rtGraph" width="640" height="320" style="max-width:760px" aria-label="溫度計讀數與時間"></canvas>
 <p class="note">一杯約 90℃ 的熱水放在室溫下，溫度計原本是 25℃。酒精溫度計最小刻度 1℃（估讀到 0.5℃），電子溫度計顯示到 0.1℃。反應快慢是一般值，實際依溫度計粗細、液體有沒有攪動而不同。</p>
 
-<h2>攝氏與華氏</h2>
-<div class="bar"><div class="grp"><span class="lab">溫度</span><input type="range" id="scaleT" min="-40" max="110" step="1" value="25" style="width:260px"><b id="scaleV"></b></div></div>
-<canvas id="scale" width="640" height="300" style="max-width:760px" aria-label="攝氏與華氏溫標對照"></canvas>
-<p class="note">同一個溫度，用兩種溫標表示時數字不同。攝氏以水結冰到沸騰分成 100 等分，華氏同一段分成 180 等分。</p>
+<h2>溫標換算：內插法與直線</h2>
+<div class="bar">
+  <div class="grp"><span class="lab">步驟</span><div class="seg" id="tsStep"><button data-v="1" aria-pressed="true">① 兩個定點</button><button data-v="2">② 按比例內插</button><button data-v="3">③ 畫成直線</button></div></div>
+</div>
+<div class="bar">
+  <div class="grp"><span class="lab">換成</span><div class="seg" id="tsTo"><button data-v="F" aria-pressed="true">華氏 ℉</button><button data-v="K" class="advonly" hidden>克氏 K</button><button data-v="U" class="advonly" hidden>自製溫度計 cm</button></div></div>
+  <span class="pair"><span class="lab">攝氏</span><input type="range" id="tsC" min="-40" max="110" step="1" value="25"><b id="tsCv"></b></span>
+</div>
+<div class="bar" id="tsUctl" hidden>
+  <span class="pair"><span class="lab">0℃ 時液面</span><input type="number" id="tsU0" value="3" step="0.5" inputmode="decimal" style="width:90px;font:inherit;font-size:18px;min-height:44px;padding:4px 8px;border:1px solid var(--line);border-radius:10px">cm</span>
+  <span class="pair"><span class="lab">100℃ 時液面</span><input type="number" id="tsU1" value="13" step="0.5" inputmode="decimal" style="width:90px;font:inherit;font-size:18px;min-height:44px;padding:4px 8px;border:1px solid var(--line);border-radius:10px">cm</span>
+</div>
+<div class="stage">
+  <div><canvas id="tsLad" width="440" height="400" style="max-width:440px" aria-label="兩支溫度計的刻度對照"></canvas></div>
+  <div>
+    <div class="panel" id="tsExp"></div>
+    <canvas id="tsGr" width="640" height="320" aria-label="攝氏與另一溫標的直線關係" hidden></canvas>
+  </div>
+</div>
+<div class="bar">
+  <button class="btn" id="tsQ">出一題</button>
+  <span id="tsQtxt"></span>
+  <input type="number" id="tsA" step="0.1" inputmode="decimal" aria-label="答案" style="width:110px;font:inherit;font-size:18px;min-height:44px;padding:4px 8px;border:1px solid var(--line);border-radius:10px" hidden>
+  <button class="btn" id="tsChk" hidden>檢查</button>
+</div>
+<div class="panel" id="tsFb" hidden></div>
+<p class="note">兩種溫標都以 1 大氣壓下水的結冰與沸騰為定點。攝氏把這段分成 100 等分，華氏分成 180 等分，所以同一個溫度在兩支溫度計上「走了相同比例的路」。</p>
 </section>
 <section class="sec" id="s2" role="tabpanel" hidden>
 <div class="bar"><div class="seg sub" data-subfor="s2"><button data-v="s2a" aria-pressed="true">水溫上升</button><button data-v="s2b" aria-pressed="false">熱平衡</button></div></div>
@@ -189,7 +212,7 @@ details.panel summary{min-height:44px}
 <div class="subpanel" id="s2b" hidden>
 <div class="bar">
   <div class="grp"><span class="lab">情境</span>
-    <div class="seg" id="mode"><button data-v="mix" aria-pressed="true">熱水加室溫水</button><button data-v="coffee">熱咖啡與冰咖啡</button></div>
+    <div class="seg" id="mode"><button data-v="mix" aria-pressed="true">熱水加室溫水</button><button data-v="coffee">熱咖啡與冰咖啡</button><button data-v="metal">金屬塊放進水</button></div>
   </div>
 </div>
 <div id="cupCtl">
@@ -201,6 +224,23 @@ details.panel summary{min-height:44px}
   <div class="grp"><span class="lab">倒進</span><div class="seg" id="cup"><button data-v="foam">保麗龍杯</button><button data-v="glass" aria-pressed="true">玻璃燒杯</button><button data-v="mug">陶瓷馬克杯</button></div></div>
   <label class="grp"><span class="lab">我的預測</span><input id="pred" type="number" inputmode="decimal" step="0.1" style="width:100px;font:inherit;font-size:18px;min-height:44px;padding:4px 8px;border:1px solid var(--line);border-radius:10px">℃</label>
 </div>
+</div>
+<div id="metalCtl" hidden>
+<div class="bar">
+  <div class="grp"><span class="lab">金屬（比熱，卡／公克·℃）</span>
+    <div class="seg" id="mat"><button data-v="al" aria-pressed="true">鋁 0.217</button><button data-v="fe">鐵 0.113</button><button data-v="cu">銅 0.093</button></div>
+  </div>
+  <button class="btn" id="quizBtn">出一題</button>
+</div>
+<div class="bar">
+  <div class="grp"><b style="color:#d9480f">金屬塊</b><span class="pair"><span class="lab">質量</span><input type="range" id="mM" min="50" max="400" step="10" value="150"><b id="mMv"></b></span><span class="pair"><span class="lab">初溫</span><input type="range" id="tM" min="60" max="240" step="10" value="120"><b id="tMv"></b></span></div>
+  <div class="grp"><b style="color:#1c7ed6">水（比熱 1.0）</b><span class="pair"><span class="lab">質量</span><input type="range" id="mW" min="50" max="300" step="10" value="100"><b id="mWv"></b></span><span class="pair"><span class="lab">初溫</span><input type="range" id="tW" min="15" max="35" step="5" value="25"><b id="tWv"></b></span></div>
+</div>
+<div class="bar">
+  <label class="grp"><span class="lab">我的預測</span><input id="mPred" type="number" inputmode="decimal" step="0.1" style="width:110px;font:inherit;font-size:18px;min-height:44px;padding:4px 8px;border:1px solid var(--line);border-radius:10px">℃</label>
+  <button class="btn" id="mChk">檢查</button>
+</div>
+<div class="panel" id="mFb" hidden></div>
 </div>
 <div class="bar">
   <button class="btn primary" id="go">開始</button>
@@ -456,9 +496,9 @@ function fit(o) {
 }
 const FONT = 'system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif';
 const gH = w => w < 520 ? 280 : 340;
-const sc = setup($('#scene'), true), gr = setup($('#graph'), false, gH), cu = setup($('#curve'), false, gH), ss = setup($('#scale'), false, () => 280);
+const sc = setup($('#scene'), true), gr = setup($('#graph'), false, gH), cu = setup($('#curve'), false, gH);
 let rsz = 0;
-window.addEventListener('resize', () => { clearTimeout(rsz); rsz = setTimeout(() => { [gr, cu, ss].forEach(fit); drawScale(); }, 120); });
+window.addEventListener('resize', () => { clearTimeout(rsz); rsz = setTimeout(() => { [gr, cu].forEach(fit); }, 120); });
 
 function liqColor() { return S.liq === 'water' ? '#1c7ed6' : '#e8590c'; }
 function liqFill() { return S.liq === 'water' ? 'rgba(28,126,214,.35)' : 'rgba(232,89,12,.32)'; }
@@ -621,30 +661,6 @@ function drawCurve() {
   if (!hidden) { c.fillStyle = '#2b8a3e'; c.beginPath(); c.arc(X(Tb), Y(v), 6, 0, 7); c.fill(); }
 }
 
-/* ---------- 溫標 ---------- */
-function drawScale() {
-  const { c, W, H } = ss; c.clearRect(0, 0, W, H);
-  const T = +$('#scaleT').value, F = T * 9 / 5 + 32;
-  $('#scaleV').textContent = `${T}℃ ＝ ${F.toFixed(F % 1 ? 1 : 0)}℉`;
-  const x0 = 44, x1 = W - 26, yC = 100, yF = 170;
-  const X = t => x0 + (t + 40) / 150 * (x1 - x0);
-  c.strokeStyle = '#495057'; c.lineWidth = 2;
-  c.beginPath(); c.moveTo(x0, yC); c.lineTo(x1, yC); c.moveTo(x0, yF); c.lineTo(x1, yF); c.stroke();
-  c.font = `16px ${FONT}`; c.fillStyle = '#343a40'; c.textAlign = 'center';
-  const st = W < 560 ? 20 : 10;
-  for (let t = -40; t <= 110; t += st) { c.beginPath(); c.moveTo(X(t), yC); c.lineTo(X(t), yC - 10); c.stroke(); c.textBaseline = 'bottom'; c.fillText(t, X(t), yC - 12); }
-  for (let f = -40; f <= 230; f += st * 2) { const t = (f - 32) * 5 / 9; c.beginPath(); c.moveTo(X(t), yF); c.lineTo(X(t), yF + 10); c.stroke(); c.textBaseline = 'top'; c.fillText(f, X(t), yF + 12); }
-  c.font = `bold 17px ${FONT}`; c.textAlign = 'left'; c.textBaseline = 'middle';
-  c.fillText('℃', 8, yC); c.fillText('℉', 8, yF);
-  const refs = [[0, '水結冰'], [37, '體溫'], [100, '水沸騰']];
-  c.font = `16px ${FONT}`; c.textAlign = 'center';
-  refs.forEach(([t, s]) => { c.fillStyle = '#1864ab'; c.beginPath(); c.arc(X(t), (yC + yF) / 2, 4, 0, 7); c.fill(); c.textBaseline = 'top'; c.fillText(s, X(t), 236); c.strokeStyle = 'rgba(24,100,171,.35)'; c.beginPath(); c.moveTo(X(t), yC); c.lineTo(X(t), 232); c.stroke(); c.strokeStyle = '#495057'; });
-  c.strokeStyle = '#d9480f'; c.lineWidth = 4; c.beginPath(); c.moveTo(X(T), yC - 40); c.lineTo(X(T), yF + 40); c.stroke();
-  c.fillStyle = '#d9480f'; c.font = `bold 17px ${FONT}`; c.textBaseline = 'bottom'; c.fillText(`${T}℃`, Math.min(Math.max(X(T), 40), W - 40), yC - 42);
-  c.textBaseline = 'top'; c.fillText(`${F.toFixed(F % 1 ? 1 : 0)}℉`, Math.min(Math.max(X(T), 40), W - 40), yF + 42);
-  c.textAlign = 'left';
-}
-
 /* ---------- 介面 ---------- */
 function seg(id, key, cb) {
   const el = $(id);
@@ -673,7 +689,6 @@ $('#mark').addEventListener('click', () => {
 });
 $('#reveal').addEventListener('click', () => { S.revealed = true; const a = $('#unkAns'); a.hidden = false; a.textContent = `水溫是 ${S.unk}℃`; });
 $('#customT').addEventListener('input', e => { S.custom = +e.target.value; $('#customV').textContent = S.custom + '℃'; });
-$('#scaleT').addEventListener('input', drawScale);
 function applyAdv() {
   ADV.checked = S.adv;
   ROOT.querySelectorAll('.advonly').forEach(el => { if (el.id !== 'customGrp') el.hidden = !S.adv; });
@@ -695,7 +710,7 @@ function frame(now) {
   drawScene(); drawGraph(); if (S.adv) drawCurve();
   requestAnimationFrame(frame);
 }
-drawScale();
+
 requestAnimationFrame(frame);
 })();
 
@@ -959,46 +974,97 @@ function axes(c, W, H, x0, x1, y0, y1, xl, yl, P) {
 const ROOM = 25;
 // 混合用的杯子：水當量（g，相當於多少公克水的熱容量）與杯壁跟上水溫的時間常數（秒）
 const CUPS = { foam: { n: '保麗龍杯', eq: 2, tau: 2 }, glass: { n: '玻璃燒杯', eq: 22, tau: 8 }, mug: { n: '陶瓷馬克杯', eq: 60, tau: 20 } };
+const METALS = {
+  al: { n: '鋁', s: 0.217, col: '#868e96' },
+  fe: { n: '鐵', s: 0.113, col: '#495057' },
+  cu: { n: '銅', s: 0.093, col: '#c25e00' }
+};
+const TAU_MW = 10;       // 金屬塊與水熱交換的時間常數（秒，理想模型）
 const K_MIX_AIR = 0.14;  // 混合後整杯散熱到空氣：卡／(秒·℃)（約每分鐘 3.5% 的溫差）
 const K_COFFEE = 0.15;   // 一杯咖啡和空氣之間：卡／(秒·℃)
 const COFFEE_M = 250;
-const COL = { h: '#e03131', c: '#1c7ed6', air: '#868e96', mix: '#7048e8' };
+const COL = { h: '#e03131', c: '#1c7ed6', air: '#868e96', mix: '#7048e8', metal: '#d9480f' };
 const TAU_TH = 5; // 溫度計從室溫開始升溫的時間常數（秒）
-const S = { mode: 'mix', run: false, t: 0, speed: 1, mH: 200, mC: 40, tH: 90, tC: 25, cup: 'glass', Tm: 0, Tcup: ROOM, Tth: ROOM, Th: 80, Tc: 5, peak: 0, hist: [], pred: null, showIdeal: false, adv: store.get('adv', false) };
+const S = {
+  mode: 'mix', run: false, t: 0, speed: 1,
+  mH: 200, mC: 40, tH: 90, tC: 25, cup: 'glass', Tm: 0, Tcup: ROOM, Tth: ROOM, Th: 80, Tc: 5, peak: 0, hist: [], pred: null, showIdeal: false,
+  mat: 'al', mM: 150, tM: 120, mW: 100, tW: 25, Tm_m: 120, Tw_m: 25, mPred: null, mWrong: 0, mRevealed: false,
+  adv: store.get('adv', false)
+};
 const ideal = () => (S.mH * S.tH + S.mC * S.tC) / (S.mH + S.mC);
+const metalIdeal = () => {
+  const cM = S.mM * METALS[S.mat].s, cW = S.mW * 1.0;
+  return (cM * S.tM + cW * S.tW) / (cM + cW);
+};
+const metalBoils = () => metalIdeal() >= 100;
+
+function updateMetalNote() {
+  if (S.mode !== 'metal') return;
+  const fb = $('#mFb');
+  if (metalBoils()) {
+    fb.hidden = false;
+    fb.innerHTML = `此組合的理想平衡溫度約 <b>${metalIdeal().toFixed(1)}℃</b>（已達或超過水的沸點 100℃），實際上水會沸騰汽化吸熱，超出單純熱平衡公式的適用範圍。請調小金屬質量／初溫或增加水量。`;
+    $('#go').disabled = true;
+  } else {
+    $('#go').disabled = false;
+  }
+}
 
 function reset() {
   S.run = false; S.t = 0; S.hist = []; S.showIdeal = false;
+  $('#go').disabled = false;
   if (S.mode === 'mix') { S.Tm = ideal(); S.Tcup = ROOM; S.Tth = ROOM; S.peak = -1; S.hist.push([0, S.Tth, S.Tcup]); }
-  else { S.Th = 80; S.Tc = 5; S.hist.push([0, S.Th, S.Tc]); }
-  $('#go').textContent = S.mode === 'mix' ? '倒在一起，開始量' : '開始';
+  else if (S.mode === 'coffee') { S.Th = 80; S.Tc = 5; S.hist.push([0, S.Th, S.Tc]); }
+  else { S.Tm_m = S.tM; S.Tw_m = S.tW; S.hist.push([0, S.Tm_m, S.Tw_m]); }
+  $('#go').textContent = S.mode === 'mix' ? '倒在一起，開始量' : S.mode === 'metal' ? '放進去' : '開始';
   $('#idealBtn').hidden = true; $('#idealAns').hidden = true;
+  updateMetalNote();
 }
 function flows() {
   if (S.mode === 'mix') {
     const c = CUPS[S.cup];
     return { cup: c.eq / c.tau * (S.Tm - S.Tcup), air: K_MIX_AIR * (S.Tm - ROOM) };
   }
+  if (S.mode === 'metal') {
+    const cM = S.mM * METALS[S.mat].s, cW = S.mW * 1.0;
+    const k = 1 / (TAU_MW * (1 / cM + 1 / cW));
+    return { mw: k * (S.Tm_m - S.Tw_m) };
+  }
   return { ha: K_COFFEE * (S.Th - ROOM), ca: K_COFFEE * (S.Tc - ROOM) };
 }
 function step(dt) {
   const n = Math.ceil(dt / 0.05), h = dt / n;
   for (let i = 0; i < n; i++) {
-    const f = flows();
     if (S.mode === 'mix') {
-      const m = S.mH + S.mC, c = CUPS[S.cup];
+      const f = flows(), m = S.mH + S.mC, c = CUPS[S.cup];
       S.Tm -= (f.cup + f.air) * h / m;
       S.Tcup += f.cup * h / c.eq;
       S.Tth += (S.Tm - S.Tth) * h / TAU_TH;
-    } else { S.Th -= f.ha * h / COFFEE_M; S.Tc -= f.ca * h / COFFEE_M; }
+    } else if (S.mode === 'metal') {
+      const Teq = metalIdeal(), dec = Math.exp(-h / TAU_MW);
+      S.Tm_m = Teq + (S.Tm_m - Teq) * dec;
+      S.Tw_m = Teq + (S.Tw_m - Teq) * dec;
+    } else {
+      const f = flows();
+      S.Th -= f.ha * h / COFFEE_M; S.Tc -= f.ca * h / COFFEE_M;
+    }
     S.t += h;
   }
   if (S.mode === 'mix') S.peak = Math.max(S.peak, Math.round(S.Tth * 10) / 10);
   const lastT = S.hist.length ? S.hist[S.hist.length - 1][0] : -1;
-  if (S.t - lastT >= tEnd() / 400) S.hist.push([S.t, S.mode === 'mix' ? S.Tth : S.Th, S.mode === 'mix' ? S.Tcup : S.Tc]);
-  if (S.t >= tEnd()) { S.run = false; $('#go').textContent = '已結束'; if (S.mode === 'mix') $('#idealBtn').hidden = false; calc(); }
+  if (S.t - lastT >= tEnd() / 400) {
+    S.hist.push(S.mode === 'mix' ? [S.t, S.Tth, S.Tcup] : S.mode === 'metal' ? [S.t, S.Tm_m, S.Tw_m] : [S.t, S.Th, S.Tc]);
+  }
+  if (S.t >= tEnd()) {
+    S.t = tEnd();
+    if (S.mode === 'metal') { const Teq = metalIdeal(); S.Tm_m = Teq; S.Tw_m = Teq; S.hist.push([S.t, Teq, Teq]); }
+    S.run = false;
+    $('#go').textContent = S.mode === 'metal' ? '已達熱平衡' : '已結束';
+    if (S.mode === 'mix') $('#idealBtn').hidden = false;
+    calc();
+  }
 }
-function tEnd() { return S.mode === 'mix' ? 120 : 7200; }
+function tEnd() { return S.mode === 'mix' ? 120 : S.mode === 'metal' ? 90 : 7200; }
 
 /* ---------- 畫面 ---------- */
 const sc = setup($('#scene'), true);
@@ -1037,6 +1103,49 @@ function drawScene() {
     const w = aw(f.cup * 0.6);
     for (const y of [lvl + 40, bot - 40]) { arrow(c, x0 + 40, y, x0 - 6, y, w, '#f08c00'); arrow(c, x1 - 40, y, x1 + 6, y, w, '#f08c00'); }
     arrow(c, (x0 + x1) / 2, lvl - 6, (x0 + x1) / 2, lvl - 50, aw(f.air * 2), '#f08c00');
+  } else if (S.mode === 'metal') {
+    const m = METALS[S.mat], cx = W / 2, x0 = 96, x1 = 344, top = 148, bot = 336;
+    const drop = S.t > 0 ? Math.min(1, S.t / 1.2) : 0;
+    const side = 46 + 22 * Math.cbrt(S.mM / 400);
+    const wh = 46 + (bot - top - 62) * (S.mW / 300) + drop * (side * 0.22);
+    const lvl = Math.max(top + 12, bot - wh);
+    // 理想模型標示
+    label(c, '理想模型：不計容器吸熱與散熱', cx, 22, '#5f6b76', 16);
+    // 水
+    c.fillStyle = tint(S.Tw_m); c.fillRect(x0, lvl, x1 - x0, bot - lvl);
+    // 金屬塊（放入前懸於上方，放入後沉至杯底）
+    const yStart = 58, yEnd = bot - side - 4;
+    const by = yStart + (yEnd - yStart) * drop;
+    if (drop < 1) {
+      c.strokeStyle = '#adb5bd'; c.lineWidth = 2; c.setLineDash([4, 4]);
+      c.beginPath(); c.moveTo(cx, 38); c.lineTo(cx, by); c.stroke(); c.setLineDash([]);
+    }
+    const hot = Math.max(0, Math.min(1, (S.Tm_m - 25) / 180));
+    const bw = side + 32;
+    c.fillStyle = m.col; c.fillRect(cx - bw / 2, by, bw, side);
+    c.fillStyle = `rgba(255,90,0,${hot * 0.55})`; c.fillRect(cx - bw / 2, by, bw, side);
+    c.strokeStyle = '#212529'; c.lineWidth = 2; c.strokeRect(cx - bw / 2, by, bw, side);
+    label(c, `${m.n} ${S.mM} g`, cx, by + side * 0.34, '#fff', 16);
+    label(c, `${S.Tm_m.toFixed(1)}℃`, cx, by + side * 0.72, '#fff', 18);
+    // 熱量流動箭頭（金屬 → 水）
+    if (drop >= 0.8 && Math.abs(S.Tm_m - S.Tw_m) > 0.3) {
+      const w = Math.min(10, Math.max(1.2, (S.Tm_m - S.Tw_m) * 0.09));
+      const bx0 = cx - bw / 2 - 4, bx1 = cx + bw / 2 + 4, bcy = by + side / 2;
+      arrow(c, bx0, bcy, bx0 - 34, bcy, w, '#f08c00');
+      arrow(c, bx1, bcy, bx1 + 34, bcy, w, '#f08c00');
+      if (by - lvl > 42) arrow(c, cx, by - 4, cx, by - 34, w, '#f08c00');
+    }
+    // 杯壁
+    c.strokeStyle = '#495057'; c.lineWidth = 3;
+    c.beginPath(); c.moveTo(x0, top); c.lineTo(x0, bot); c.lineTo(x1, bot); c.lineTo(x1, top); c.stroke();
+    // 水溫標示（避開金屬塊重疊）
+    const wy = drop <= 0.5 ? (lvl + bot) / 2 : (by - lvl >= 42 ? (lvl + by) / 2 : lvl - 18);
+    label(c, `水 ${S.mW} g｜${S.Tw_m.toFixed(1)}℃`, cx, wy, '#1864ab', 18);
+    if (S.t >= tEnd() - 0.1 || (S.t > 0 && Math.abs(S.Tm_m - S.Tw_m) < 0.15)) {
+      label(c, `已達熱平衡：${metalIdeal().toFixed(1)}℃`, cx, 360, '#c2410c', 18);
+    } else {
+      label(c, `比熱：${m.n} ${m.s}、水 1.0（卡／公克·℃）`, cx, 360, '#5f6b76', 16);
+    }
   } else {
     c.fillStyle = '#f8f9fa'; c.fillRect(0, 0, W, H);
     label(c, `空氣（室溫 ${ROOM}℃）`, W / 2, 30, '#495057', 18);
@@ -1056,8 +1165,33 @@ function drawScene() {
 function drawGraph() {
   const { c, W, H } = gr; c.clearRect(0, 0, W, H);
   const P = { l: 52, r: 16, t: 30, b: 36 };
-  const coffee = S.mode === 'coffee', unit = coffee ? 60 : 1;
+  const coffee = S.mode === 'coffee', metal = S.mode === 'metal', unit = coffee ? 60 : 1;
   const tmax = coffee ? 120 : tEnd();
+  if (metal) {
+    const predIn = S.mPred != null && S.mPred >= 0 && S.mPred <= 260 ? [S.mPred] : [];
+    const ys = [S.tM, S.tW, ...predIn];
+    const lo = Math.max(0, Math.floor((Math.min(...ys) - 10) / 10) * 10);
+    const hi = Math.ceil((Math.max(...ys) + 10) / 10) * 10;
+    const { X: Xp, Y } = axes(c, W, H, 0, tmax, lo, hi, '放入後的時間（秒）', '溫度（℃）', P);
+    const hline = (v, col, txt, left, below) => { c.strokeStyle = col; c.setLineDash([6, 5]); c.lineWidth = 2; c.beginPath(); c.moveTo(P.l, Y(v)); c.lineTo(W - P.r, Y(v)); c.stroke(); c.setLineDash([]); c.fillStyle = col; c.font = `16px ${FONT}`; c.textAlign = left ? 'left' : 'right'; c.textBaseline = below ? 'top' : 'bottom'; c.fillText(txt, left ? P.l + 6 : W - P.r - 4, below ? Y(v) + 4 : Y(v) - 2); };
+    const showPred = S.mPred != null && S.mPred >= lo && S.mPred <= hi;
+    const showEq = (S.t >= tEnd() - 0.1 || S.mRevealed) && !metalBoils();
+    const close = showPred && showEq && Math.abs(Y(S.mPred) - Y(metalIdeal())) < 24;
+    if (showPred) hline(S.mPred, '#1f2328', `我的預測 ${S.mPred}℃`, false, close && S.mPred < metalIdeal());
+    if (showEq) hline(metalIdeal(), '#c2410c', `平衡溫度 ${metalIdeal().toFixed(1)}℃`, false, close && S.mPred >= metalIdeal());
+    if (S.t > 0) {
+      for (const [i, col] of [[1, COL.metal], [2, COL.c]]) {
+        c.strokeStyle = col; c.lineWidth = 3; c.beginPath();
+        S.hist.forEach((p, j) => { const x = Xp(p[0]), y = Y(p[i]); j ? c.lineTo(x, y) : c.moveTo(x, y); });
+        c.stroke();
+      }
+    }
+    c.font = `bold 16px ${FONT}`; c.textAlign = 'right'; c.textBaseline = 'top';
+    c.fillStyle = COL.metal; c.fillText(`— ${METALS[S.mat].n}塊`, W - P.r - 8, P.t + 4);
+    c.fillStyle = COL.c; c.fillText('— 水', W - P.r - 8, P.t + 26);
+    c.textAlign = 'left';
+    return;
+  }
   const ys = S.hist.flatMap(p => [p[1], p[2]]).concat(S.pred != null && !coffee ? [S.pred] : []);
   const lo = Math.max(0, Math.floor((Math.min(...ys, ROOM) - 5) / 5) * 5), hi = Math.ceil((Math.max(...ys, ROOM) + 5) / 5) * 5;
   const { X: Xp, Y } = axes(c, W, H, 0, tmax, lo, hi, coffee ? '時間（分）' : '混合後的時間（秒）', '溫度（℃）', P);
@@ -1082,6 +1216,10 @@ function drawGraph() {
 function reads() {
   if (S.mode === 'mix') {
     $('#reads').innerHTML = S.t > 0 ? `<span>時間 <b>${Math.floor(S.t)}</b> 秒</span><span>讀數 <b>${S.Tth.toFixed(1)}</b>℃</span><span>最高讀數 <b>${S.peak.toFixed(1)}</b>℃</span>` : '<span>先在上方寫下預測，再倒在一起。</span>';
+  } else if (S.mode === 'metal') {
+    $('#reads').innerHTML = S.t > 0
+      ? `<span>時間 <b>${Math.floor(S.t)}</b> 秒</span><span>${METALS[S.mat].n}塊 <b>${S.Tm_m.toFixed(1)}</b>℃</span><span>水 <b>${S.Tw_m.toFixed(1)}</b>℃</span>`
+      : '<span>先輸入預測溫度並按「檢查」，再按「放進去」看溫度收斂。</span>';
   } else {
     $('#reads').innerHTML = `<span>時間 <b>${Math.floor(S.t / 60)}</b> 分</span>`;
   }
@@ -1096,17 +1234,94 @@ function calc() {
 }
 
 /* ---------- 介面 ---------- */
+const GNOTE_DEF = $('#gnote').textContent;
+const GNOTE_METAL = '理想模型：不計容器吸熱與散熱，金屬塊放出的熱量全部由水吸收（水比熱 1.0 卡／公克·℃）。橘色箭頭表示熱量流動方向，溫差愈小箭頭愈細。';
 const sliders = [['#mH', 'mH', ' g'], ['#tH', 'tH', '℃'], ['#mC', 'mC', ' g'], ['#tC', 'tC', '℃']];
 sliders.forEach(([id, k, u]) => {
   const el = $(id), out = $(id + 'v');
   const upd = () => { S[k] = +el.value; out.textContent = el.value + u; };
   upd(); el.addEventListener('input', () => { upd(); reset(); calc(); });
 });
-seg('#mode', v => { S.mode = v; $('#cupCtl').hidden = v !== 'mix'; S.speed = v === 'mix' ? 1 : 60; setSeg('#speed', S.speed); reset(); calc(); });
+function clearMetalFb() {
+  S.mWrong = 0; S.mRevealed = false;
+  $('#mFb').hidden = true; $('#mFb').innerHTML = '';
+}
+const mSliders = [['#mM', 'mM', ' g'], ['#tM', 'tM', '℃'], ['#mW', 'mW', ' g'], ['#tW', 'tW', '℃']];
+mSliders.forEach(([id, k, u]) => {
+  const el = $(id), out = $(id + 'v');
+  const upd = () => { S[k] = +el.value; out.textContent = el.value + u; };
+  upd(); el.addEventListener('input', () => { upd(); clearMetalFb(); reset(); });
+});
+seg('#mat', v => { S.mat = v; clearMetalFb(); reset(); });
+$('#mPred').addEventListener('input', e => { const v = parseFloat(e.target.value); S.mPred = isFinite(v) ? v : null; });
+$('#mPred').addEventListener('keydown', e => { if (e.key === 'Enter') $('#mChk').click(); });
+$('#mChk').addEventListener('click', () => {
+  const fb = $('#mFb'); fb.hidden = false;
+  if (metalBoils()) { updateMetalNote(); return; }
+  const v = parseFloat($('#mPred').value);
+  if (!isFinite(v)) { fb.textContent = '請先輸入你算出的平衡溫度（℃）。'; return; }
+  S.mPred = v;
+  const exact = metalIdeal(), ans = Math.round(exact * 10) / 10;
+  const ok = Math.abs(v - exact) <= 0.5 + 1e-9 || Math.abs(v - ans) <= 0.5 + 1e-9;
+  if (ok) {
+    S.mWrong = 0; S.mRevealed = true;
+    fb.innerHTML = `✓ 答對了！平衡溫度約 <span class="ans">${ans.toFixed(1)}℃</span>（你的答案 ${v.toFixed(1)}℃，在 ±0.5℃ 內）。可以按「放進去」觀察兩者溫度收斂。`;
+    return;
+  }
+  if (S.mWrong === 0) {
+    S.mWrong = 1;
+    fb.innerHTML = '答案差距超過 0.5℃。提示：<b>放熱 ＝ 吸熱，兩邊各寫成 m × S × ΔT</b>（水比熱 1.0 卡／公克·℃）。修正後再按「檢查」，或再按一次直接看完整算式。';
+    return;
+  }
+  S.mRevealed = true;
+  const m = METALS[S.mat], cM = S.mM * m.s, cW = S.mW * 1.0;
+  const num = cM * S.tM + cW * S.tW, den = cM + cW;
+  fb.innerHTML = `參考答案：<span class="ans">${ans.toFixed(1)}℃</span>（你的答案 ${v.toFixed(1)}℃）<br>`
+    + `放熱 ＝ 吸熱：${S.mM} × ${m.s} ×（${S.tM} − T）＝ ${S.mW} × 1.0 ×（T − ${S.tW}）<br>`
+    + `T ＝（${S.mM} × ${m.s} × ${S.tM} ＋ ${S.mW} × 1.0 × ${S.tW}）÷（${S.mM} × ${m.s} ＋ ${S.mW} × 1.0）＝ ${num.toFixed(1)} ÷ ${den.toFixed(2)} ≈ <span class="ans">${ans.toFixed(1)}℃</span>`;
+});
+$('#quizBtn').addEventListener('click', () => {
+  const mats = ['al', 'fe', 'cu'];
+  const mMs = [60, 80, 90, 120, 140, 150, 160, 180, 220, 240, 250, 280, 320, 350];
+  const tMs = [70, 80, 90, 110, 120, 130, 140, 150, 160, 180, 200, 220];
+  const mWs = [60, 80, 90, 120, 140, 150, 160, 180, 200, 240, 250];
+  const tWs = [15, 20, 25, 30];
+  const pick = a => a[Math.floor(Math.random() * a.length)];
+  let chosen = null;
+  for (let tries = 0; tries < 80; tries++) {
+    const mat = pick(mats), mM = pick(mMs), tM = pick(tMs), mW = pick(mWs), tW = pick(tWs);
+    if (mat === S.mat && mM === S.mM && tM === S.tM && mW === S.mW && tW === S.tW) continue;
+    const cM = mM * METALS[mat].s, cW = mW;
+    const T = (cM * tM + cW * tW) / (cM + cW);
+    if (T <= 88 && T - tW >= 3 && tM - T >= 15) { chosen = { mat, mM, tM, mW, tW }; break; }
+  }
+  if (!chosen) chosen = { mat: 'fe', mM: 250, tM: 140, mW: 120, tW: 20 };
+  S.mat = chosen.mat; setSeg('#mat', S.mat);
+  [['#mM', 'mM', ' g'], ['#tM', 'tM', '℃'], ['#mW', 'mW', ' g'], ['#tW', 'tW', '℃']].forEach(([id, k, u]) => {
+    S[k] = chosen[k]; $(id).value = chosen[k]; $(id + 'v').textContent = chosen[k] + u;
+  });
+  $('#mPred').value = ''; S.mPred = null;
+  clearMetalFb(); reset();
+  const m = METALS[S.mat];
+  $('#mFb').hidden = false;
+  $('#mFb').textContent = `新題目：將 ${S.mM} g、${S.tM}℃ 的${m.n}塊（比熱 ${m.s} 卡／公克·℃）放入 ${S.mW} g、${S.tW}℃ 的水中（理想模型，不計容器與散熱），平衡溫度約幾 ℃？（算到小數第一位）`;
+});
+seg('#mode', v => {
+  S.mode = v;
+  $('#cupCtl').hidden = v !== 'mix';
+  $('#metalCtl').hidden = v !== 'metal';
+  $('#gnote').textContent = v === 'metal' ? GNOTE_METAL : GNOTE_DEF;
+  S.speed = v === 'mix' ? 1 : v === 'metal' ? 10 : 60;
+  setSeg('#speed', S.speed);
+  reset(); calc();
+});
 seg('#cup', v => { S.cup = v; reset(); calc(); });
 seg('#speed', v => { S.speed = v; });
 $('#pred').addEventListener('input', e => { const v = parseFloat(e.target.value); S.pred = isFinite(v) ? v : null; });
-$('#go').addEventListener('click', () => { if (S.t >= tEnd()) return; S.run = !S.run; $('#go').textContent = S.run ? '暫停' : '繼續'; });
+$('#go').addEventListener('click', () => {
+  if (S.t >= tEnd() || (S.mode === 'metal' && metalBoils())) return;
+  S.run = !S.run; $('#go').textContent = S.run ? '暫停' : '繼續';
+});
 $('#reset').addEventListener('click', () => { reset(); calc(); });
 $('#idealBtn').addEventListener('click', () => { S.showIdeal = true; const a = $('#idealAns'); a.hidden = false; a.textContent = `不計杯子吸熱與散熱：${ideal().toFixed(1)}℃；實測最高 ${S.peak.toFixed(1)}℃`; });
 function applyAdv() { ADV.checked = S.adv; ROOT.querySelectorAll('.advonly').forEach(el => el.hidden = !S.adv); calc(); }
@@ -1930,6 +2145,186 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
+})();
+
+// ===== 5-1 溫標換算：內插法與直線 =====
+(() => {
+'use strict';
+const ROOT = document.getElementById('s1');
+const ADV = document.getElementById('adv');
+const $ = s => ROOT.querySelector(s);
+const FONT = 'system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif';
+const fmt = v => { const r = Math.round(v * 10) / 10; return (r < 0 ? '−' : '') + Math.abs(r).toFixed(r % 1 ? 1 : 0); };
+function fitFixed(o) {
+  const dpr = Math.min(window.devicePixelRatio || 1, 3);
+  o.cv.width = o.W * dpr; o.cv.height = o.H * dpr; o.c.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+function fitFlex(o) {
+  const dpr = Math.min(window.devicePixelRatio || 1, 3);
+  const w = Math.round(o.cv.getBoundingClientRect().width) || o.W; o.W = w; o.H = w < 520 ? 300 : 320;
+  o.cv.width = o.W * dpr; o.cv.height = o.H * dpr; o.cv.style.height = o.H + 'px';
+  o.c.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+// 目標溫標：0℃ 與 100℃ 時的讀數（克氏取 273）
+const SCALES = {
+  F: { n: '華氏', u: '℉', a: 32, b: 212, col: '#c2255c' },
+  K: { n: '克氏', u: 'K', a: 273, b: 373, col: '#2f9e44' },
+  U: { n: '自製溫度計', u: 'cm', a: 3, b: 13, col: '#7048e8' }
+};
+const S = { step: 1, to: 'F', C: 25, q: null, adv: false };
+const sc = () => SCALES[S.to];
+const toT = C => sc().a + (sc().b - sc().a) * C / 100;
+const toC = X => (X - sc().a) * 100 / (sc().b - sc().a);
+const lad = { cv: $('#tsLad'), c: $('#tsLad').getContext('2d'), W: 440, H: 400 };
+const gr = { cv: $('#tsGr'), c: $('#tsGr').getContext('2d'), W: 640, H: 320 };
+fitFixed(lad);
+
+function drawLadder() {
+  const { c, W, H } = lad; c.clearRect(0, 0, W, H);
+  const s = sc(), top = 60, bot = 340;
+  // 攝氏 −40～110 的位置；兩支溫度計共用同一個高度座標
+  const Y = C => bot - (C + 40) / 150 * (bot - top);
+  const xs = [130, 310], col = ['#1c7ed6', s.col];
+  c.font = `bold 18px ${FONT}`; c.textAlign = 'center'; c.textBaseline = 'alphabetic';
+  c.fillStyle = col[0]; c.fillText('攝氏 ℃', xs[0], 30);
+  c.fillStyle = col[1]; c.fillText(`${s.n} ${s.u}`, xs[1], 30);
+  xs.forEach((x, i) => {
+    c.strokeStyle = '#adb5bd'; c.lineWidth = 2; c.strokeRect(x - 12, top - 8, 24, bot - top + 16);
+    c.fillStyle = col[i] + '33'; c.fillRect(x - 10, Y(S.C), 20, bot + 6 - Y(S.C));
+  });
+  // 定點
+  [[0, '結冰'], [100, '沸騰']].forEach(([C, lab]) => {
+    const y = Y(C);
+    c.strokeStyle = '#495057'; c.lineWidth = 2;
+    c.beginPath(); c.moveTo(xs[0] - 18, y); c.lineTo(xs[0] + 18, y); c.moveTo(xs[1] - 18, y); c.lineTo(xs[1] + 18, y); c.stroke();
+    c.setLineDash([5, 5]); c.strokeStyle = '#868e96'; c.beginPath(); c.moveTo(xs[0] + 18, y); c.lineTo(xs[1] - 18, y); c.stroke(); c.setLineDash([]);
+    c.font = `16px ${FONT}`; c.fillStyle = '#495057'; c.textAlign = 'center'; c.textBaseline = 'bottom'; if (Math.abs(Y(S.C) - y) > 20) c.fillText(lab, (xs[0] + xs[1]) / 2, y - 3);
+    c.font = `bold 17px ${FONT}`; c.textBaseline = 'middle';
+    c.textAlign = 'right'; c.fillStyle = col[0]; c.fillText(String(C), xs[0] - 24, y);
+    c.textAlign = 'left'; c.fillStyle = col[1]; c.fillText(fmt(C ? s.b : s.a), xs[1] + 24, y);
+  });
+  // 等分刻度與比例括號（步驟 ② 起）
+  if (S.step >= 2) {
+    c.strokeStyle = '#adb5bd'; c.lineWidth = 1;
+    for (let k = 1; k < 10; k++) { const y = Y(k * 10); c.beginPath(); c.moveTo(xs[0] - 10, y); c.lineTo(xs[0] + 10, y); c.moveTo(xs[1] - 10, y); c.lineTo(xs[1] + 10, y); c.stroke(); }
+    const p = S.C / 100;
+    if (S.C >= 0 && S.C <= 100) {
+      const xb = (xs[0] + xs[1]) / 2;
+      c.strokeStyle = '#d9480f'; c.lineWidth = 3; c.beginPath(); c.moveTo(xb, Y(0)); c.lineTo(xb, Y(S.C)); c.stroke();
+      c.fillStyle = '#d9480f'; c.font = `bold 17px ${FONT}`; c.textAlign = 'center'; c.textBaseline = 'middle';
+      let ym = (Y(0) + Y(S.C)) / 2;
+      if (Math.abs(ym - Y(0)) < 30 || Math.abs(ym - Y(100)) < 30) ym = Y(S.C) - 24;
+      c.fillStyle = '#fff'; c.fillRect(xb - 52, ym - 14, 104, 28);
+      c.fillStyle = '#d9480f'; c.fillText(`全程 ${(p * 100).toFixed(0)}%`, xb, ym);
+    }
+  }
+  // 目前溫度
+  const y = Y(S.C);
+  c.strokeStyle = '#d9480f'; c.lineWidth = 3; c.beginPath(); c.moveTo(xs[0] - 22, y); c.lineTo(xs[1] + 22, y); c.stroke();
+  c.font = `bold 18px ${FONT}`; c.textBaseline = 'middle';
+  c.textAlign = 'right'; c.fillStyle = '#d9480f'; c.fillText(`${fmt(S.C)}℃`, xs[0] - 24, y);
+  c.textAlign = 'left';
+  const T = toT(S.C);
+  c.fillText(S.step >= 2 ? `${fmt(T)} ${s.u}` : '？', xs[1] + 24, y);
+  if (S.step === 1) { c.font = `16px ${FONT}`; c.fillStyle = '#495057'; c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.fillText('先看兩個定點，猜猜看「？」是多少', W / 2, H - 14); }
+  c.textAlign = 'left';
+}
+
+function axes(c, W, H, x0, x1, y0, y1, xl, yl, P) {
+  c.strokeStyle = '#adb5bd'; c.lineWidth = 1; c.fillStyle = '#5f6b76'; c.font = `16px ${FONT}`;
+  const X = x => P.l + (x - x0) / (x1 - x0) * (W - P.l - P.r), Y = y => H - P.b - (y - y0) / (y1 - y0) * (H - P.t - P.b);
+  const nice = r => { const e = Math.pow(10, Math.floor(Math.log10(r / 5))), m = r / 5 / e; return (m < 1.5 ? 1 : m < 3.5 ? 2 : m < 7.5 ? 5 : 10) * e; };
+  const dx = nice(x1 - x0) * (W < 520 ? 2 : 1), dy = nice(y1 - y0);
+  c.textAlign = 'center'; c.textBaseline = 'top';
+  for (let x = Math.ceil(x0 / dx) * dx; x <= x1 + 1e-9; x += dx) { c.globalAlpha = .4; c.beginPath(); c.moveTo(X(x), P.t); c.lineTo(X(x), H - P.b); c.stroke(); c.globalAlpha = 1; c.fillText(+x.toFixed(6) + '', X(x), H - P.b + 5); }
+  c.textAlign = 'right'; c.textBaseline = 'middle';
+  for (let y = Math.ceil(y0 / dy) * dy; y <= y1 + 1e-9; y += dy) { c.globalAlpha = .4; c.beginPath(); c.moveTo(P.l, Y(y)); c.lineTo(W - P.r, Y(y)); c.stroke(); c.globalAlpha = 1; c.fillText(+y.toFixed(6) + '', P.l - 6, Y(y)); }
+  c.strokeStyle = '#495057'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(P.l, P.t); c.lineTo(P.l, H - P.b); c.lineTo(W - P.r, H - P.b); c.stroke();
+  c.fillStyle = '#343a40'; c.textAlign = 'right'; c.textBaseline = 'bottom'; c.fillText(xl, W - P.r, H - P.b - 4);
+  c.textAlign = 'left'; c.textBaseline = 'top'; c.fillText(yl, P.l + 6, 4);
+  return { X, Y };
+}
+function drawGraph() {
+  if (S.step < 3) return;
+  const { c, W, H } = gr; c.clearRect(0, 0, W, H);
+  const s = sc(), lo = Math.min(toT(-40), toT(110)), hi = Math.max(toT(-40), toT(110));
+  const st = Math.pow(10, Math.floor(Math.log10((hi - lo) / 4))), y0 = Math.floor(lo / st) * st, y1 = Math.ceil(hi / st) * st;
+  const P = { l: 56, r: 16, t: 30, b: 36 };
+  const { X, Y } = axes(c, W, H, -40, 110, y0, y1, '攝氏（℃）', `${s.n}（${s.u}）`, P);
+  // 斜率三角形：兩個定點之間
+  c.strokeStyle = '#868e96'; c.setLineDash([6, 5]); c.lineWidth = 2;
+  c.beginPath(); c.moveTo(X(0), Y(s.a)); c.lineTo(X(100), Y(s.a)); c.lineTo(X(100), Y(s.b)); c.stroke(); c.setLineDash([]);
+  c.fillStyle = '#495057'; c.font = `16px ${FONT}`; c.textAlign = 'center'; c.textBaseline = 'top'; c.fillText('100 格', X(50), Y(s.a) + 4);
+  c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillText(`${fmt(s.b - s.a)} 格`, Math.min(X(100) + 6, W - 70), (Y(s.a) + Y(s.b)) / 2);
+  if (S.adv && S.to === 'F') { c.strokeStyle = '#adb5bd'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(X(-40), Y(-40)); c.lineTo(X(110), Y(110)); c.stroke(); c.fillStyle = '#495057'; c.beginPath(); c.arc(X(-40), Y(-40), 6, 0, 7); c.fill(); c.textAlign = 'left'; c.textBaseline = 'bottom'; c.fillText('℉ ＝ ℃ 的線', X(60), Y(60) - 4); }
+  c.strokeStyle = s.col; c.lineWidth = 3; c.beginPath(); c.moveTo(X(-40), Y(toT(-40))); c.lineTo(X(110), Y(toT(110))); c.stroke();
+  [[0, s.a], [100, s.b]].forEach(([x, y]) => { c.fillStyle = '#212529'; c.beginPath(); c.arc(X(x), Y(y), 5, 0, 7); c.fill(); });
+  c.fillStyle = '#d9480f'; c.beginPath(); c.arc(X(S.C), Y(toT(S.C)), 8, 0, 7); c.fill();
+  c.strokeStyle = '#d9480f'; c.setLineDash([3, 4]); c.lineWidth = 1.5; c.beginPath(); c.moveTo(X(S.C), H - P.b); c.lineTo(X(S.C), Y(toT(S.C))); c.lineTo(P.l, Y(toT(S.C))); c.stroke(); c.setLineDash([]);
+}
+function explain() {
+  const s = sc(), T = toT(S.C), d = s.b - s.a, k = d / 100;
+  const box = $('#tsExp');
+  if (S.step === 1) {
+    box.innerHTML = `兩支溫度計放進同一杯冰水，攝氏讀 <b>0</b>、${s.n}讀 <b>${fmt(s.a)}</b>；放進同一鍋沸水，攝氏讀 <b>100</b>、${s.n}讀 <b>${fmt(s.b)}</b>。<br>同一段冷熱差距，攝氏分成 100 格，${s.n}分成 <b>${fmt(d)}</b> 格。現在 ${fmt(S.C)}℃，${s.n}會是多少？先想一想，再按「② 按比例內插」。`;
+  } else if (S.step === 2) {
+    box.innerHTML = `從結冰點出發，${fmt(S.C)}℃ 走了全程的 <b>${fmt(S.C)} ÷ 100</b>。${s.n}也要走「相同比例」：<br>
+    （${s.u === 'cm' ? 'L' : s.u === 'K' ? 'K' : 'F'} − ${fmt(s.a)}）÷ ${fmt(d)} ＝ ${fmt(S.C)} ÷ 100<br>
+    ${s.u === 'cm' ? 'L' : s.u === 'K' ? 'K' : 'F'} ＝ ${fmt(s.a)} ＋ ${fmt(d)} × ${fmt(S.C)} ÷ 100 ＝ <b>${fmt(T)} ${s.u}</b>${S.C < 0 || S.C > 100 ? '<br>超出兩個定點之間時，比例會小於 0 或大於 1，這叫「外插」，算法相同。' : ''}`;
+  } else {
+    box.innerHTML = `把每一組（℃，${s.u}）畫成點，會落在同一條直線上：<br>
+    ${s.u === 'cm' ? 'L' : s.u === 'K' ? 'K' : 'F'} ＝ <b>${fmt(k)}</b> × C ＋ <b>${fmt(s.a)}</b><br>
+    斜率 ${fmt(d)} ÷ 100 ＝ ${fmt(k)}：攝氏每升 1℃，${s.n}升 ${fmt(k)} ${s.u}。截距 ${fmt(s.a)}：0℃ 時的${s.n}讀數。${S.adv && S.to === 'F' ? '<br>灰線是「兩邊數字相同」的線，兩線交在哪裡？' : ''}`;
+  }
+}
+function draw() { $('#tsCv').textContent = `${fmt(S.C)}℃`; drawLadder(); explain(); $('#tsGr').hidden = S.step < 3; if (S.step >= 3) { fitFlex(gr); drawGraph(); } }
+
+function seg(id, cb) {
+  const el = $(id);
+  el.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b || !el.contains(b)) return;
+    el.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    cb(b.dataset.v);
+  });
+}
+function setTo(v) { S.to = v; $('#tsTo').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x.dataset.v === v)); $('#tsUctl').hidden = !(S.adv && v === 'U'); S.q = null; $('#tsQtxt').textContent = ''; $('#tsA').hidden = $('#tsChk').hidden = true; $('#tsFb').hidden = true; draw(); }
+seg('#tsStep', v => { S.step = +v; draw(); });
+seg('#tsTo', setTo);
+$('#tsC').addEventListener('input', e => { S.C = +e.target.value; draw(); });
+['#tsU0', '#tsU1'].forEach((id, i) => $(id).addEventListener('input', e => {
+  const v = parseFloat(e.target.value); if (!isFinite(v)) return;
+  const a = i ? SCALES.U.a : v, b = i ? v : SCALES.U.b; if (Math.abs(b - a) < 0.5) return;
+  SCALES.U.a = a; SCALES.U.b = b; draw();
+}));
+// 練習題：隨機給攝氏或另一溫標，答案到小數第一位，±0.5 內算對
+$('#tsQ').addEventListener('click', () => {
+  const s = sc(), fromC = Math.random() < 0.5;
+  let C = Math.round((Math.random() * 130 - 20) / 5) * 5;
+  if (s.u === 'cm') C = Math.round(Math.random() * 20) * 5;
+  S.q = fromC ? { given: C, unit: '℃', ans: toT(C), au: s.u } : { given: toT(C), unit: s.u, ans: C, au: '℃' };
+  $('#tsQtxt').textContent = `${fmt(S.q.given)} ${S.q.unit} ＝ ？ ${S.q.au}`;
+  const a = $('#tsA'); a.hidden = false; a.value = ''; $('#tsChk').hidden = false; $('#tsFb').hidden = true; S.q.tries = 0;
+});
+$('#tsChk').addEventListener('click', () => {
+  if (!S.q) return;
+  const v = parseFloat($('#tsA').value), fb = $('#tsFb'); fb.hidden = false;
+  if (!isFinite(v)) { fb.textContent = '先填一個數字。'; return; }
+  const s = sc(), d = s.b - s.a;
+  if (Math.abs(v - S.q.ans) <= 0.5) { fb.innerHTML = `✓ 正確，答案 <b>${fmt(S.q.ans)} ${S.q.au}</b>。`; return; }
+  S.q.tries++;
+  if (S.q.tries === 1) fb.innerHTML = `再想想：先算「走了全程的幾分之幾」。攝氏全程 100 格，${s.n}全程 ${fmt(d)} 格，而且${s.n}的起點是 ${fmt(s.a)}，不是 0。`;
+  else fb.innerHTML = S.q.unit === '℃'
+    ? `比例 ${fmt(S.q.given)} ÷ 100；${fmt(s.a)} ＋ ${fmt(d)} × ${fmt(S.q.given)} ÷ 100 ＝ <b>${fmt(S.q.ans)} ${S.q.au}</b>`
+    : `比例（${fmt(S.q.given)} − ${fmt(s.a)}）÷ ${fmt(d)}；乘以 100 ＝ <b>${fmt(S.q.ans)} ℃</b>`;
+});
+function applyAdv(on) {
+  S.adv = on;
+  ROOT.querySelectorAll('#tsTo .advonly').forEach(el => el.hidden = !on);
+  if (!on && S.to !== 'F') setTo('F'); else { $('#tsUctl').hidden = !(on && S.to === 'U'); draw(); }
+}
+ADV.addEventListener('change', e => applyAdv(e.target.checked));
+window.addEventListener('resize', () => { if (ROOT.offsetParent !== null) draw(); });
+applyAdv(ADV.checked);
 })();
 
 HEATLAB_SHOW(HEATLAB_START);
