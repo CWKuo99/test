@@ -163,7 +163,7 @@ details.panel summary{min-height:44px}
 <p class="note">兩種溫標都以 1 大氣壓下水的結冰與沸騰為定點。攝氏把這段分成 100 等分，華氏分成 180 等分，所以同一個溫度在兩支溫度計上「走了相同比例的路」。</p>
 </section>
 <section class="sec" id="s2" role="tabpanel" hidden>
-<div class="bar"><div class="seg sub" data-subfor="s2"><button data-v="s2a" aria-pressed="true">水溫上升</button><button data-v="s2b" aria-pressed="false">熱平衡</button></div></div>
+<div class="bar"><div class="seg sub" data-subfor="s2"><button data-v="s2a" aria-pressed="true">水溫上升</button><button data-v="s2b" aria-pressed="false">熱平衡</button><button data-v="s2c" aria-pressed="false">粒子觀點</button></div></div>
 <div class="subpanel" id="s2a">
 <div class="bar">
   <div class="grp"><span class="lab">燒杯 A 水量</span>
@@ -266,6 +266,31 @@ details.panel summary{min-height:44px}
 
 </div>
 
+<div class="subpanel" id="s2c" hidden>
+<div class="bar">
+  <div class="grp"><b style="color:#e03131">熱水 80℃</b><div class="seg" id="pNh"><button data-v="100" aria-pressed="true">100 g</button><button data-v="200">200 g</button><button data-v="300">300 g</button></div></div>
+  <div class="grp"><b style="color:#1c7ed6">冷水 20℃</b><div class="seg" id="pNc"><button data-v="100">100 g</button><button data-v="200" aria-pressed="true">200 g</button><button data-v="300">300 g</button></div></div>
+</div>
+<div class="bar">
+  <button class="btn primary" id="pGo">開始接觸</button>
+  <button class="btn" id="pReset">重新開始</button>
+  <div class="grp"><span class="lab">隔板</span><div class="seg" id="pWall"><button data-v="1" aria-pressed="true">導熱好</button><button data-v="0.15">導熱差</button></div></div>
+  <div class="grp"><span class="lab">播放</span><div class="seg" id="pSpeed"><button data-v="0.5">慢</button><button data-v="1" aria-pressed="true">中</button><button data-v="3">快</button></div></div>
+</div>
+<div class="stage">
+  <div>
+    <canvas id="pScene" width="440" height="380" style="max-width:440px" aria-label="熱水與冷水的粒子"></canvas>
+    <div class="reads"><span>熱水 <b id="pTh">80.0</b>℃</span><span>冷水 <b id="pTc">20.0</b>℃</span></div>
+    <p class="note">示意模型：粒子越快顏色越紅。每顆粒子代表 1 g 水，中間的隔板會傳熱、不讓水通過，不計散熱。為了看得出差別，速度差距放大顯示（真實 80℃ 與 20℃ 的水分子平均速率只差約 10%）。</p>
+  </div>
+  <div>
+    <canvas id="pGraph" width="640" height="300" aria-label="兩邊溫度與時間"></canvas>
+    <canvas id="pBars" width="640" height="230" aria-label="平均動能與總動能"></canvas>
+    <div class="reads"><span>熱水放出 <b id="pQh">0</b> 卡</span><span>冷水吸收 <b id="pQc">0</b> 卡</span></div>
+    <p class="note">時間軸是示意，真實兩杯水要幾分鐘才達到熱平衡。粒子數不多，溫度讀數會小幅跳動。</p>
+  </div>
+</div>
+</div>
 </section>
 <section class="sec" id="s3" role="tabpanel" hidden>
 <div class="bar">
@@ -401,6 +426,30 @@ details.panel summary{min-height:44px}
   </div>
 </div>
 
+<div id="touch">
+<h2>摸金屬和摸木頭</h2>
+<div class="bar">
+  <div class="grp"><span class="lab">物體溫度</span><div class="seg" id="tcT"><button data-v="40" aria-pressed="true">40℃ 溫熱</button><button data-v="15">15℃ 冰涼</button></div></div>
+  <div class="grp"><span class="lab">金屬</span><div class="seg" id="tcM"><button data-v="al" aria-pressed="true">鋁</button><button data-v="fe">鐵</button><button data-v="cu">銅</button></div></div>
+</div>
+<div class="bar">
+  <button class="btn primary" id="tcGo">手指放上去</button>
+  <button class="btn" id="tcReset">重新開始</button>
+  <div class="grp"><span class="lab">播放</span><div class="seg" id="tcSp"><button data-v="0.25">慢動作</button><button data-v="1" aria-pressed="true">真實速度</button></div></div>
+</div>
+<div class="stage">
+  <div>
+    <canvas id="tcScene" width="440" height="420" style="max-width:440px" aria-label="手指與物體接觸處的溫度分布"></canvas>
+    <div class="reads"><span>接觸後 <b id="tcTime">0.0</b> 秒</span></div>
+  </div>
+  <div>
+    <canvas id="tcGraph" width="640" height="300" aria-label="皮膚內的溫度與時間"></canvas>
+    <div class="reads" id="tcReads"></div>
+    <div style="overflow-x:auto"><table class="tbl" id="tcTbl"></table></div>
+  </div>
+</div>
+<p class="note">理想模型：兩塊物體溫度相同、夠厚，手指皮膚 33℃，只看接觸後 5 秒，不計血液流動與接觸面的空隙。木頭以松木估算，不同木材的數值可以差到兩倍。剖面圖的深度放大顯示（1 mm 畫成 25 個像素）。</p>
+</div>
 </section>
 </main>
 <script>
@@ -2325,6 +2374,339 @@ function applyAdv(on) {
 ADV.addEventListener('change', e => applyAdv(e.target.checked));
 window.addEventListener('resize', () => { if (ROOT.offsetParent !== null) draw(); });
 applyAdv(ADV.checked);
+})();
+
+// ===== 5-2 粒子觀點的熱平衡 =====
+(() => {
+'use strict';
+const ROOT = document.getElementById('s2c');
+const $ = s => ROOT.querySelector(s);
+const ADV = document.getElementById('adv');
+const FONT = 'system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif';
+function fit(o) {
+  const dpr = Math.min(window.devicePixelRatio || 1, 3);
+  if (!o.fixed) { const w = Math.round(o.cv.getBoundingClientRect().width) || o.W; o.W = w; o.H = o.hOf(w); }
+  o.cv.width = o.W * dpr; o.cv.height = o.H * dpr;
+  if (!o.fixed) o.cv.style.height = o.H + 'px';
+  o.c.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+function mk(id, fixed, hOf) { const cv = $(id); const o = { cv, c: cv.getContext('2d'), W: cv.width, H: cv.height, fixed, hOf }; fit(o); return o; }
+function seg(id, cb) {
+  const el = $(id);
+  el.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    el.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    cb(+b.dataset.v);
+  });
+}
+// 溫度與平均動能的直線換算：平均動能 1 ↔ 20℃、4 ↔ 80℃（速度差距放大，見畫面說明）
+const KE_C = 1, KE_H = 4, T_C = 20, T_H = 80;
+const TofKE = k => T_C + (k - KE_C) * (T_H - T_C) / (KE_H - KE_C);
+const G_PER = 1;                     // 每顆粒子代表的水量（g）
+const VPX = 70; const EX_RATE = 160;  // 導熱好時每秒交換次數（示意）
+const KEEP = 0.7;     // 每次交換各自保留 70% 動能，其餘合起來隨機分配（讀數跳動較小）
+                         // 速率（px/s）＝ VPX × √(2 × 動能)
+const BOX = { x0: 14, x1: 426, y0: 46, y1: 330, mid: 220, r: 2.7 };
+const S = { nh: 100, nc: 200, p: 1, speed: 1, run: false, t: 0, ps: [], hist: [], Th: T_H, Tc: T_C, flash: [] };
+let rnd = mulberry(7);
+function mulberry(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function side(n, mean, left) {
+  // 二維粒子的動能呈指數分布；抽樣後整體縮放，使平均動能剛好等於設定值
+  const ks = Array.from({ length: n }, () => -Math.log(1 - rnd() * 0.999));
+  const f = mean * n / ks.reduce((a, b) => a + b, 0);
+  return ks.map(k => {
+    const v = VPX * Math.sqrt(2 * k * f), a = rnd() * Math.PI * 2;
+    const xa = left ? BOX.x0 : BOX.mid, xb = left ? BOX.mid : BOX.x1;
+    return { x: xa + 6 + rnd() * (xb - xa - 12), y: BOX.y0 + 6 + rnd() * (BOX.y1 - BOX.y0 - 12), vx: v * Math.cos(a), vy: v * Math.sin(a), L: left };
+  });
+}
+const ke = p => (p.vx * p.vx + p.vy * p.vy) / (2 * VPX * VPX);
+function avgKE(L) { let s = 0, n = 0; for (const p of S.ps) if (p.L === L) { s += ke(p); n++; } return n ? s / n : 0; }
+function reset() {
+  rnd = mulberry(7 + S.nh * 3 + S.nc);
+  S.ps = side(S.nh, KE_H, true).concat(side(S.nc, KE_C, false));
+  S.t = 0; S.run = false; S.Th = T_H; S.Tc = T_C; S.hist = [[0, T_H, T_C]]; S.flash = []; S.acc = 0;
+  $('#pGo').textContent = '開始接觸';
+}
+// 外牆：反彈後隨機轉向，速率不變（動能不變）
+function bounce(p, nx, ny) {
+  const v = Math.hypot(p.vx, p.vy), a = Math.atan2(ny, nx) + (rnd() - 0.5) * Math.PI * 0.9;
+  p.vx = v * Math.cos(a); p.vy = v * Math.sin(a);
+}
+function step(h) {
+  const { x0, x1, y0, y1, mid, r } = BOX;
+  for (const p of S.ps) {
+    p.x += p.vx * h; p.y += p.vy * h;
+    if (p.y < y0 + r) { p.y = y0 + r; bounce(p, 0, 1); }
+    if (p.y > y1 - r) { p.y = y1 - r; bounce(p, 0, -1); }
+    if (p.L) {
+      if (p.x < x0 + r) { p.x = x0 + r; bounce(p, 1, 0); }
+      if (p.x > mid - r && p.vx > 0) { p.x = mid - r; wall(p); }
+    } else {
+      if (p.x > x1 - r) { p.x = x1 - r; bounce(p, -1, 0); }
+      if (p.x < mid + r && p.vx < 0) { p.x = mid + r; wall(p); }
+    }
+  }
+}
+// 隔板：外牆一樣反彈。傳熱另外處理：每秒隨機挑兩邊靠近隔板的各一顆粒子，
+// 各保留 70% 動能、其餘合起來隨機分配（總動能守恆；挑選與粒子快慢無關，平衡時兩邊平均動能相同）
+function wall(p) { p.vx = (p.L ? -1 : 1) * Math.abs(p.vx); }
+function exchange(h) {
+  S.acc += h * EX_RATE * S.p;
+  while (S.acc >= 1) {
+    S.acc -= 1;
+    const near = L => { const c = S.ps.filter(q => q.L === L && Math.abs(q.x - BOX.mid) < 40); return c.length ? c : S.ps.filter(q => q.L === L); };
+    const A = near(true), B = near(false);
+    const a = A[Math.floor(rnd() * A.length)], b = B[Math.floor(rnd() * B.length)];
+    const ea = ke(a), eb = ke(b), u = rnd(), pool = (1 - KEEP) * (ea + eb), na = KEEP * ea + u * pool, nb = ea + eb - na;
+    const sa = Math.sqrt(na / ea), sb = Math.sqrt(nb / eb);
+    a.vx *= sa; a.vy *= sa; b.vx *= sb; b.vy *= sb;
+    if (rnd() < 0.08) S.flash.push({ y: (a.y + b.y) / 2, life: 0.3 });
+  }
+}
+/* ---------- 畫面 ---------- */
+const sc = mk('#pScene', true), gr = mk('#pGraph', false, w => w < 520 ? 240 : 300), br = mk('#pBars', false, () => 230);
+window.addEventListener('resize', () => { fit(gr); fit(br); });
+function col(k) { const u = Math.max(0, Math.min(1, (Math.sqrt(k) - 0.7) / 1.5)); return `hsl(${230 - 230 * u},80%,${50 - 4 * u}%)`; }
+function drawScene() {
+  const { c, W, H } = sc, { x0, x1, y0, y1, mid } = BOX; c.clearRect(0, 0, W, H);
+  c.fillStyle = 'rgba(224,49,49,.06)'; c.fillRect(x0, y0, mid - x0, y1 - y0);
+  c.fillStyle = 'rgba(28,126,214,.06)'; c.fillRect(mid, y0, x1 - mid, y1 - y0);
+  c.strokeStyle = '#495057'; c.lineWidth = 2; c.strokeRect(x0, y0, x1 - x0, y1 - y0);
+  c.strokeStyle = S.started ? '#868e96' : '#343a40'; c.lineWidth = S.started ? 4 : 8;
+  c.beginPath(); c.moveTo(mid, y0); c.lineTo(mid, y1); c.stroke();
+  for (const f of S.flash) { c.fillStyle = 'rgba(240,140,0,' + Math.min(0.7, f.life * 2) + ')'; c.beginPath(); c.arc(mid, f.y, 6, 0, 7); c.fill(); }
+  for (const p of S.ps) { c.fillStyle = col(ke(p)); c.beginPath(); c.arc(p.x, p.y, BOX.r, 0, 7); c.fill(); }
+  c.font = `bold 17px ${FONT}`; c.textBaseline = 'middle'; c.textAlign = 'center';
+  c.fillStyle = '#c92a2a'; c.fillText(`熱水 ${Math.round(S.nh * G_PER)} g`, (x0 + mid) / 2, 22);
+  c.fillStyle = '#1864ab'; c.fillText(`冷水 ${Math.round(S.nc * G_PER)} g`, (mid + x1) / 2, 22);
+  c.font = `16px ${FONT}`; c.fillStyle = '#495057';
+  c.fillText(S.started ? '隔板會傳熱' : '尚未接觸（先看兩邊粒子）', W / 2, 356);
+}
+function axes(c, W, H, x0, x1, y0, y1, xl, yl, P) {
+  c.strokeStyle = '#adb5bd'; c.lineWidth = 1; c.fillStyle = '#5f6b76'; c.font = `16px ${FONT}`;
+  const X = x => P.l + (x - x0) / (x1 - x0) * (W - P.l - P.r), Y = y => H - P.b - (y - y0) / (y1 - y0) * (H - P.t - P.b);
+  const dx = (x1 - x0) / (W < 520 ? 4 : 6), dy = 10;
+  c.textAlign = 'center'; c.textBaseline = 'top';
+  for (let x = x0; x <= x1 + 1e-9; x += dx) { c.globalAlpha = .4; c.beginPath(); c.moveTo(X(x), P.t); c.lineTo(X(x), H - P.b); c.stroke(); c.globalAlpha = 1; c.fillText(Math.round(x), X(x), H - P.b + 5); }
+  c.textAlign = 'right'; c.textBaseline = 'middle';
+  for (let y = y0; y <= y1 + 1e-9; y += dy) { c.globalAlpha = .4; c.beginPath(); c.moveTo(P.l, Y(y)); c.lineTo(W - P.r, Y(y)); c.stroke(); c.globalAlpha = 1; c.fillText(y, P.l - 6, Y(y)); }
+  c.strokeStyle = '#495057'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(P.l, P.t); c.lineTo(P.l, H - P.b); c.lineTo(W - P.r, H - P.b); c.stroke();
+  c.fillStyle = '#343a40'; c.textAlign = 'right'; c.textBaseline = 'bottom'; c.fillText(xl, W - P.r, H - P.b - 4);
+  c.textAlign = 'left'; c.textBaseline = 'top'; c.fillText(yl, P.l + 6, 4);
+  return { X, Y };
+}
+function drawGraph() {
+  const { c, W, H } = gr; c.clearRect(0, 0, W, H);
+  const tMax = Math.max(60, Math.ceil(S.t / 30) * 30);
+  const { X, Y } = axes(c, W, H, 0, tMax, 10, 90, '時間（示意，秒）', '溫度（℃）', { l: 46, r: 14, t: 30, b: 34 });
+  [[1, '#e03131'], [2, '#1c7ed6']].forEach(([i, k]) => {
+    c.strokeStyle = k; c.lineWidth = 3; c.beginPath();
+    S.hist.forEach((p, j) => { const x = X(p[0]), y = Y(p[i]); j ? c.lineTo(x, y) : c.moveTo(x, y); }); c.stroke();
+  });
+}
+function drawBars() {
+  const { c, W, H } = br; c.clearRect(0, 0, W, H);
+  const ah = avgKE(true), ac = avgKE(false), th = ah * S.nh, tc = ac * S.nc;
+  const adv = ADV.checked, lx = W < 520 ? 70 : 150, bw = W - lx - (adv ? 64 : 16);
+  const rows = [
+    ['平均動能（代表溫度）', [[ah, '#e03131', '熱水'], [ac, '#1c7ed6', '冷水']], 5],
+    ['總動能（全部加起來）', [[th, '#e03131', '熱水'], [tc, '#1c7ed6', '冷水']], 1300]
+  ];
+  c.font = `16px ${FONT}`; c.textBaseline = 'middle';
+  rows.forEach(([name, bars, max], r) => {
+    const y0 = 12 + r * 110;
+    c.fillStyle = '#343a40'; c.textAlign = 'left'; c.font = `bold 16px ${FONT}`; c.fillText(name, 8, y0 + 8);
+    c.font = `16px ${FONT}`;
+    bars.forEach(([v, k, lab], i) => {
+      const y = y0 + 26 + i * 36;
+      c.fillStyle = '#495057'; c.textAlign = 'right'; c.fillText(lab, lx - 8, y + 13);
+      c.fillStyle = k; c.fillRect(lx, y, Math.max(2, Math.min(1, v / max) * bw), 26);
+      if (adv) { c.fillStyle = '#343a40'; c.textAlign = 'left'; c.fillText(v.toFixed(r ? 0 : 2), lx + Math.min(1, v / max) * bw + 6, y + 13); }
+    });
+  });
+}
+function reads() {
+  $('#pTh').textContent = S.Th.toFixed(1); $('#pTc').textContent = S.Tc.toFixed(1);
+  // 放出／吸收的熱量依兩邊總動能的變化換算（不受顯示平滑影響）
+  const qh = S.nh * G_PER * (T_H - TofKE(avgKE(true))), qc = S.nc * G_PER * (TofKE(avgKE(false)) - T_C);
+  $('#pQh').textContent = Math.max(0, Math.round(qh / 10) * 10); $('#pQc').textContent = Math.max(0, Math.round(qc / 10) * 10);
+}
+/* ---------- 介面 ---------- */
+seg('#pNh', v => { S.nh = v; S.started = false; reset(); });
+seg('#pNc', v => { S.nc = v; S.started = false; reset(); });
+seg('#pWall', v => { S.p = v; });
+seg('#pSpeed', v => { S.speed = v; });
+$('#pGo').addEventListener('click', () => { S.started = true; S.run = !S.run; $('#pGo').textContent = S.run ? '暫停' : '繼續'; });
+$('#pReset').addEventListener('click', () => { S.started = false; reset(); });
+reset();
+let last = performance.now(), lastH = 0;
+function frame(now) {
+  if (ROOT.offsetParent === null) { last = now; requestAnimationFrame(frame); return; }
+  const dt = Math.min(0.05, (now - last) / 1000) * S.speed; last = now;
+  if (!S.run && !S.started) step(dt);           // 接觸前：粒子照常運動，隔板不傳熱
+  if (S.run) {
+    for (let k = 0; k < 4; k++) step(dt / 4);
+    exchange(dt);
+    S.t += dt;
+    const a = 1 - Math.exp(-dt / 2.5);           // 約 2.5 秒的滑動平均
+    S.Th += (TofKE(avgKE(true)) - S.Th) * a; S.Tc += (TofKE(avgKE(false)) - S.Tc) * a;
+    if (S.t - lastH >= 0.25 || S.t < lastH) { S.hist.push([S.t, S.Th, S.Tc]); lastH = S.t; }
+  }
+  S.flash.forEach(f => f.life -= dt); S.flash = S.flash.filter(f => f.life > 0);
+  drawScene(); drawGraph(); drawBars(); reads();
+  requestAnimationFrame(frame);
+}
+window.HEATLAB_P2C = S;
+requestAnimationFrame(frame);
+})();
+
+// ===== 5-5 摸金屬和摸木頭 =====
+(() => {
+'use strict';
+const ROOT = document.getElementById('touch');
+const $ = s => ROOT.querySelector(s);
+const FONT = 'system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif';
+// 物性：比熱 s（卡／公克·℃，課本表 5-1）、密度 d（g/cm³）、導熱率 k（W/m·K）
+const MAT = {
+  al: { n: '鋁', s: 0.217, d: 2.70, k: 237, col: '#868e96' },
+  fe: { n: '鐵', s: 0.113, d: 7.87, k: 80, col: '#495057' },
+  cu: { n: '銅', s: 0.093, d: 8.96, k: 400, col: '#d9480f' },
+  wood: { n: '木頭', s: 0.41, d: 0.50, k: 0.12, col: '#a0522d' },
+  skin: { n: '皮膚', s: 0.84, d: 1.10, k: 0.37 }
+};
+const CAL = 4.186, SKIN_T = 33, DEPTH = 0.3e-3, TMAX = 5;
+const rc = m => m.d * 1000 * m.s * CAL * 1000;                // J/m³·K
+const eff = m => Math.sqrt(m.k * rc(m));                       // 熱滲透率
+const alpha = m => m.k / rc(m);                                // 熱擴散率 m²/s
+function erfc(x) {   // Abramowitz–Stegun 7.1.26（誤差 < 1.5e-7）
+  const s = x < 0 ? -1 : 1; x = Math.abs(x);
+  const t = 1 / (1 + 0.3275911 * x);
+  const y = t * (0.254829592 + t * (-0.284496736 + t * (1.421413741 + t * (-1.453152027 + t * 1.061405429)))) * Math.exp(-x * x);
+  return s > 0 ? y : 2 - y;
+}
+const S = { T: 40, m: 'al', sp: 1, run: false, on: false, t: 0, hist: [] };
+function Tc(m) { const a = eff(MAT[m]), b = eff(MAT.skin); return (a * S.T + b * SKIN_T) / (a + b); }
+// 深度 x（m）處的溫度：side = 'skin' 或物體
+function Tat(m, sideSkin, x, t) {
+  const tc = Tc(m);
+  if (!S.on || t <= 0) return sideSkin ? SKIN_T : S.T;
+  const A = sideSkin ? alpha(MAT.skin) : alpha(MAT[m]), T0 = sideSkin ? SKIN_T : S.T;
+  return T0 + (tc - T0) * erfc(x / (2 * Math.sqrt(A * t)));
+}
+// 每 cm² 皮膚累積的熱量（卡）：Q ＝ 2e(Tc − T皮膚)√(t/π)
+function Q(m, t) { return t > 0 && S.on ? 2 * eff(MAT.skin) * (Tc(m) - SKIN_T) * Math.sqrt(t / Math.PI) / 1e4 / CAL : 0; }
+function fit(o) {
+  const dpr = Math.min(window.devicePixelRatio || 1, 3);
+  if (!o.fixed) { const w = Math.round(o.cv.getBoundingClientRect().width) || o.W; o.W = w; o.H = w < 520 ? 250 : 300; }
+  o.cv.width = o.W * dpr; o.cv.height = o.H * dpr;
+  if (!o.fixed) o.cv.style.height = o.H + 'px';
+  o.c.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+const mk = (id, fixed) => { const cv = $(id); const o = { cv, c: cv.getContext('2d'), W: cv.width, H: cv.height, fixed }; fit(o); return o; };
+const sc = mk('#tcScene', true), gr = mk('#tcGraph', false);
+window.addEventListener('resize', () => fit(gr));
+function seg(id, cb) {
+  const el = $(id);
+  el.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    el.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    const v = b.dataset.v; cb(isNaN(+v) ? v : +v);
+  });
+}
+function heat(T) {   // 15℃ 藍 → 33℃（皮膚）淡黃 → 40℃ 紅
+  const mix = (a, b, u) => a.map((v, i) => Math.round(v + (b[i] - v) * u));
+  const B = [34, 139, 230], M = [255, 244, 214], R = [224, 49, 49];
+  const c = T < SKIN_T ? mix(B, M, Math.max(0, (T - 15) / (SKIN_T - 15))) : mix(M, R, Math.min(1, (T - SKIN_T) / (40 - SKIN_T)));
+  return `rgb(${c})`;
+}
+const PXMM = 25, YI = 210;   // 1 mm ＝ 25 px；接觸面的 y
+function column(c, cx, w, key) {
+  const m = MAT[key], lift = S.on ? 0 : 34, t = S.t;
+  // 物體（接觸面以下 6 mm）
+  for (let y = 0; y < 6 * PXMM; y += 2) { c.fillStyle = heat(Tat(key, false, (y + 1) / PXMM * 1e-3, t)); c.fillRect(cx - w / 2, YI + y, w, 2); }
+  c.strokeStyle = '#343a40'; c.lineWidth = 1.5; c.strokeRect(cx - w / 2, YI, w, 6 * PXMM);
+  // 手指（接觸面以上 5 mm 的皮膚剖面）
+  for (let y = 0; y < 5 * PXMM; y += 2) { c.fillStyle = heat(Tat(key, true, (y + 1) / PXMM * 1e-3, t)); c.fillRect(cx - w / 2 + 8, YI - lift - y - 2, w - 16, 2); }
+  c.strokeStyle = '#c08a6a'; c.lineWidth = 2; c.strokeRect(cx - w / 2 + 8, YI - lift - 5 * PXMM, w - 16, 5 * PXMM);
+  // 皮膚下 0.3 mm 的標記
+  const yd = YI - lift - DEPTH * 1e3 * PXMM;
+  c.setLineDash([5, 4]); c.strokeStyle = '#343a40'; c.lineWidth = 1; c.beginPath(); c.moveTo(cx - w / 2 + 8, yd); c.lineTo(cx + w / 2 - 8, yd); c.stroke(); c.setLineDash([]);
+  c.font = `bold 18px ${FONT}`; c.fillStyle = '#343a40'; c.textAlign = 'center'; c.textBaseline = 'middle';
+  c.fillText(m.n, cx, YI + 6 * PXMM + 18);
+  c.font = `16px ${FONT}`; c.fillText('手指', cx, YI - lift - 5 * PXMM - 14);
+  if (S.on) {
+    c.font = `bold 17px ${FONT}`; c.fillStyle = '#fff'; c.fillRect(cx - 44, YI - 12, 88, 24);
+    c.fillStyle = '#212529'; c.fillText(Tc(key).toFixed(1) + '℃', cx, YI);
+    // 熱量流動箭頭：粗細 ∝ 0.5 秒內的平均熱流
+    const q = (Q(key, Math.max(t, 0.05)) - Q(key, Math.max(t - 0.5, 0))) / Math.min(0.5, Math.max(t, 0.05));
+    const up = q > 0, wd = Math.min(26, Math.abs(q) * 60 + 2), xa = cx + w / 2 + 14;
+    c.fillStyle = '#f08c00'; c.beginPath();
+    const y0 = up ? YI + 40 : YI - 40, y1 = up ? YI - 40 : YI + 40, dir = up ? -1 : 1;
+    c.rect(xa - wd / 4, Math.min(y0, y1 - dir * 14), wd / 2, Math.abs(y1 - y0) - 14); c.fill();
+    c.beginPath(); c.moveTo(xa - wd / 2 - 4, y1 - dir * 14); c.lineTo(xa + wd / 2 + 4, y1 - dir * 14); c.lineTo(xa, y1); c.closePath(); c.fill();
+  }
+}
+function drawScene() {
+  const { c, W, H } = sc; c.clearRect(0, 0, W, H);
+  column(c, 112, 150, S.m); column(c, 312, 150, 'wood');
+  c.font = `16px ${FONT}`; c.fillStyle = '#495057'; c.textAlign = 'left'; c.textBaseline = 'top';
+  c.fillText(S.on ? '虛線：皮膚下 0.3 mm' : `兩塊都是 ${S.T}℃，手指 33℃`, 12, 8);
+  // 色標
+  const x0 = 60, x1 = W - 60, yb = H - 26;
+  for (let x = x0; x < x1; x++) { c.fillStyle = heat(15 + (x - x0) / (x1 - x0) * 25); c.fillRect(x, yb, 1, 12); }
+  c.fillStyle = '#495057'; c.textBaseline = 'middle'; c.textAlign = 'right'; c.fillText('15℃', x0 - 6, yb + 6); c.textAlign = 'left'; c.fillText('40℃', x1 + 6, yb + 6);
+}
+function drawGraph() {
+  const { c, W, H } = gr; c.clearRect(0, 0, W, H);
+  const P = { l: 46, r: 14, t: 30, b: 34 }, y0 = 10, y1 = 45;
+  const X = x => P.l + x / TMAX * (W - P.l - P.r), Y = y => H - P.b - (y - y0) / (y1 - y0) * (H - P.t - P.b);
+  c.font = `16px ${FONT}`; c.strokeStyle = '#adb5bd'; c.lineWidth = 1; c.fillStyle = '#5f6b76';
+  c.textAlign = 'center'; c.textBaseline = 'top';
+  for (let x = 0; x <= TMAX; x++) { c.globalAlpha = .4; c.beginPath(); c.moveTo(X(x), P.t); c.lineTo(X(x), H - P.b); c.stroke(); c.globalAlpha = 1; c.fillText(x, X(x), H - P.b + 5); }
+  c.textAlign = 'right'; c.textBaseline = 'middle';
+  for (let y = 10; y <= 45; y += 5) { c.globalAlpha = .4; c.beginPath(); c.moveTo(P.l, Y(y)); c.lineTo(W - P.r, Y(y)); c.stroke(); c.globalAlpha = 1; c.fillText(y, P.l - 6, Y(y)); }
+  c.strokeStyle = '#495057'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(P.l, P.t); c.lineTo(P.l, H - P.b); c.lineTo(W - P.r, H - P.b); c.stroke();
+  c.fillStyle = '#343a40'; c.textAlign = 'right'; c.textBaseline = 'bottom'; c.fillText('接觸後時間（秒）', W - P.r, H - P.b - 4);
+  c.textAlign = 'left'; c.textBaseline = 'top'; c.fillText('皮膚下 0.3 mm 的溫度（℃）', P.l + 6, 4);
+  [[S.m, MAT[S.m].col], ['wood', MAT.wood.col]].forEach(([key, col]) => {
+    c.strokeStyle = col; c.lineWidth = 3; c.beginPath();
+    const tEnd = S.on ? S.t : 0;
+    for (let i = 0; i <= 200; i++) { const t = tEnd * i / 200; const x = X(t), y = Y(Tat(key, true, DEPTH, t)); i ? c.lineTo(x, y) : c.moveTo(x, y); }
+    c.stroke();
+    if (S.on && S.t > 0.3) { c.fillStyle = col; c.textAlign = 'left'; c.textBaseline = 'bottom'; c.font = `bold 16px ${FONT}`; c.fillText(MAT[key].n, Math.min(X(S.t) + 6, W - P.r - 40), Y(Tat(key, true, DEPTH, S.t)) - 2); c.font = `16px ${FONT}`; }
+  });
+}
+function reads() {
+  $('#tcTime').textContent = S.t.toFixed(1);
+  const qm = Q(S.m, S.t), qw = Q('wood', S.t), into = S.T > SKIN_T;
+  $('#tcReads').innerHTML = `<span>每 cm² 皮膚${into ? '吸收' : '流失'}的熱量：${MAT[S.m].n} <b>${Math.abs(qm).toFixed(3)}</b> 卡</span><span>木頭 <b>${Math.abs(qw).toFixed(3)}</b> 卡</span>`;
+}
+function table() {
+  const ks = [S.m, 'wood', 'skin'], M = ks.map(k => MAT[k]);
+  const cond = k => k === 'wood' ? '1' : k === 'skin' ? '約 3' : '約 ' + Math.round(MAT[k].k / MAT.wood.k / 10) * 10;
+  const row = (h, f) => `<tr><th style="white-space:normal;text-align:left">${h}</th>${ks.map((k, i) => `<td>${f(M[i], k)}</td>`).join('')}</tr>`;
+  $('#tcTbl').innerHTML = `<tr><th></th>${ks.map((k, i) => `<th>${k === 'skin' ? '皮膚' : M[i].n}</th>`).join('')}</tr>` +
+    row('比熱（卡／g·℃）', m => m.s) + row('密度（g／cm³）', m => m.d.toFixed(2)) +
+    row('每 cm³ 熱容量（卡／cm³·℃）', m => (m.s * m.d).toFixed(2)) + row('導熱快慢（木頭＝1）', (m, k) => cond(k));
+}
+function reset() { S.run = false; S.on = false; S.t = 0; $('#tcGo').textContent = '手指放上去'; table(); }
+seg('#tcT', v => { S.T = v; reset(); });
+seg('#tcM', v => { S.m = v; reset(); });
+seg('#tcSp', v => { S.sp = v; });
+$('#tcGo').addEventListener('click', () => { if (S.t >= TMAX) return; S.on = true; S.run = !S.run; $('#tcGo').textContent = S.run ? '暫停' : '繼續'; });
+$('#tcReset').addEventListener('click', reset);
+reset();
+let last = performance.now();
+function frame(now) {
+  if (ROOT.offsetParent === null) { last = now; requestAnimationFrame(frame); return; }
+  const dt = Math.min(0.1, (now - last) / 1000) * S.sp; last = now;
+  if (S.run) { S.t = Math.min(TMAX, S.t + dt); if (S.t >= TMAX) { S.run = false; $('#tcGo').textContent = '已 5 秒'; } }
+  drawScene(); drawGraph(); reads();
+  requestAnimationFrame(frame);
+}
+window.HEATLAB_TOUCH = { S, Tc, Tat, Q };
+requestAnimationFrame(frame);
 })();
 
 HEATLAB_SHOW(HEATLAB_START);
