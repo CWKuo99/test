@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>火力與燒杯水當量：數據趨勢線</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #fff; color: #1e293b; font-family: -apple-system, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif; font-size: 17px; line-height: 1.5; }
+  main { max-width: 920px; margin: 0 auto; padding: 12px 14px 40px; }
+  h1 { font-size: 22px; margin: 6px 0 2px; }
+  .sub { color: #64748b; font-size: 16px; margin: 0 0 10px; }
+  a.back { color: #64748b; font-size: 16px; text-decoration: none; display: inline-block; min-height: 44px; line-height: 44px; }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0; }
+  button, select { font: inherit; font-size: 16px; min-height: 44px; padding: 6px 14px; border-radius: 10px; border: 1px solid #cbd5e1; background: #f8fafc; color: #1e293b; cursor: pointer; }
+  button.on { background: #65a30d; border-color: #65a30d; color: #fff; }
+  button.main { background: #1e293b; color: #fff; border-color: #1e293b; }
+  label.chk { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: 16px; }
+  label.chk input { width: 22px; height: 22px; }
+  .tblwrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid #e2e8f0; border-radius: 12px; }
+  table { border-collapse: collapse; width: 100%; min-width: 320px; }
+  th, td { border-bottom: 1px solid #e2e8f0; padding: 4px 6px; text-align: center; font-size: 16px; }
+  th { background: #f1f5f9; font-weight: 600; }
+  td.t { background: #f8fafc; color: #475569; white-space: nowrap; width: 76px; }
+  input.n { width: 100%; min-width: 64px; min-height: 44px; font-size: 17px; text-align: center; border: 1px solid #cbd5e1; border-radius: 8px; padding: 4px; }
+  input.n:focus { outline: 2px solid #65a30d; border-color: #65a30d; }
+  input.m { font-weight: 700; }
+  .sw { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 4px; vertical-align: middle; }
+  .card { margin-top: 14px; }
+  .card h2 { font-size: 18px; margin: 4px 0 6px; }
+  canvas { width: 100%; display: block; border: 1px solid #e2e8f0; border-radius: 12px; touch-action: pan-y; }
+  .res { font-size: 17px; margin: 8px 2px; }
+  .res b { color: #3f6212; }
+  .warn { color: #b91c1c; font-size: 16px; margin: 6px 2px; }
+  .hint { color: #64748b; font-size: 16px; margin: 6px 2px; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="index.html">← 回首頁</a>
+  <h1>火力與燒杯水當量：數據趨勢線</h1>
+  <p class="sub">輸入每次讀到的水溫（℃），第一列是初溫。先自己在學習單上作圖，再按「顯示趨勢線」對照。</p>
+
+  <div class="bar">
+    <label>讀數間隔
+      <select id="dt">
+        <option value="0.5">30 秒</option>
+        <option value="1">1 分鐘</option>
+      </select>
+    </label>
+    <button id="addCol">＋水量</button>
+    <button id="delCol">－水量</button>
+    <button id="addRow">＋一列</button>
+    <button id="delRow">－一列</button>
+    <button id="sample">範例數據</button>
+    <button id="clear">清除</button>
+  </div>
+
+  <div class="tblwrap"><table id="tbl"></table></div>
+
+  <div class="bar">
+    <button id="trend" class="main">顯示趨勢線</button>
+    <label class="chk"><input type="checkbox" id="origin" checked>直線過原點</label>
+  </div>
+
+  <div class="card">
+    <h2>圖一　上升溫度—時間</h2>
+    <canvas id="c1"></canvas>
+    <div id="r1" class="res"></div>
+  </div>
+
+  <div class="card" id="card2">
+    <h2>圖二　1÷斜率—水的質量</h2>
+    <canvas id="c2"></canvas>
+    <div id="r2" class="res"></div>
+    <div id="w2" class="warn"></div>
+    <p class="hint">杯內熱容量＝水＋燒杯，所以 1÷斜率＝（水的質量＋W）÷P：直線斜率的倒數是火力 P，延長線和質量軸的交點是 −W（燒杯的水當量，進階）。</p>
+  </div>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  var KEY = 'heatpow-data';
+  var COLORS = ['#1f6fb2', '#2f9e44', '#7048e8', '#e8590c', '#c2255c'];
+  var state = { dt: 0.5, masses: [100, 150, 200], rows: 9, T: [], trend: false, origin: true };
+
+  function blankT() {
+    var T = [];
+    for (var j = 0; j < state.masses.length; j++) { T.push([]); for (var i = 0; i < state.rows; i++) T[j].push(''); }
+    return T;
+  }
+  function load() {
+    try {
+      var s = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (s && Array.isArray(s.masses) && Array.isArray(s.T)) {
+        state.dt = s.dt || 0.5; state.masses = s.masses; state.rows = s.rows || 9; state.T = s.T; state.origin = s.origin !== false;
+      }
+    } catch (e) { /* 沒有儲存功能也能用 */ }
+    fixShape();
+  }
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify({ dt: state.dt, masses: state.masses, rows: state.rows, T: state.T, origin: state.origin })); } catch (e) {}
+  }
+  function fixShape() {
+    var T = state.T || [];
+    for (var j = 0; j < state.masses.length; j++) {
+      if (!Array.isArray(T[j])) T[j] = [];
+      while (T[j].length < state.rows) T[j].push('');
+      T[j].length = state.rows;
+    }
+    T.length = state.masses.length; state.T = T;
+  }
+  function num(v) {
+    if (v === '' || v === null || v === undefined) return NaN;
+    return parseFloat(String(v).replace(/，|,/g, '.').replace(/\s/g, ''));
+  }
+  function fmtT(t) { return state.dt === 0.5 ? (t % 1 === 0 ? t + '' : t.toFixed(1)) : t + ''; }
+
+  // ---------- 表格 ----------
+  var tbl = document.getElementById('tbl');
+  function buildTable() {
+    var h = '<tr><th>水量（g）</th>';
+    state.masses.forEach(function (m, j) {
+      h += '<th><span class="sw" style="background:' + COLORS[j] + '"></span><input class="n m" inputmode="decimal" data-m="' + j + '" value="' + (isFinite(m) ? m : '') + '" aria-label="第' + (j + 1) + '杯水量"></th>';
+    });
+    h += '</tr><tr><th>時間（分）</th>';
+    state.masses.forEach(function () { h += '<th>水溫（℃）</th>'; });
+    h += '</tr>';
+    for (var i = 0; i < state.rows; i++) {
+      h += '<tr><td class="t">' + fmtT(i * state.dt) + (i === 0 ? '<br><small>初溫</small>' : '') + '</td>';
+      for (var j = 0; j < state.masses.length; j++)
+        h += '<td><input class="n" inputmode="decimal" data-j="' + j + '" data-i="' + i + '" value="' + state.T[j][i] + '" aria-label="水量' + (j + 1) + ' 第' + i + '列"></td>';
+      h += '</tr>';
+    }
+    tbl.innerHTML = h;
+  }
+  tbl.addEventListener('input', function (e) {
+    var el = e.target;
+    if (el.dataset.m !== undefined) state.masses[+el.dataset.m] = num(el.value);
+    else if (el.dataset.j !== undefined) state.T[+el.dataset.j][+el.dataset.i] = el.value.trim();
+    save(); draw();
+  });
+  tbl.addEventListener('keydown', function (e) {           // Enter 跳到下一列
+    if (e.key !== 'Enter') return;
+    var el = e.target; if (el.dataset.j === undefined) return;
+    e.preventDefault();
+    var nx = tbl.querySelector('input[data-j="' + el.dataset.j + '"][data-i="' + (+el.dataset.i + 1) + '"]');
+    if (nx) nx.focus();
+  });
+
+  // ---------- 計算 ----------
+  function series() {
+    return state.masses.map(function (m, j) {
+      var T0 = num(state.T[j][0]), pts = [];
+      if (isFinite(T0)) for (var i = 0; i < state.rows; i++) {
+        var T = num(state.T[j][i]);
+        if (isFinite(T)) pts.push([i * state.dt, T - T0]);
+      }
+      return { m: m, pts: pts, color: COLORS[j] };
+    });
+  }
+  function fitLine(pts, origin) {
+    var n = pts.length; if (n < 2) return null;
+    if (origin) {
+      var sxy = 0, sxx = 0;
+      pts.forEach(function (p) { sxy += p[0] * p[1]; sxx += p[0] * p[0]; });
+      return sxx > 0 ? { k: sxy / sxx, b: 0 } : null;
+    }
+    var mx = 0, my = 0; pts.forEach(function (p) { mx += p[0]; my += p[1]; }); mx /= n; my /= n;
+    var a = 0, d = 0; pts.forEach(function (p) { a += (p[0] - mx) * (p[1] - my); d += (p[0] - mx) * (p[0] - mx); });
+    if (d === 0) return null;
+    return { k: a / d, b: my - a / d * mx };
+  }
+
+  // ---------- 畫圖 ----------
+  function niceStep(range, n) {
+    var raw = range / n, p = Math.pow(10, Math.floor(Math.log10(raw))), f = raw / p;
+    return (f < 1.5 ? 1 : f < 3 ? 2 : f < 7 ? 5 : 10) * p;
+  }
+  function setup(cv) {
+    var w = cv.clientWidth, h = Math.max(260, Math.min(420, Math.round(w * 0.58))), r = window.devicePixelRatio || 1;
+    cv.style.height = h + 'px'; cv.width = Math.round(w * r); cv.height = Math.round(h * r);
+    var g = cv.getContext('2d'); g.setTransform(r, 0, 0, r, 0, 0); g.clearRect(0, 0, w, h);
+    return { g: g, w: w, h: h };
+  }
+  function axes(c, xr, yr, xl, yl) {
+    var g = c.g, L = 58, R = 14, T = 14, B = 46, W = c.w - L - R, H = c.h - T - B;
+    var X = function (x) { return L + (x - xr[0]) / (xr[1] - xr[0]) * W; };
+    var Y = function (y) { return T + H - (y - yr[0]) / (yr[1] - yr[0]) * H; };
+    var xs = niceStep(xr[1] - xr[0], Math.max(4, Math.floor(W / 70))), ys = niceStep(yr[1] - yr[0], Math.max(4, Math.floor(H / 45)));
+    g.font = '14px sans-serif'; g.fillStyle = '#475569'; g.lineWidth = 1;
+    for (var x = Math.ceil(xr[0] / xs) * xs; x <= xr[1] + 1e-9; x += xs) {
+      g.strokeStyle = Math.abs(x) < 1e-9 ? '#334155' : '#e2e8f0'; g.beginPath(); g.moveTo(X(x), T); g.lineTo(X(x), T + H); g.stroke();
+      g.textAlign = 'center'; g.fillText(+x.toPrecision(6) + '', X(x), T + H + 18);
+    }
+    for (var y = Math.ceil(yr[0] / ys) * ys; y <= yr[1] + 1e-9; y += ys) {
+      g.strokeStyle = Math.abs(y) < 1e-9 ? '#334155' : '#e2e8f0'; g.beginPath(); g.moveTo(L, Y(y)); g.lineTo(L + W, Y(y)); g.stroke();
+      g.textAlign = 'right'; g.fillText(+y.toPrecision(6) + '', L - 6, Y(y) + 5);
+    }
+    g.strokeStyle = '#334155'; g.strokeRect(L, T, W, H);
+    g.fillStyle = '#1e293b'; g.font = '15px sans-serif'; g.textAlign = 'center'; g.fillText(xl, L + W / 2, c.h - 8);
+    g.save(); g.translate(15, T + H / 2); g.rotate(-Math.PI / 2); g.fillText(yl, 0, 0); g.restore();
+    return { X: X, Y: Y, L: L, T: T, W: W, H: H };
+  }
+  function dot(g, x, y, col) { g.fillStyle = col; g.beginPath(); g.arc(x, y, 5, 0, 7); g.fill(); }
+  function clipLine(g, ax, x0, y0, x1, y1, col, dash) {
+    g.save(); g.beginPath(); g.rect(ax.L, ax.T, ax.W, ax.H); g.clip();
+    g.strokeStyle = col; g.lineWidth = 2; g.setLineDash(dash || []);
+    g.beginPath(); g.moveTo(ax.X(x0), ax.Y(y0)); g.lineTo(ax.X(x1), ax.Y(y1)); g.stroke(); g.restore();
+  }
+  function f2(v, d) { return isFinite(v) ? v.toFixed(d) : '—'; }
+
+  function draw() {
+    var S = series();
+    // 圖一
+    var c1 = setup(document.getElementById('c1'));
+    var tmax = Math.max(state.dt, (state.rows - 1) * state.dt), ymax = 5, ymin = 0;
+    S.forEach(function (s) { s.pts.forEach(function (p) { ymax = Math.max(ymax, p[1]); ymin = Math.min(ymin, p[1]); }); });
+    var ax1 = axes(c1, [0, tmax * 1.05], [ymin, ymax * 1.12], '加熱時間（分）', '上升溫度（℃）');
+    var html1 = '', fits = [];
+    S.forEach(function (s, j) {
+      s.pts.forEach(function (p) { dot(c1.g, ax1.X(p[0]), ax1.Y(p[1]), s.color); });
+      var f = fitLine(s.pts, state.origin); fits.push(f);
+      if (state.trend && f) {
+        clipLine(c1.g, ax1, 0, f.b, tmax * 1.05, f.b + f.k * tmax * 1.05, s.color);
+        html1 += '<div><span class="sw" style="background:' + s.color + '"></span>水 ' + (isFinite(s.m) ? s.m : '?') + ' g：斜率 <b>' + f2(f.k, 2) + '</b> ℃／分，1÷斜率 <b>' + (f.k > 0 ? f2(1 / f.k, 3) : '—') + '</b>' +
+          (state.origin ? '' : '，截距 ' + f2(f.b, 2) + ' ℃') + '</div>';
+      }
+    });
+    document.getElementById('r1').innerHTML = state.trend ? (html1 || '每一杯至少要有初溫和另一個讀數。') : '';
+
+    // 圖二
+    var c2 = setup(document.getElementById('c2')), warn = '', html2 = '';
+    var P2 = [];
+    S.forEach(function (s, j) { var f = fits[j]; if (state.trend && f && f.k > 0 && isFinite(s.m) && s.m > 0) P2.push([s.m, 1 / f.k, s.color]); });
+    var mmax = 50; state.masses.forEach(function (m) { if (isFinite(m)) mmax = Math.max(mmax, m); });
+    var ivmax = 0.1; P2.forEach(function (p) { ivmax = Math.max(ivmax, p[1]); });
+    var line = null;
+    if (P2.length >= 2) {
+      line = fitLine(P2.map(function (p) { return [p[0], p[1]]; }), false);
+      if (line && line.k <= 0) { warn = '水越多，1÷斜率應該越大；請檢查數據（火力有沒有改變？水量有沒有填錯？）'; line = null; }
+    } else if (state.trend) warn = '至少要兩種不同水量都有趨勢線，才能畫圖二。';
+    var Wq = line ? line.b / line.k : NaN, xmin = Math.min(-20, line && isFinite(Wq) ? -Wq * 1.3 : -20);
+    if (xmin < -mmax) xmin = -mmax;
+    var ax2 = axes(c2, [xmin, mmax * 1.1], [0, ivmax * 1.15], '水的質量（g）', '1÷斜率（分／℃）');
+    P2.forEach(function (p) { dot(c2.g, ax2.X(p[0]), ax2.Y(p[1]), p[2]); });
+    if (line) {
+      clipLine(c2.g, ax2, xmin, line.b + line.k * xmin, mmax * 1.1, line.b + line.k * mmax * 1.1, '#c01f1f', [7, 5]);
+      if (Wq > 0 && -Wq >= xmin) {
+        c2.g.strokeStyle = '#c01f1f'; c2.g.lineWidth = 2.5; var x = ax2.X(-Wq), y = ax2.Y(0);
+        c2.g.beginPath(); c2.g.moveTo(x - 7, y - 7); c2.g.lineTo(x + 7, y + 7); c2.g.moveTo(x + 7, y - 7); c2.g.lineTo(x - 7, y + 7); c2.g.stroke();
+      }
+      html2 = '直線斜率 ' + f2(line.k, 5) + ' → 火力 P＝<b>' + f2(1 / line.k, 0) + '</b> 卡／分；與質量軸交點 ' + f2(-Wq, 1) + ' g → 燒杯水當量 W＝<b>' + f2(Wq, 1) + '</b> g';
+      if (Wq < 0) warn = 'W 算出負值：通常是讀數誤差或火力改變造成的，請檢查哪一點偏離直線。';
+    }
+    document.getElementById('r2').innerHTML = html2;
+    document.getElementById('w2').textContent = state.trend ? warn : '';
+  }
+
+  // ---------- 按鈕 ----------
+  var trendBtn = document.getElementById('trend');
+  function setTrend(on) { state.trend = on; trendBtn.textContent = on ? '隱藏趨勢線' : '顯示趨勢線'; trendBtn.classList.toggle('on', on); draw(); }
+  trendBtn.onclick = function () { setTrend(!state.trend); };
+  document.getElementById('origin').onchange = function (e) { state.origin = e.target.checked; save(); draw(); };
+  document.getElementById('dt').onchange = function (e) { state.dt = +e.target.value; save(); buildTable(); draw(); };
+  document.getElementById('addCol').onclick = function () {
+    if (state.masses.length >= 5) return;
+    state.masses.push(NaN); state.T.push([]); fixShape(); save(); buildTable(); draw();
+  };
+  document.getElementById('delCol').onclick = function () {
+    if (state.masses.length <= 2) return;
+    state.masses.pop(); state.T.pop(); save(); buildTable(); draw();
+  };
+  document.getElementById('addRow').onclick = function () { if (state.rows < 20) { state.rows++; fixShape(); save(); buildTable(); draw(); } };
+  document.getElementById('delRow').onclick = function () { if (state.rows > 3) { state.rows--; fixShape(); save(); buildTable(); draw(); } };
+  document.getElementById('clear').onclick = function () {
+    if (!window.confirm('清除所有數據？')) return;
+    state.T = blankT(); save(); buildTable(); setTrend(false);
+  };
+  document.getElementById('sample').onclick = function () {
+    // 示範用的模擬數據（不是實測）：酒精燈給杯內 400 卡／分、燒杯水當量 22 g、少量散熱、初溫 24℃
+    state.dt = 0.5; state.masses = [100, 150, 200]; state.rows = 9; state.T = [];
+    state.masses.forEach(function (m, j) {
+      var col = [], T = 24, C = m + 22;
+      for (var i = 0, t = 0; i < 9; i++) {
+        col.push(T.toFixed(1));
+        for (var s = 0; s < 500; s++) T += (400 - 1.5 * (T - 24)) / C * 0.001;
+      }
+      state.T.push(col);
+    });
+    document.getElementById('dt').value = '0.5'; save(); buildTable(); draw();
+  };
+
+  load();
+  document.getElementById('dt').value = String(state.dt);
+  document.getElementById('origin').checked = state.origin;
+  buildTable(); draw();
+  var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(draw, 120); });
+})();
+</script>
+</body>
+</html>
