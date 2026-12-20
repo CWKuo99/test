@@ -573,8 +573,12 @@ details.panel summary{
 /* ===== UIUX v1（Codex 回饋）===== */
 .card{scroll-margin-top:160px}
 @media (max-width:680px){.card{scroll-margin-top:110px}}
-.hint{margin:10px 0 0;padding:8px 12px;border-left:4px solid var(--acc);background:var(--acc-soft);border-radius:8px;font-size:16px;color:var(--ink)}
-.hint b{color:var(--acc);margin-right:6px}
+.hint{margin:10px 0 0;padding:0 12px;border-left:4px solid var(--acc);background:var(--acc-soft);border-radius:8px;font-size:16px;color:var(--ink)}
+.hint summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700;color:var(--acc)}
+.hint p{margin:0 0 10px}
+.mnode .mq{display:none}
+body.show-mq .mnode .mq{display:block}
+#mq-tog{font:inherit;font-size:16px;min-height:44px;padding:0 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;font-weight:600;cursor:pointer}
 .step-lab{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--acc);font-size:16px;margin-right:2px}
 .secnav{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:0 0 4px;font-size:16px;color:var(--muted)}
 .secnav button{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:999px;background:#fff;color:var(--acc);font-weight:600;cursor:pointer}
@@ -4435,10 +4439,11 @@ const HB = (() => {
     list.forEach((txt, i) => {
       const card = cards[i];
       if (!card || !txt) return;
-      const p = document.createElement('p');
+      const p = document.createElement('details');
       p.className = 'hint';
-      const b = document.createElement('b'); b.textContent = '觀察';
-      p.append(b, document.createTextNode(txt));
+      const sm = document.createElement('summary'); sm.textContent = '觀察提示';
+      const tx = document.createElement('p'); tx.textContent = txt;
+      p.append(sm, tx);
       const stage = card.querySelector(':scope > .stage') ||
         [...card.children].filter(el => el.querySelector('canvas') || el.tagName === 'CANVAS').pop();
       if (stage) stage.after(p); else card.append(p);
@@ -4457,6 +4462,20 @@ const HB = (() => {
     nav.append(b);
   });
   if (s3cards[0]) s3cards[0].before(nav);
+
+  // 統整：核心問題預設收合
+  const head = document.querySelector('#s6 .card .card-head');
+  if (head) {
+    const t = document.createElement('button');
+    t.type = 'button'; t.id = 'mq-tog'; t.textContent = '顯示核心問題';
+    t.setAttribute('aria-pressed', 'false');
+    t.addEventListener('click', () => {
+      const on = document.body.classList.toggle('show-mq');
+      t.textContent = on ? '隱藏核心問題' : '顯示核心問題';
+      t.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    head.append(t);
+  }
 })();
 
 HB.init();
