@@ -569,6 +569,27 @@ details.panel summary{
 .bar-fill{height:100%;border-radius:8px;background:var(--acc);transition:width .2s}
 .bar-val{width:64px;flex:0 0 auto;text-align:right;font-variant-numeric:tabular-nums;font-weight:700;font-size:16px}
 
+
+/* ===== UIUX v1（Codex 回饋）===== */
+.card{scroll-margin-top:160px}
+@media (max-width:680px){.card{scroll-margin-top:110px}}
+.hint{margin:10px 0 0;padding:8px 12px;border-left:4px solid var(--acc);background:var(--acc-soft);border-radius:8px;font-size:16px;color:var(--ink)}
+.hint b{color:var(--acc);margin-right:6px}
+.step-lab{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--acc);font-size:16px;margin-right:2px}
+.secnav{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:0 0 4px;font-size:16px;color:var(--muted)}
+.secnav button{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:999px;background:#fff;color:var(--acc);font-weight:600;cursor:pointer}
+.mnode .mq{font-size:16px;font-weight:600;color:var(--ink);margin:6px 0 2px;text-align:left}
+#back-sum,#bb-toggle{font:inherit;font-size:16px;min-height:44px;padding:0 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font-weight:600;cursor:pointer;white-space:nowrap}
+#bb-toggle{display:none}
+@media (max-width:680px){
+  #bb-toggle{display:inline-flex;align-items:center}
+  .mast .backbone{display:none}
+  body.bb-open .mast .backbone{display:flex}
+  #s6-cv-flow{display:none}
+  .top h1{font-size:17px;flex:1 1 auto;min-width:0}
+  .top .grp{flex-wrap:nowrap;gap:6px}
+  #back-sum,#bb-toggle{padding:0 10px}
+}
 </style>
 </head>
 <body>
@@ -576,6 +597,8 @@ details.panel summary{
   <div class="wrap top">
     <h1>第五章 溫度與熱</h1>
     <div class="grp">
+      <button id="back-sum" type="button" hidden>← 統整</button>
+      <button id="bb-toggle" type="button" aria-expanded="false" aria-controls="backbone">主軸 ▾</button>
       <label class="switch"><input type="checkbox" id="adv">進階</label>
     </div>
   </div>
@@ -631,10 +654,14 @@ details.panel summary{
         <b id="s1-bath-val">20℃</b>
       </div>
       <div class="grp">
+        <span class="step-lab">① 校準</span>
         <button class="btn" id="s1-set10">調到 10℃</button>
         <button class="btn" id="s1-set60">調到 60℃</button>
         <button class="btn primary" id="s1-mark">標記目前液面</button>
         <button class="btn" id="s1-clear">清除標記</button>
+      </div>
+      <div class="grp">
+        <span class="step-lab">② 測量</span>
         <button class="btn" id="s1-unk">放入未知水溫</button>
       </div>
     </div>
@@ -1291,26 +1318,31 @@ details.panel summary{
     <div class="map-grid" id="s6-map">
       <button class="mnode" data-go="s1" style="border-color:#0284c7">
         <div class="mhead" style="color:#0284c7"><span>5-1 溫度與溫度計</span><span>ΔT</span></div>
+        <div class="mq">冷熱程度怎麼變成數字？</div>
         <div class="mchips"><span class="mchip">冷熱程度</span><span class="mchip">熱脹冷縮</span><span class="mchip">℃／℉ 固定點</span></div>
         <div class="mgo" style="color:#0284c7">前往 5-1 →</div>
       </button>
       <button class="mnode" data-go="s2" style="border-color:#d97706">
         <div class="mhead" style="color:#d97706"><span>5-2 熱量</span><span>H ∝ m·ΔT</span></div>
+        <div class="mq">熱量和質量、溫度變化有什麼關係？</div>
         <div class="mchips"><span class="mchip">穩定熱源</span><span class="mchip">1 卡定義</span><span class="mchip">熱平衡</span></div>
         <div class="mgo" style="color:#d97706">前往 5-2 →</div>
       </button>
       <button class="mnode" data-go="s3" style="border-color:#059669">
         <div class="mhead" style="color:#059669"><span>5-3 比熱</span><span>補上 S</span></div>
+        <div class="mq">同樣加熱，為什麼不同物質升溫不同？</div>
         <div class="mchips"><span class="mchip">H＝m×S×ΔT</span><span class="mchip">物質特性</span><span class="mchip">海砂溫差</span></div>
         <div class="mgo" style="color:#059669">前往 5-3 →</div>
       </button>
       <button class="mnode" data-go="s4" style="border-color:#7c3aed">
         <div class="mhead" style="color:#7c3aed"><span>5-4 熱對物質的影響</span><span>ΔT＝0</span></div>
+        <div class="mq">吸了熱，溫度一定會上升嗎？</div>
         <div class="mchips"><span class="mchip">氣＞液＞固</span><span class="mchip">水 4℃ 反常</span><span class="mchip">狀態變化</span></div>
         <div class="mgo" style="color:#7c3aed">前往 5-4 →</div>
       </button>
       <button class="mnode" data-go="s5" style="border-color:#e11d48">
         <div class="mhead" style="color:#e11d48"><span>5-5 熱的傳播方式</span><span>H 的路徑</span></div>
+        <div class="mq">熱用哪些方式從高溫處跑到低溫處？</div>
         <div class="mchips"><span class="mchip">傳導</span><span class="mchip">對流</span><span class="mchip">輻射</span></div>
         <div class="mgo" style="color:#e11d48">前往 5-5 →</div>
       </button>
@@ -4351,6 +4383,80 @@ const HB = (() => {
   });
   HB.registerRedraw(drawFlow);
   drawFlow();
+})();
+
+
+/* ===== UIUX v1：主軸收合、回統整、觀察提示、5-3 導覽 ===== */
+(() => {
+  // 手機：主軸預設收合
+  const tog = document.getElementById('bb-toggle');
+  tog.addEventListener('click', () => {
+    const open = document.body.classList.toggle('bb-open');
+    tog.setAttribute('aria-expanded', open ? 'true' : 'false');
+    tog.textContent = open ? '主軸 ▴' : '主軸 ▾';
+  });
+  document.querySelectorAll('#backbone [data-jump]').forEach(b => b.addEventListener('click', () => {
+    document.body.classList.remove('bb-open');
+    tog.setAttribute('aria-expanded', 'false'); tog.textContent = '主軸 ▾';
+  }));
+
+  // 從統整頁跳過去時，頁首顯示「回統整」
+  const back = document.getElementById('back-sum');
+  let fromSum = false;
+  const sync = () => { back.hidden = !(fromSum && HB.getSec() !== 's6'); };
+  document.getElementById('s6-map').addEventListener('click', e => {
+    if (e.target.closest('button[data-go]')) { fromSum = true; sync(); }
+  }, true);
+  back.addEventListener('click', () => { fromSum = false; HB.show('s6'); window.scrollTo(0, 0); sync(); });
+  new MutationObserver(() => { if (HB.getSec() === 's6') fromSum = false; sync(); })
+    .observe(document.querySelector('main'), { attributes: true, subtree: true, attributeFilter: ['hidden'] });
+
+  // 每張互動卡：圖下方一行觀察提示（只說要操作什麼、看哪裡，不給答案）
+  const HINTS = {
+    s1: [null,   // 第一張卡原本就有操作說明面板，不重複
+         '把液柱拖到 −40℃，同時看左右兩邊的讀數。'],
+    s2: ['把水量從 50 g 改成 100 g，比較上升相同溫度所需的時間。',
+         '把冷水質量調得比熱水大，看平衡溫度靠近哪一杯的初溫。',
+         '先寫出放熱和吸熱的式子，再按檢查。'],
+    s3: ['拖動相同上升溫度線，比較水和甘油各需要多少時間。',
+         '點不同物質，比較同樣 100 卡讓 100 g 升高幾℃。',
+         '固定兩個量後只拖一個滑桿，看第四個量往哪個方向變。',
+         '切換海邊與城市，比較一天之中最高溫和最低溫的差距。'],
+    s4: ['按「自動升溫」，同時看左邊的體積變化和右邊的粒子間距。',
+         '把水溫從 0℃ 慢慢拖到 10℃，找出體積最小的位置。',
+         '按各階段按鈕，比較斜線段和平台段時，粒子圖怎麼變。',
+         '點每個箭頭，分辨哪些變化吸熱、哪些放熱。'],
+    s5: ['換成鐵、玻璃、木頭各播放一次，比較同樣時間後的中點溫度。',
+         '底部加熱、上方加熱各播放一次，比較上層和底層的溫度。',
+         '熱源模式比較誰「吸熱」升溫快；冰塊模式比較誰「放熱」降溫快。']
+  };
+  Object.entries(HINTS).forEach(([sid, list]) => {
+    const cards = [...document.querySelectorAll(`#${sid} > .card`)];
+    list.forEach((txt, i) => {
+      const card = cards[i];
+      if (!card || !txt) return;
+      const p = document.createElement('p');
+      p.className = 'hint';
+      const b = document.createElement('b'); b.textContent = '觀察';
+      p.append(b, document.createTextNode(txt));
+      const stage = card.querySelector(':scope > .stage') ||
+        [...card.children].filter(el => el.querySelector('canvas') || el.tagName === 'CANVAS').pop();
+      if (stage) stage.after(p); else card.append(p);
+    });
+  });
+
+  // 5-3：本節導覽
+  const s3 = document.getElementById('s3');
+  const s3cards = [...s3.querySelectorAll(':scope > .card')];
+  const nav = document.createElement('div');
+  nav.className = 'secnav';
+  [['比熱是什麼', 0], ['比熱表', 1], ['四量關係', 2], ['生活中的溫差', 3]].forEach(([t, i], k) => {
+    if (k) nav.append(document.createTextNode('→'));
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = t;
+    b.addEventListener('click', () => s3cards[i] && s3cards[i].scrollIntoView({ behavior: 'smooth', block: 'start' }));
+    nav.append(b);
+  });
+  if (s3cards[0]) s3cards[0].before(nav);
 })();
 
 HB.init();
