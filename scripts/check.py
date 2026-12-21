@@ -63,7 +63,17 @@ def resolve_storage_key(expression, string_vars, seen=None):
         if template_open not in value:
             return value
         prefix = value.split(template_open, 1)[0]
-        return prefix + "*" if prefix else None
+        if prefix:
+            return prefix + "*"
+        if value.startswith(template_open):
+            close = value.find("}", len(template_open))
+            if close > len(template_open):
+                name = value[len(template_open):close]
+                base = resolve_storage_key(name, string_vars, seen)
+                if base is not None:
+                    suffix = value[close + 1:].split(template_open, 1)[0]
+                    return base.rstrip("*") + suffix + "*"
+        return None
 
     if len(expression) >= 2 and expression[0] in "'\"" and expression[-1] == expression[0]:
         return expression[1:-1]
