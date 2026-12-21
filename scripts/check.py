@@ -22,6 +22,25 @@ LEGACY_KEYS = {"periodic_game_scores", "sciUltraS"}
 errors, warns = [], []
 
 
+def load_prefix_registry():
+    """讀 CLAUDE.md 的 localStorage 前綴登記表，回傳 {前綴: 頁面說明}。"""
+    path = ROOT / "CLAUDE.md"
+    if not path.exists():
+        return {}
+    registry = {}
+    row_pat = re.compile(r"^\s*\|\s*(`[^|]+?)\s*\|\s*([^|]+?)\s*\|\s*$")
+    for line in path.read_text(encoding="utf-8").splitlines():
+        m = row_pat.match(line)
+        if not m:
+            continue
+        for prefix in re.findall(r"`([^`]+)`", m.group(1)):
+            registry[prefix.rstrip("…*")] = m.group(2)
+    return registry
+
+
+PREFIX_REGISTRY = load_prefix_registry()
+
+
 def err(msg):
     errors.append(msg)
 
@@ -147,6 +166,17 @@ for key, files in sorted(key_owner.items()):
     if not re.search(r"[-_]", key):
         msg = f"localStorage 鍵 {key!r} 沒有前綴（{', '.join(sorted(files))}）"
         (warn if key in LEGACY_KEYS else err)(msg)
+    # 前綴要登記在 CLAUDE.md，而且登記的頁面要對得上
+    if PREFIX_REGISTRY and key not in LEGACY_KEYS and not key.startswith(RESERVED_PREFIXES):
+        matched = [pre for pre in PREFIX_REGISTRY if pre and key.startswith(pre)]
+        if not matched:
+            err(f"localStorage 鍵 {key!r} 的前綴沒有登記在 CLAUDE.md 前綴表（{', '.join(sorted(files))}）")
+        else:
+            owner = PREFIX_REGISTRY[max(matched, key=len)]
+            owner_files = set(re.findall(r"[\w./-]+\.html", owner))
+            for f in sorted(files):
+                if f not in owner_files:
+                    err(f"localStorage 鍵 {key!r} 在 {f} 使用，但 CLAUDE.md 登記的頁面是：{owner}")
 
 # 3. 教師版不可上線
 teacher_marker_pat = re.compile(
