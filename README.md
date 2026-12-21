@@ -64,7 +64,10 @@ python3 scripts/build_student.py <教師版.html> <學生版.html>
 依 [CLAUDE.md](CLAUDE.md) 的規範檢視變更；版面至少檢查 390px 和 1280px，並確認瀏覽器 console 沒有錯誤。推送前同步 main：
 
 ```sh
-git fetch origin main && git rebase origin/main
+git fetch origin main
+git merge-base --is-ancestor origin/main HEAD && echo "已包含 main，不必 rebase" || git rebase origin/main
 ```
+
+分支裡有 merge commit 時不要 rebase，改用 `git merge origin/main`（詳見 [CLAUDE.md](CLAUDE.md)）。
 
 合併到 main 後，GitHub Pages 通常約一分鐘更新。

@@ -45,5 +45,5 @@
 - 改完執行 `python3 scripts/check.py`，必須沒有錯誤才能 commit。
 - 用 Playwright 在 390px 和 1280px 寬度截圖看過，並確認 console 沒有錯誤。
 - 一個 commit 只做一件事，commit 訊息用中文寫「頁面：做了什麼」，例如 `聲音模擬實驗室：修正手機聽不到聲音`。
-- 推送前先 `git fetch origin main && git rebase origin/main`。推送後約 1 分鐘，GitHub Pages 才會更新。
+- 推送前先 `git fetch origin main`，再用 `git merge-base --is-ancestor origin/main HEAD` 檢查：main 已包含在分支內就不必 rebase；沒包含才 `git rebase origin/main`。若分支裡有 merge commit（例如之前合併過 main），不要 rebase（會重播舊 commit 造成衝突），改用 `git merge origin/main`。推送後約 1 分鐘，GitHub Pages 才會更新。
 - 每次交付時，最後列出 2–3 個可能的邏輯盲點或邊界情況（例如極端數值、手機瀏覽器差異、學生可能的誤解）。
