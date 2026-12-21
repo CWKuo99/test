@@ -114,7 +114,7 @@ def storage_keys(text):
     for match in template_decl_pat.finditer(text):
         string_vars[match.group(1)] = tick + match.group(2) + tick
 
-    keys = set()
+    keys, unresolved = set(), set()
     call_pat = re.compile(
         r"""\blocalStorage\s*\.\s*(?:getItem|setItem|removeItem)\s*\(\s*([^,)\n]+)""",
         re.I,
@@ -125,14 +125,19 @@ def storage_keys(text):
             key = resolve_storage_key(match.group(1), string_vars)
             if key:
                 keys.add(key)
-    return keys
+            else:
+                unresolved.add(match.group(1).strip())
+    return keys, unresolved
 
 
 key_owner = defaultdict(set)
 for p in html_files():
     text = p.read_text(encoding="utf-8")
-    for key in storage_keys(text):
+    keys, unresolved = storage_keys(text)
+    for key in keys:
         key_owner[key].add(rel(p))
+    for expr in sorted(unresolved):
+        warn(f"{rel(p)} 的 localStorage 鍵無法靜態解析：{expr!r}（請人工確認前綴）")
 for key, files in sorted(key_owner.items()):
     if key.startswith(RESERVED_PREFIXES):
         err(f"localStorage 鍵 {key!r} 使用了歷史站的前綴（{', '.join(sorted(files))}）")
