@@ -1,23 +1,39 @@
 # Kwok's Science Lab
 
-國中理化互動教學網站，以 GitHub Pages 發布。
+國中理化互動教學網站，透過 GitHub Pages 發布：<https://cwkuo99.github.io/test/>
 
-網站網址：<https://cwkuo99.github.io/test/>
+## 網站地圖
 
-## 從哪裡開始
+| 檔案 | 主題 | localStorage 鍵或前綴 |
+| --- | --- | --- |
+| `index.html` | 首頁與教學頁入口 | — |
+| `atomic.html` | 原子模型演進 | — |
+| `color_lab.html` | 光與顏色實驗室 | `colorlab-` |
+| `equation_balancer.html` | 化學反應式平衡 | — |
+| `exam_review_g8.html` | 八年級自然段考複習 | `sci8-` |
+| `game_periodtable.html` | 週期表神射手 | `periodic_game_scores`（舊鍵） |
+| `game_rain.html` | 元素雨 | `element_rain_`（現用鍵：`element_rain_local_scores`） |
+| `game_shoot.html` | 週期表射擊訓練 | — |
+| `heat_book.html` | 第五章溫度與熱課本統整 | `heatbook-` |
+| `heat_lab.html` | 第五章溫度與熱探究 | `heatlab-` |
+| `heat_power.html` | 火力與燒杯水當量 | `heatpow-` |
+| `mass_vs_weight.html` | 質量與重量 | — |
+| `matter_hub.html` | 第六章物質的基本結構學習站 | `matterhub-` |
+| `matter_lab.html` | 第六章物質的基本結構互動 | `matterlab-` |
+| `mole_hub.html` | 粒子觀與莫耳 | — |
+| `optics_lab.html` | 光的探究實驗室 | `optics-`、`optlab-` |
+| `optics_lens_3d.html` | 凸透鏡成像 2D／3D | — |
+| `redox_activity.html` | 氧化還原互動教學 | — |
+| `sound_lab.html` | 聲音模擬實驗室 | `soundlab-` |
+| `top_loading_balance.html` | 上皿天平互動實驗 | — |
+| `volume_and_density.html` | 密度與體積探究 | — |
+| `students/` | 學生作品頁 | `sciUltraS`（舊鍵） |
 
-- `index.html`：網站首頁與教學頁入口。新增網頁時，也要在首頁加入對應卡片。
-- 根目錄的 `*.html`：各主題的獨立教學或互動頁面。
-- `students/`：學生作品頁。公開前請確認沒有學生個資或未經同意的署名。
-- `scripts/check.py`：檢查首頁連結、localStorage 前綴、教師版標記、viewport、重複 id 和 JavaScript 語法。
-- `scripts/build_student.py`：從 repo 外的教師版產生可公開的學生版。
-- `CLAUDE.md`：完整的內容安全、程式慣例與交付規範；修改頁面前請先讀。
-
-網站是純靜態檔案，不需要安裝套件或打包。樣式和程式目前直接寫在各 HTML 頁面中。
+完整 localStorage 登記與內容規範以 [CLAUDE.md](CLAUDE.md) 為準。
 
 ## 本機預覽
 
-在 repo 根目錄啟動 Python 靜態伺服器：
+網站是純靜態 HTML，不需安裝套件或打包。在 repo 根目錄執行：
 
 ```sh
 python3 -m http.server 8000
@@ -25,15 +41,30 @@ python3 -m http.server 8000
 
 接著開啟 <http://localhost:8000/>。使用 CDN 的頁面需要網路連線。
 
-## 日常維護流程
+## 維護工具
 
-1. 先確認要修改的頁面，以及改動會不會影響首頁連結、共用資料或其他互動。
-2. 公開 repo 只放學生版內容。教師版、答案、學生個資和未授權素材不可加入。
-3. 新增或修改 localStorage 時，使用 `CLAUDE.md` 登記表以外的專屬前綴，並讓儲存失敗時頁面仍可使用。
-4. 新增頁面時，在 `index.html` 加上入口卡片。
-5. 依 `CLAUDE.md` 執行網站檢查，並檢視手機與桌面版面。
-6. 一個 commit 聚焦一項變更，訊息使用「頁面：做了什麼」格式。
+檢查首頁連結、儲存鍵前綴、教師版標記、viewport、重複 id，以及可辨識的 JavaScript 語法：
 
-## 相關指引
+```sh
+python3 scripts/check.py
+```
 
-本 README 是快速入口。若與 `CLAUDE.md` 的詳細規範有出入，以 repo 維護規範為準。
+commit 前應為 **0 個 ERROR**；WARN 需要人工判斷。localStorage 靜態掃描可辨認字串常數、簡單前綴組合和方括號存取；經 helper function 或更複雜運算形成的鍵仍要人工核對。標記檢查能抓到殘留標記，抓不到沒有標記的教師內容。
+
+從 repo 外的教師版產生學生版：
+
+```sh
+python3 scripts/build_student.py <教師版.html> <學生版.html>
+```
+
+教師內容要先依 [CLAUDE.md](CLAUDE.md) 加標記；未加標記的內容無法由腳本辨認。
+
+## 發佈流程
+
+依 [CLAUDE.md](CLAUDE.md) 的規範檢視變更；版面至少檢查 390px 和 1280px，並確認瀏覽器 console 沒有錯誤。推送前同步 main：
+
+```sh
+git fetch origin main && git rebase origin/main
+```
+
+合併到 main 後，GitHub Pages 通常約一分鐘更新。
