@@ -157,6 +157,31 @@ h3{font-size:18px;margin:14px 0 8px;font-weight:700}
   color:var(--bb-acc,#1f2328);
 }
 .fbtn.dim{opacity:.38}
+#fb-dt{border-radius:999px}
+#fb-h{border-radius:4px}
+.title-btn{
+  appearance:none;
+  border:0;
+  background:none;
+  font:inherit;
+  color:inherit;
+  font-weight:700;
+  min-height:44px;
+  min-width:44px;
+  padding:0 6px 0 0;
+  margin:0;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  text-align:left;
+  max-width:100%;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  border-radius:8px;
+}
+.title-btn:hover{color:var(--acc)}
+.title-btn:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .f-links{
   display:flex;
   align-items:center;
@@ -546,7 +571,9 @@ details.panel summary{
   transition:transform .12s,box-shadow .12s;
 }
 .mnode:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.07)}
-.mnode .mhead{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:18px}
+.mnode .mhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 8px;font-weight:700;font-size:18px}
+.mnode .mhead > span{white-space:nowrap}
+.mnode .mhead .tok-t,.mnode .mhead .tok-h{padding:0 6px}
 .mnode .mchips{display:flex;flex-wrap:wrap;gap:6px}
 .mnode .mchip{background:var(--soft);border-radius:8px;padding:2px 8px;font-size:16px;color:var(--muted)}
 .mnode .mgo{font-size:16px;font-weight:700;margin-top:4px}
@@ -590,16 +617,296 @@ body.show-mq .mnode .mq{display:block}
   .mast .backbone{display:none}
   body.bb-open .mast .backbone{display:flex}
   #s6-cv-flow{display:none}
-  .top h1{font-size:17px;flex:1 1 auto;min-width:0}
+  .top h1{font-size:16px;flex:1 1 auto;min-width:0}
+  .title-btn{padding:0;display:block;width:100%;line-height:44px}
   .top .grp{flex-wrap:nowrap;gap:6px}
   #back-sum,#bb-toggle{padding:0 10px}
+}
+
+/* ===== 開頭導讀（#s0）與 T/ΔT vs H 統一標記 ===== */
+.tok-t,.tok-h{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:0 8px;
+  font-size:16px;
+  font-weight:700;
+  line-height:1.35;
+  white-space:nowrap;
+  vertical-align:baseline;
+}
+.tok-t{
+  border:2px solid #0284c7;
+  border-radius:999px;
+  background:#e0f2fe;
+  color:#0369a1;
+}
+.tok-h{
+  border:2px solid #d97706;
+  border-radius:4px;
+  background:#fef3c7;
+  color:#b45309;
+}
+.s0-lead{
+  font-size:19px;
+  font-weight:700;
+  color:var(--ink);
+  margin:6px 0 12px;
+  line-height:1.55;
+}
+.s0-legend{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:10px 18px;
+  margin:0 0 16px;
+  font-size:16px;
+  color:var(--muted);
+}
+.s0-legend-item{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+}
+.s0-card-wrap{
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:20px;
+  background:#fff;
+  margin:12px 0 20px;
+}
+.s0-map{
+  position:relative;
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  column-gap:38px;
+  row-gap:34px;
+  align-items:stretch;
+}
+.s0-svg{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:1;
+  overflow:visible;
+}
+.s0-node,.s0-hub,.s0-branch,.s0-dashed-tag{
+  position:relative;
+  z-index:2;
+}
+.s0-n1{grid-column:1;grid-row:1}
+.s0-n2{grid-column:2;grid-row:1}
+.s0-n3{grid-column:3;grid-row:1}
+.s0-dashed-tag{
+  grid-column:1;
+  grid-row:2;
+  justify-self:center;
+  align-self:center;
+  padding:5px 12px;
+  border:1.5px dashed #0284c7;
+  border-radius:999px;
+  background:#ffffff;
+  color:#0369a1;
+  font-size:16px;
+  font-weight:600;
+  text-align:center;
+  line-height:1.4;
+}
+.s0-dashed-tag .m-prefix{display:none}
+.s0-hub{
+  grid-column:2 / 4;
+  grid-row:2;
+  justify-self:center;
+  align-self:center;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:8px 16px;
+  border:2.5px solid #d97706;
+  border-radius:6px;
+  background:#fffbeb;
+  color:#92400e;
+  font-size:16px;
+  font-weight:700;
+  text-align:center;
+}
+.s0-b4{grid-column:2;grid-row:3}
+.s0-b5{grid-column:3;grid-row:3}
+.s0-branch{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.s0-branch-head{display:flex;align-items:stretch;gap:6px}
+.s0-branch-arrow{display:none}
+.s0-btn{
+  width:100%;
+  min-height:84px;
+  padding:14px 16px;
+  border:2px solid var(--node-col,var(--line));
+  border-radius:14px;
+  background:#fff;
+  color:var(--ink);
+  font:inherit;
+  font-size:16px;
+  text-align:left;
+  cursor:pointer;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:6px;
+  transition:transform .12s,box-shadow .12s,background .12s;
+}
+.s0-btn:hover{
+  transform:translateY(-2px);
+  box-shadow:0 6px 16px rgba(0,0,0,.07);
+  background:var(--node-soft,#f8fafc);
+}
+.s0-btn:focus-visible{outline:2px solid var(--node-col,#0284c7);outline-offset:2px}
+.s0-btn-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  font-size:17px;
+  font-weight:700;
+  color:var(--node-col,var(--ink));
+}
+.s0-btn-body{
+  font-size:16px;
+  color:var(--ink);
+  line-height:1.5;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:4px;
+}
+.s0-n1{--node-col:#0284c7;--node-soft:#f0f9ff}
+.s0-n2{--node-col:#d97706;--node-soft:#fffbeb}
+.s0-n3{--node-col:#059669;--node-soft:#ecfdf5}
+.s0-b4{--node-col:#7c3aed;--node-soft:#f5f3ff}
+.s0-b5{--node-col:#e11d48;--node-soft:#fff1f2}
+.s0-n1 .s0-btn{border-radius:20px}
+.s0-n2 .s0-btn{border-radius:6px}
+.s0-note-btn{
+  width:100%;
+  min-height:44px;
+  padding:8px 12px;
+  border:1.5px solid #d97706;
+  border-radius:10px;
+  background:#fef3c7;
+  color:#92400e;
+  font:inherit;
+  font-size:16px;
+  font-weight:700;
+  text-align:left;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:6px;
+}
+.s0-note-btn:hover{background:#fde68a}
+.s0-note-btn:focus-visible{outline:2px solid #b45309;outline-offset:2px}
+.s0-note-txt{
+  padding:8px 12px;
+  border-radius:10px;
+  background:#fff1f2;
+  border:1.5px solid #fecdd3;
+  color:#9f1239;
+  font-size:16px;
+  font-weight:600;
+}
+.s0-mstep{display:none}
+.s0-cta-row{
+  display:flex;
+  justify-content:center;
+  margin:20px 0 8px;
+}
+.s0-cta{
+  min-height:52px;
+  min-width:220px;
+  padding:12px 28px;
+  border:0;
+  border-radius:12px;
+  background:#0284c7;
+  color:#fff;
+  font:inherit;
+  font-size:18px;
+  font-weight:700;
+  cursor:pointer;
+  box-shadow:0 4px 12px rgba(2,132,199,.22);
+  transition:filter .15s,transform .12s;
+}
+.s0-cta:hover{filter:brightness(.94);transform:translateY(-1px)}
+.s0-cta:focus-visible{outline:3px solid #0369a1;outline-offset:2px}
+
+@media (max-width:680px){
+  .s0-card-wrap{padding:14px}
+  .s0-map{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+  }
+  .s0-svg{display:none}
+  .s0-n1{order:1}
+  .s0-mstep-1{order:2}
+  .s0-n2{order:3}
+  .s0-mstep-2{order:4}
+  .s0-n3{order:5}
+  .s0-hub{
+    order:6;
+    align-self:stretch;
+    justify-content:flex-start;
+    margin-top:6px;
+  }
+  .s0-b4{
+    order:7;
+    padding-left:22px;
+  }
+  .s0-dashed-tag{
+    order:8;
+    align-self:flex-start;
+    margin-left:22px;
+    text-align:left;
+    border-radius:10px;
+  }
+  .s0-dashed-tag .m-prefix{display:inline;font-weight:700}
+  .s0-b5{
+    order:9;
+    padding-left:22px;
+  }
+  .s0-mstep{
+    display:block;
+    text-align:center;
+    font-size:18px;
+    font-weight:700;
+    color:var(--muted);
+    line-height:1;
+    user-select:none;
+  }
+  .s0-branch-head{gap:4px}
+  .s0-branch-arrow{
+    display:inline-flex;
+    align-items:center;
+    flex:0 0 auto;
+    font-size:20px;
+    font-weight:700;
+    color:#d97706;
+    margin-left:-22px;
+    width:18px;
+  }
+  .s0-btn{min-height:68px;padding:12px 14px}
+  .s0-cta{width:100%}
 }
 </style>
 </head>
 <body>
 <header class="mast">
   <div class="wrap top">
-    <h1>第五章 溫度與熱</h1>
+    <h1><button id="home-title" class="title-btn" type="button" title="回到第五章開頭導讀">第五章 溫度與熱</button></h1>
     <div class="grp">
       <button id="back-sum" type="button" hidden>← 統整</button>
       <button id="bb-toggle" type="button" aria-expanded="false" aria-controls="backbone">主軸 ▾</button>
@@ -618,8 +925,8 @@ body.show-mq .mnode .mq{display:block}
       <span class="f-water" id="fo-water" hidden>（水）</span>
     </div>
     <div class="f-links">
-      <button class="flink" id="fl-curve" data-jump="s4" data-anchor="s4-curve"><span class="long">式子何時不能用？</span><span class="short">不能用？</span></button>
-      <button class="flink" id="fl-trans" data-jump="s5"><span class="long">H 怎麼傳過去？</span><span class="short">怎麼傳？</span></button>
+      <button class="flink" id="fl-curve" data-jump="s4" data-anchor="s4-curve"><span class="long">⚠ 何時不適用</span><span class="short">不適用？</span></button>
+      <button class="flink" id="fl-trans" data-jump="s5"><span class="long">熱的傳播方式</span><span class="short">傳播</span></button>
     </div>
   </div>
   <div class="tabs-wrap" id="tabs-wrap">
@@ -635,6 +942,79 @@ body.show-mq .mnode .mq{display:block}
 </header>
 
 <main class="wrap">
+<!-- SECTION_INTRO -->
+<section class="sec" id="s0" aria-label="第五章開頭導讀" hidden>
+  <p class="s0-lead">先建立熱量與溫度變化的關係，再看熱對物質的影響與熱的傳播。</p>
+  <div class="s0-legend" aria-label="符號區分說明">
+    <span class="s0-legend-item"><span class="tok-t">T</span><span class="tok-t">ΔT</span> 溫度／溫度變化（藍色圓角）</span>
+    <span class="s0-legend-item"><span class="tok-h">H</span> 熱量（橘色方框）</span>
+  </div>
+  <div class="s0-card-wrap">
+    <div class="s0-map" id="s0-map">
+      <svg class="s0-svg" id="s0-svg" aria-hidden="true"></svg>
+
+      <div class="s0-node s0-n1" id="s0-n1">
+        <button class="s0-btn" type="button" data-go="s1">
+          <span class="s0-btn-top"><span>5-1 溫度與溫度計</span><span>→</span></span>
+          <span class="s0-btn-body">量溫度 <span class="tok-t">T</span></span>
+        </button>
+      </div>
+      <div class="s0-mstep s0-mstep-1" aria-hidden="true">↓</div>
+
+      <div class="s0-node s0-n2" id="s0-n2">
+        <button class="s0-btn" type="button" data-go="s2">
+          <span class="s0-btn-top"><span>5-2 熱量</span><span>→</span></span>
+          <span class="s0-btn-body">熱量 <span class="tok-h">H</span>、質量 <b>m</b> 與 <span class="tok-t">ΔT</span></span>
+        </button>
+      </div>
+      <div class="s0-mstep s0-mstep-2" aria-hidden="true">↓</div>
+
+      <div class="s0-node s0-n3" id="s0-n3">
+        <button class="s0-btn" type="button" data-go="s3">
+          <span class="s0-btn-top"><span>5-3 比熱</span><span>→</span></span>
+          <span class="s0-btn-body">加入比熱 <b>S</b> → <span class="tok-h">H</span>＝<b>m</b>×<b>S</b>×<span class="tok-t">ΔT</span></span>
+        </button>
+      </div>
+
+      <div class="s0-dashed-tag" id="s0-dashed-tag">
+        <span class="m-prefix">5-1 ⋯ 5-4：</span>溫度計也是熱脹冷縮
+      </div>
+
+      <div class="s0-hub" id="s0-hub">
+        <span class="tok-h">熱量 H</span>
+        <span>由 5-2／5-3 公式分出兩支</span>
+      </div>
+
+      <div class="s0-branch s0-b4" id="s0-b4">
+        <div class="s0-branch-head">
+          <span class="s0-branch-arrow" aria-hidden="true">↳</span>
+          <button class="s0-btn" type="button" data-go="s4" id="s0-n4">
+            <span class="s0-btn-top"><span>5-4 熱對物質的影響</span><span>→</span></span>
+            <span class="s0-btn-body">體積、狀態</span>
+          </button>
+        </div>
+        <button class="s0-note-btn" type="button" data-go="s4" data-anchor="s4-curve" id="s0-n4-warn">
+          <span>⚠ 狀態變化時，式子不適用</span>
+          <span aria-hidden="true">→</span>
+        </button>
+      </div>
+
+      <div class="s0-branch s0-b5" id="s0-b5">
+        <div class="s0-branch-head">
+          <span class="s0-branch-arrow" aria-hidden="true">↳</span>
+          <button class="s0-btn" type="button" data-go="s5" id="s0-n5">
+            <span class="s0-btn-top"><span>5-5 熱的傳播方式</span><span>→</span></span>
+            <span class="s0-btn-body">傳導、對流、輻射</span>
+          </button>
+        </div>
+        <div class="s0-note-txt">熱由高溫流向低溫</div>
+      </div>
+    </div>
+  </div>
+  <div class="s0-cta-row">
+    <button class="s0-cta" type="button" id="s0-start" data-go="s1">從 5-1 開始</button>
+  </div>
+</section>
 <!-- SECTION_5_1 -->
 <section class="sec" id="s1" role="tabpanel" hidden>
   <div class="keycard">
@@ -1317,18 +1697,18 @@ body.show-mq .mnode .mq{display:block}
   <div class="card">
     <div class="card-head">
       <h2>概念關聯脈絡（點擊方塊跳轉複習）</h2>
-      <span class="badge">5-1 → 5-2 → 5-3 → 5-4 / 5-5</span>
+      <span class="badge">5-1 → 5-2 → 5-3｜由 H 分出 5-4／5-5</span>
     </div>
     <canvas id="s6-cv-flow" aria-label="第五章溫度與熱五大分節概念關聯圖"></canvas>
     <div class="map-grid" id="s6-map">
       <button class="mnode" data-go="s1" style="border-color:#0284c7">
-        <div class="mhead" style="color:#0284c7"><span>5-1 溫度與溫度計</span><span>ΔT</span></div>
+        <div class="mhead" style="color:#0284c7"><span>5-1 溫度與溫度計</span><span class="tok-t">T／ΔT</span></div>
         <div class="mq">冷熱程度怎麼變成數字？</div>
         <div class="mchips"><span class="mchip">冷熱程度</span><span class="mchip">熱脹冷縮</span><span class="mchip">℃／℉ 固定點</span></div>
         <div class="mgo" style="color:#0284c7">前往 5-1 →</div>
       </button>
       <button class="mnode" data-go="s2" style="border-color:#d97706">
-        <div class="mhead" style="color:#d97706"><span>5-2 熱量</span><span>H ∝ m·ΔT</span></div>
+        <div class="mhead" style="color:#d97706"><span>5-2 熱量</span><span><span class="tok-h">H</span> ∝ m·<span class="tok-t">ΔT</span></span></div>
         <div class="mq">熱量和質量、溫度變化有什麼關係？</div>
         <div class="mchips"><span class="mchip">穩定熱源</span><span class="mchip">1 卡定義</span><span class="mchip">熱平衡</span></div>
         <div class="mgo" style="color:#d97706">前往 5-2 →</div>
@@ -1340,13 +1720,13 @@ body.show-mq .mnode .mq{display:block}
         <div class="mgo" style="color:#059669">前往 5-3 →</div>
       </button>
       <button class="mnode" data-go="s4" style="border-color:#7c3aed">
-        <div class="mhead" style="color:#7c3aed"><span>5-4 熱對物質的影響</span><span>ΔT＝0</span></div>
+        <div class="mhead" style="color:#7c3aed"><span>5-4 熱對物質的影響</span><span><span class="tok-t">ΔT</span>＝0</span></div>
         <div class="mq">吸了熱，溫度一定會上升嗎？</div>
         <div class="mchips"><span class="mchip">氣＞液＞固</span><span class="mchip">水 4℃ 反常</span><span class="mchip">狀態變化</span></div>
         <div class="mgo" style="color:#7c3aed">前往 5-4 →</div>
       </button>
       <button class="mnode" data-go="s5" style="border-color:#e11d48">
-        <div class="mhead" style="color:#e11d48"><span>5-5 熱的傳播方式</span><span>H 的路徑</span></div>
+        <div class="mhead" style="color:#e11d48"><span>5-5 熱的傳播方式</span><span><span class="tok-h">H</span> 的路徑</span></div>
         <div class="mq">熱用哪些方式從高溫處跑到低溫處？</div>
         <div class="mchips"><span class="mchip">傳導</span><span class="mchip">對流</span><span class="mchip">輻射</span></div>
         <div class="mgo" style="color:#e11d48">前往 5-5 →</div>
@@ -1474,6 +1854,7 @@ const HB = (() => {
   const tabs = [...document.querySelectorAll('.tabs [role=tab]')];
   const secs = [...document.querySelectorAll('.sec')];
   const SEC_ACC = {
+    s0: ['#1f2328', '#eceff4'],
     s1: ['#0284c7', '#e0f2fe'],
     s2: ['#d97706', '#fef3c7'],
     s3: ['#059669', '#d1fae5'],
@@ -1483,12 +1864,13 @@ const HB = (() => {
   };
   const HASH_MAP = {
     '5-1': 's1', '5-2': 's2', '5-3': 's3', '5-4': 's4', '5-5': 's5',
-    'summary': 's6', '統整': 's6', 's1': 's1', 's2': 's2', 's3': 's3', 's4': 's4', 's5': 's5', 's6': 's6'
+    'summary': 's6', '統整': 's6',
+    's0': 's0', 's1': 's1', 's2': 's2', 's3': 's3', 's4': 's4', 's5': 's5', 's6': 's6'
   };
 
-  let currentSec = 's1';
+  let currentSec = 's0';
   function updateBackbone(id) {
-    const [acc, soft] = SEC_ACC[id] || SEC_ACC.s1;
+    const [acc, soft] = SEC_ACC[id] || SEC_ACC.s0;
     const bb = document.getElementById('backbone');
     bb.style.setProperty('--bb-acc', acc);
     bb.style.setProperty('--bb-soft', soft);
@@ -1512,7 +1894,9 @@ const HB = (() => {
     foWater.hidden = true;
     foEq.textContent = '＝';
 
-    if (id === 's1') {
+    if (id === 's0') {
+      // 導讀頁：主軸列不點亮任何字母
+    } else if (id === 's1') {
       fbDT.classList.add('lit');
       [fbH, fbM, fbS].forEach(b => b.classList.add('dim'));
       [foEq, foX1, foX2].forEach(o => o.classList.add('dim'));
@@ -1552,7 +1936,7 @@ const HB = (() => {
 
   function show(id, anchorId) {
     id = HASH_MAP[id] || id;
-    if (!document.getElementById(id)) id = 's1';
+    if (!document.getElementById(id)) id = 's0';
     currentSec = id;
     tabs.forEach(t => {
       const sel = t.dataset.sec === id;
@@ -1561,11 +1945,14 @@ const HB = (() => {
     });
     secs.forEach(s => { s.hidden = s.id !== id; });
     updateBackbone(id);
-    store.set('tab', id);
-    const t = tabs.find(x => x.dataset.sec === id);
-    if (t) {
-      try { history.replaceState(null, '', '#' + t.dataset.hash); } catch (e) {}
-      try { t.scrollIntoView({ inline: 'nearest', block: 'nearest' }); } catch (e) {}
+    if (id === 's0') {
+      try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+    } else {
+      const t = tabs.find(x => x.dataset.sec === id);
+      if (t) {
+        try { history.replaceState(null, '', '#' + t.dataset.hash); } catch (e) {}
+        try { t.scrollIntoView({ inline: 'nearest', block: 'nearest' }); } catch (e) {}
+      }
     }
     requestAnimationFrame(updateTabFade);
     fitVisible();
@@ -1577,6 +1964,12 @@ const HB = (() => {
       }
     }
   }
+
+  const homeBtn = document.getElementById('home-title');
+  if (homeBtn) homeBtn.addEventListener('click', () => {
+    show('s0');
+    window.scrollTo(0, 0);
+  });
 
   tabs.forEach(t => t.addEventListener('click', () => {
     show(t.dataset.sec);
@@ -1603,13 +1996,17 @@ const HB = (() => {
   // Hash change
   window.addEventListener('hashchange', () => {
     const h = decodeURIComponent(location.hash.replace(/^#/, ''));
-    if (HASH_MAP[h]) show(HASH_MAP[h]);
+    if (!h) show('s0');
+    else if (HASH_MAP[h]) show(HASH_MAP[h]);
   });
 
   let rszTimer = 0;
   window.addEventListener('resize', () => {
     clearTimeout(rszTimer);
-    rszTimer = setTimeout(fitVisible, 80);
+    rszTimer = setTimeout(() => {
+      fitVisible();
+      redraws.forEach(fn => fn());
+    }, 80);
   });
 
   // Expose window.HB_TEST
@@ -1639,7 +2036,7 @@ const HB = (() => {
   function init() {
     applyAdv(store.get('adv', false));
     const h = decodeURIComponent(location.hash.replace(/^#/, ''));
-    const start = HASH_MAP[h] || store.get('tab', 's1');
+    const start = HASH_MAP[h] || 's0';
     show(start);
   }
 
@@ -4331,51 +4728,254 @@ const HB = (() => {
   updateRadUI();
 })();
 
+/* ===== 開頭導讀（#s0）互動與 SVG 連線 ===== */
+(() => {
+  const ROOT = document.getElementById('s0');
+  const mapEl = document.getElementById('s0-map');
+  const svg = document.getElementById('s0-svg');
+  if (!ROOT || !mapEl || !svg) return;
+
+  ROOT.addEventListener('click', e => {
+    const b = e.target.closest('button[data-go]');
+    if (!b || !ROOT.contains(b)) return;
+    const anchor = b.dataset.anchor || null;
+    HB.show(b.dataset.go, anchor);
+    if (!anchor) window.scrollTo(0, 0);
+  });
+
+  function relBox(el, base) {
+    const r = el.getBoundingClientRect();
+    return {
+      l: r.left - base.left,
+      r: r.right - base.left,
+      t: r.top - base.top,
+      b: r.bottom - base.top,
+      cx: (r.left + r.right) / 2 - base.left,
+      cy: (r.top + r.bottom) / 2 - base.top
+    };
+  }
+
+  function drawIntroLinks() {
+    if (ROOT.hidden || getComputedStyle(svg).display === 'none') return;
+    const base = mapEl.getBoundingClientRect();
+    if (base.width < 10 || base.height < 10) return;
+    const n1 = relBox(document.getElementById('s0-n1'), base);
+    const n2 = relBox(document.getElementById('s0-n2'), base);
+    const n3 = relBox(document.getElementById('s0-n3'), base);
+    const hub = relBox(document.getElementById('s0-hub'), base);
+    const n4 = relBox(document.getElementById('s0-n4'), base);
+    const n5 = relBox(document.getElementById('s0-n5'), base);
+
+    const W = Math.round(base.width);
+    const H = Math.round(base.height);
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+
+    const midTopY = Math.round((Math.max(n2.b, n3.b) + hub.t) / 2);
+    const midBotY = Math.round((hub.b + Math.min(n4.t, n5.t)) / 2);
+    const r = 10;
+
+    // 5-1 -> 5-4 細虛線（直下轉右進入 5-4 左緣）
+    const d14 = `M ${n1.cx.toFixed(1)} ${n1.b.toFixed(1)} L ${n1.cx.toFixed(1)} ${(n4.cy - r).toFixed(1)} Q ${n1.cx.toFixed(1)} ${n4.cy.toFixed(1)} ${(n1.cx + r).toFixed(1)} ${n4.cy.toFixed(1)} L ${(n4.l - 4).toFixed(1)} ${n4.cy.toFixed(1)}`;
+
+    // 5-2 & 5-3 匯聚到「熱量 H」hub
+    const d2h = `M ${n2.cx.toFixed(1)} ${n2.b.toFixed(1)} L ${n2.cx.toFixed(1)} ${(midTopY - 6).toFixed(1)} Q ${n2.cx.toFixed(1)} ${midTopY} ${(n2.cx + 6).toFixed(1)} ${midTopY} L ${hub.cx.toFixed(1)} ${midTopY}`;
+    const d3h = `M ${n3.cx.toFixed(1)} ${n3.b.toFixed(1)} L ${n3.cx.toFixed(1)} ${(midTopY - 6).toFixed(1)} Q ${n3.cx.toFixed(1)} ${midTopY} ${(n3.cx - 6).toFixed(1)} ${midTopY} L ${hub.cx.toFixed(1)} ${midTopY}`;
+    const dhIn = `M ${hub.cx.toFixed(1)} ${midTopY} L ${hub.cx.toFixed(1)} ${(hub.t - 3).toFixed(1)}`;
+
+    // 「熱量 H」hub 分出兩支到 5-4 與 5-5
+    const dhOut = `M ${hub.cx.toFixed(1)} ${hub.b.toFixed(1)} L ${hub.cx.toFixed(1)} ${midBotY}`;
+    const dh4 = `M ${hub.cx.toFixed(1)} ${midBotY} L ${(n4.cx + 8).toFixed(1)} ${midBotY} Q ${n4.cx.toFixed(1)} ${midBotY} ${n4.cx.toFixed(1)} ${(midBotY + 8).toFixed(1)} L ${n4.cx.toFixed(1)} ${(n4.t - 4).toFixed(1)}`;
+    const dh5 = `M ${hub.cx.toFixed(1)} ${midBotY} L ${(n5.cx - 8).toFixed(1)} ${midBotY} Q ${n5.cx.toFixed(1)} ${midBotY} ${n5.cx.toFixed(1)} ${(midBotY + 8).toFixed(1)} L ${n5.cx.toFixed(1)} ${(n5.t - 4).toFixed(1)}`;
+
+    svg.innerHTML = `
+      <defs>
+        <marker id="s0-arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 0 1 L 9 5 L 0 9 z" fill="#64748b"/>
+        </marker>
+        <marker id="s0-arr-org" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 0 1 L 9 5 L 0 9 z" fill="#d97706"/>
+        </marker>
+        <marker id="s0-arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 0 1 L 9 5 L 0 9 z" fill="#0284c7"/>
+        </marker>
+      </defs>
+      <path d="M ${n1.r.toFixed(1)} ${n1.cy.toFixed(1)} L ${(n2.l - 4).toFixed(1)} ${n2.cy.toFixed(1)}" fill="none" stroke="#64748b" stroke-width="2.5" marker-end="url(#s0-arr-slate)"/>
+      <path d="M ${n2.r.toFixed(1)} ${n2.cy.toFixed(1)} L ${(n3.l - 4).toFixed(1)} ${n3.cy.toFixed(1)}" fill="none" stroke="#64748b" stroke-width="2.5" marker-end="url(#s0-arr-slate)"/>
+      <path d="${d2h}" fill="none" stroke="#d97706" stroke-width="2.5"/>
+      <path d="${d3h}" fill="none" stroke="#d97706" stroke-width="2.5"/>
+      <path d="${dhIn}" fill="none" stroke="#d97706" stroke-width="2.5" marker-end="url(#s0-arr-org)"/>
+      <path d="${dhOut}" fill="none" stroke="#d97706" stroke-width="2.5"/>
+      <path d="${dh4}" fill="none" stroke="#d97706" stroke-width="2.5" marker-end="url(#s0-arr-org)"/>
+      <path d="${dh5}" fill="none" stroke="#d97706" stroke-width="2.5" marker-end="url(#s0-arr-org)"/>
+      <path d="${d14}" fill="none" stroke="#0284c7" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#s0-arr-blue)"/>
+    `;
+  }
+
+  HB.registerRedraw(() => requestAnimationFrame(drawIntroLinks));
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => requestAnimationFrame(drawIntroLinks));
+  }
+})();
+
 /* ===== 統整概念圖 ===== */
 (() => {
   const ROOT = document.getElementById('s6');
-  const cvFlow = HB.setupCanvas(ROOT.querySelector('#s6-cv-flow'), w => w < 520 ? 220 : 190);
+  const cvFlow = HB.setupCanvas(ROOT.querySelector('#s6-cv-flow'), w => w < 760 ? 290 : 270);
+
+  function drawArrowHead(c, x, y, angle, col) {
+    const len = 8;
+    c.save();
+    c.fillStyle = col;
+    c.translate(x, y);
+    c.rotate(angle);
+    c.beginPath();
+    c.moveTo(0, 0);
+    c.lineTo(-len, -4.5);
+    c.lineTo(-len, 4.5);
+    c.closePath();
+    c.fill();
+    c.restore();
+  }
 
   function drawFlow() {
     if (cvFlow.cv.offsetParent === null) return;
     HB.fitCanvas(cvFlow);
     const { c, W, H } = cvFlow;
     c.clearRect(0, 0, W, H);
-    const narrow = W < 520;
-    const nodes = narrow
-      ? [
-          { t: '5-1 溫度', x: 0.22, y: 0.26, col: '#0284c7' },
-          { t: '5-2 熱量', x: 0.78, y: 0.26, col: '#d97706' },
-          { t: '5-3 比熱', x: 0.50, y: 0.54, col: '#059669' },
-          { t: '5-4 影響', x: 0.24, y: 0.82, col: '#7c3aed' },
-          { t: '5-5 傳播', x: 0.76, y: 0.82, col: '#e11d48' }
-        ]
-      : [
-          { t: '5-1 溫度', x: 0.12, y: 0.50, col: '#0284c7' },
-          { t: '5-2 熱量', x: 0.34, y: 0.50, col: '#d97706' },
-          { t: '5-3 比熱', x: 0.58, y: 0.50, col: '#059669' },
-          { t: '5-4 影響', x: 0.85, y: 0.27, col: '#7c3aed' },
-          { t: '5-5 傳播', x: 0.85, y: 0.73, col: '#e11d48' }
-        ];
-    const edges = [[0, 1], [1, 2], [2, 3], [2, 4]];
 
-    c.strokeStyle = '#94a3b8'; c.lineWidth = 2.5;
-    edges.forEach(([a, b]) => {
-      c.beginPath();
-      c.moveTo(nodes[a].x * W, nodes[a].y * H);
-      c.lineTo(nodes[b].x * W, nodes[b].y * H);
-      c.stroke();
-    });
+    const bh = 44;
+    const y1 = 42;
+    const yHub = Math.round(H * 0.50);
+    const y2 = H - 42;
 
-    const bw = narrow ? 108 : 116, bh = 42;
+    c.font = `bold 16px ${HB.FONT}`;
+    const measureW = (txt, minW) => Math.max(minW, Math.ceil(c.measureText(txt).width + 26));
+
+    const nodes = [
+      { t: '5-1 溫度與溫度計', x: W * 0.17, y: y1, col: '#0284c7', bg: '#f0f9ff', r: 22 },
+      { t: '5-2 熱量', x: W * 0.50, y: y1, col: '#d97706', bg: '#fffbeb', r: 6 },
+      { t: '5-3 比熱', x: W * 0.83, y: y1, col: '#059669', bg: '#ecfdf5', r: 12 },
+      { t: '5-4 熱對物質的影響', x: W * 0.50, y: y2, col: '#7c3aed', bg: '#f5f3ff', r: 12 },
+      { t: '5-5 熱的傳播方式', x: W * 0.83, y: y2, col: '#e11d48', bg: '#fff1f2', r: 12 }
+    ];
+    nodes.forEach(nd => { nd.w = measureW(nd.t, 118); nd.h = bh; });
+
+    const hub = {
+      t: '熱量 H（5-2／5-3 公式）',
+      x: W * 0.665,
+      y: yHub,
+      w: measureW('熱量 H（5-2／5-3 公式）', 184),
+      h: 40,
+      col: '#d97706',
+      bg: '#fef3c7',
+      r: 4
+    };
+
+    // 主線實線箭頭：5-1 -> 5-2 -> 5-3
+    const drawHArrow = (a, b, col) => {
+      const xStart = a.x + a.w / 2;
+      const xEnd = b.x - b.w / 2 - 4;
+      c.strokeStyle = col; c.lineWidth = 2.5;
+      c.beginPath(); c.moveTo(xStart, a.y); c.lineTo(xEnd, b.y); c.stroke();
+      drawArrowHead(c, xEnd + 3, b.y, 0, col);
+    };
+    drawHArrow(nodes[0], nodes[1], '#64748b');
+    drawHArrow(nodes[1], nodes[2], '#64748b');
+
+    // 5-2 與 5-3 匯聚到「熱量 H」hub
+    const yMidTop = Math.round((y1 + bh / 2 + hub.y - hub.h / 2) / 2);
+    c.strokeStyle = '#d97706'; c.lineWidth = 2.5;
+    c.beginPath();
+    c.moveTo(nodes[1].x, nodes[1].y + bh / 2);
+    c.lineTo(nodes[1].x, yMidTop);
+    c.lineTo(nodes[2].x, yMidTop);
+    c.lineTo(nodes[2].x, nodes[2].y + bh / 2);
+    c.moveTo(hub.x, yMidTop);
+    c.lineTo(hub.x, hub.y - hub.h / 2 - 3);
+    c.stroke();
+    drawArrowHead(c, hub.x, hub.y - hub.h / 2, Math.PI / 2, '#d97706');
+
+    // 「熱量 H」hub 分出兩支到 5-4 與 5-5
+    const yMidBot = Math.round((hub.y + hub.h / 2 + y2 - bh / 2) / 2);
+    c.strokeStyle = '#d97706'; c.lineWidth = 2.5;
+    c.beginPath();
+    c.moveTo(hub.x, hub.y + hub.h / 2);
+    c.lineTo(hub.x, yMidBot);
+    c.moveTo(nodes[3].x, y2 - bh / 2 - 3);
+    c.lineTo(nodes[3].x, yMidBot);
+    c.lineTo(nodes[4].x, yMidBot);
+    c.lineTo(nodes[4].x, y2 - bh / 2 - 3);
+    c.stroke();
+    drawArrowHead(c, nodes[3].x, y2 - bh / 2, Math.PI / 2, '#d97706');
+    drawArrowHead(c, nodes[4].x, y2 - bh / 2, Math.PI / 2, '#d97706');
+
+    // 5-1 -> 5-4 細虛線（溫度計也是熱脹冷縮）
+    const x14 = nodes[0].x;
+    const x4Left = nodes[3].x - nodes[3].w / 2 - 4;
+    c.save();
+    c.strokeStyle = '#0284c7';
+    c.lineWidth = 2;
+    c.setLineDash([6, 5]);
+    c.beginPath();
+    c.moveTo(x14, nodes[0].y + bh / 2);
+    c.lineTo(x14, y2 - 10);
+    c.quadraticCurveTo(x14, y2, x14 + 10, y2);
+    c.lineTo(x4Left, y2);
+    c.stroke();
+    c.restore();
+    drawArrowHead(c, x4Left + 3, y2, 0, '#0284c7');
+
+    // 虛線標籤（白底膠囊置中於 5-1 下方虛線上，確保字級 ≥ 16px）
+    const tagTxt = '溫度計也是熱脹冷縮';
+    c.font = `600 16px ${HB.FONT}`;
+    const tagW = Math.ceil(c.measureText(tagTxt).width + 20);
+    const tagH = 32;
+    const tagX = Math.max(tagW / 2 + 8, x14);
+    const tagY = yHub;
+    c.save();
+    c.fillStyle = '#ffffff';
+    c.strokeStyle = '#0284c7';
+    c.lineWidth = 1.5;
+    c.setLineDash([5, 4]);
+    c.beginPath();
+    c.roundRect(tagX - tagW / 2, tagY - tagH / 2, tagW, tagH, 16);
+    c.fill();
+    c.stroke();
+    c.restore();
+    c.fillStyle = '#0369a1';
+    c.font = `600 16px ${HB.FONT}`;
+    c.textAlign = 'center';
+    c.textBaseline = 'middle';
+    c.fillText(tagTxt, tagX, tagY);
+
+    // 繪製「熱量 H」hub（橘色方框）
+    c.fillStyle = hub.bg;
+    c.strokeStyle = hub.col;
+    c.lineWidth = 2.5;
+    c.beginPath();
+    c.roundRect(hub.x - hub.w / 2, hub.y - hub.h / 2, hub.w, hub.h, hub.r);
+    c.fill();
+    c.stroke();
+    c.fillStyle = '#92400e';
+    c.font = `bold 16px ${HB.FONT}`;
+    c.textAlign = 'center';
+    c.textBaseline = 'middle';
+    c.fillText(hub.t, hub.x, hub.y);
+
+    // 繪製五節方塊
     nodes.forEach(nd => {
-      const px = nd.x * W, py = nd.y * H;
-      c.fillStyle = '#fff';
-      c.strokeStyle = nd.col; c.lineWidth = 2.5;
-      c.beginPath(); c.roundRect(px - bw / 2, py - bh / 2, bw, bh, 12); c.fill(); c.stroke();
-      c.fillStyle = nd.col; c.font = `bold 16px ${HB.FONT}`;
-      c.textAlign = 'center'; c.textBaseline = 'middle';
-      c.fillText(nd.t, px, py);
+      c.fillStyle = nd.bg;
+      c.strokeStyle = nd.col;
+      c.lineWidth = 2.5;
+      c.beginPath();
+      c.roundRect(nd.x - nd.w / 2, nd.y - nd.h / 2, nd.w, nd.h, nd.r);
+      c.fill();
+      c.stroke();
+      c.fillStyle = nd.col;
+      c.font = `bold 16px ${HB.FONT}`;
+      c.textAlign = 'center';
+      c.textBaseline = 'middle';
+      c.fillText(nd.t, nd.x, nd.y);
     });
   }
   cvFlow.draw = drawFlow;
@@ -4405,16 +5005,22 @@ const HB = (() => {
     tog.setAttribute('aria-expanded', 'false'); tog.textContent = '主軸 ▾';
   }));
 
-  // 從統整頁跳過去時，頁首顯示「回統整」
+  // 從統整頁跳過去時，頁首顯示「回統整」（在 s0 與 s6 不顯示）
   const back = document.getElementById('back-sum');
   let fromSum = false;
-  const sync = () => { back.hidden = !(fromSum && HB.getSec() !== 's6'); };
+  const sync = () => {
+    const cur = HB.getSec();
+    back.hidden = !(fromSum && cur !== 's6' && cur !== 's0');
+  };
   document.getElementById('s6-map').addEventListener('click', e => {
     if (e.target.closest('button[data-go]')) { fromSum = true; sync(); }
   }, true);
   back.addEventListener('click', () => { fromSum = false; HB.show('s6'); window.scrollTo(0, 0); sync(); });
-  new MutationObserver(() => { if (HB.getSec() === 's6') fromSum = false; sync(); })
-    .observe(document.querySelector('main'), { attributes: true, subtree: true, attributeFilter: ['hidden'] });
+  new MutationObserver(() => {
+    const cur = HB.getSec();
+    if (cur === 's6' || cur === 's0') fromSum = false;
+    sync();
+  }).observe(document.querySelector('main'), { attributes: true, subtree: true, attributeFilter: ['hidden'] });
 
   // 每張互動卡：圖下方一行觀察提示（只說要操作什麼、看哪裡，不給答案）
   const HINTS = {
