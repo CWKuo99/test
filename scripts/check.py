@@ -180,7 +180,9 @@ for key, files in sorted(key_owner.items()):
 
 # 3. 教師版不可上線
 teacher_marker_pat = re.compile(
-    r"""teacher:|student:|:student|id\s*=\s*["']teacher-mode["']|class\s*=\s*["'][^"']*\bteacher-note\b|st\.teacher""",
+    # 只比對完整標記，避免 { teacher: ... } 或說明文字裡的「teacher:」誤判
+    r"""teacher:(?:start|end)\b|(?:<!--|/\*)\s*student:|:student\s*(?:-->|\*/)"""
+    r"""|id\s*=\s*["']teacher-mode["']|class\s*=\s*["'][^"']*\bteacher-note\b|st\.teacher\b""",
     re.I,
 )
 for p in html_files():
