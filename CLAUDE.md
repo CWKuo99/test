@@ -28,6 +28,7 @@
    | `heatpow-` | heat_power.html |
    | `heatbook-` | heat_book.html |
    | `matterlab-` | matter_lab.html |
+   | `matterhub-` | matter_hub.html |
    | `pc-` | 另一個 repo：課程站（同一個來源，不要用這個前綴） |
    | `periodic_game_scores`（舊，未加前綴） | game_periodtable.html |
    | `sciUltraS…`（舊，未加前綴） | students/student_kai_game_202601012.html |
