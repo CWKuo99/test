@@ -49,7 +49,7 @@ python3 -m http.server 8000
 python3 scripts/check.py
 ```
 
-commit 前應為 **0 個 ERROR**；WARN 需要人工判斷。localStorage 靜態掃描可辨認字串常數、簡單前綴組合和方括號存取；經 helper function 或更複雜運算形成的鍵仍要人工核對。標記檢查能抓到殘留標記，抓不到沒有標記的教師內容。
+commit 前應為 **0 個 ERROR**；WARN 需要人工判斷。localStorage 靜態掃描可辨認字串常數、簡單前綴組合和方括號存取，並比對 CLAUDE.md 的前綴登記表（沒登記或頁面不符都是 ERROR）；經 helper function 或更複雜運算形成的鍵會列為 WARN，要人工核對。標記檢查能抓到殘留標記，抓不到沒有標記的教師內容。
 
 從 repo 外的教師版產生學生版：
 
