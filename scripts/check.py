@@ -22,6 +22,25 @@ LEGACY_KEYS = {"periodic_game_scores", "sciUltraS"}
 errors, warns = [], []
 
 
+def load_prefix_registry():
+    """讀 CLAUDE.md 的 localStorage 前綴登記表，回傳 {前綴: 頁面說明}。"""
+    path = ROOT / "CLAUDE.md"
+    if not path.exists():
+        return {}
+    registry = {}
+    row_pat = re.compile(r"^\s*\|\s*(`[^|]+?)\s*\|\s*([^|]+?)\s*\|\s*$")
+    for line in path.read_text(encoding="utf-8").splitlines():
+        m = row_pat.match(line)
+        if not m:
+            continue
+        for prefix in re.findall(r"`([^`]+)`", m.group(1)):
+            registry[prefix.rstrip("…*")] = m.group(2)
+    return registry
+
+
+PREFIX_REGISTRY = load_prefix_registry()
+
+
 def err(msg):
     errors.append(msg)
 
@@ -50,11 +69,94 @@ for p in html_files():
         warn(f"{r} 沒有出現在 index.html（孤兒頁面：要加卡片，還是刪除？）")
 
 # 2. localStorage 鍵與前綴
-key_pat = re.compile(r"""localStorage\.(?:getItem|setItem|removeItem)\(\s*['"`]([^'"`$]+)""")
+# 靜態掃描可辨認字串常數、簡單字串前綴組合與 localStorage[...]。
+# 經 helper function 傳遞或更複雜運算形成的 key，仍需人工核對。
+def resolve_storage_key(expression, string_vars, seen=None):
+    expression = expression.strip()
+    seen = seen or set()
+    tick = chr(96)
+    template_open = chr(36) + "{"
+
+    if expression.startswith(tick) and expression.endswith(tick):
+        value = expression[1:-1]
+        if template_open not in value:
+            return value
+        prefix = value.split(template_open, 1)[0]
+        if prefix:
+            return prefix + "*"
+        if value.startswith(template_open):
+            close = value.find("}", len(template_open))
+            if close > len(template_open):
+                name = value[len(template_open):close]
+                base = resolve_storage_key(name, string_vars, seen)
+                if base is not None:
+                    suffix = value[close + 1:].split(template_open, 1)[0]
+                    return base.rstrip("*") + suffix + "*"
+        return None
+
+    if len(expression) >= 2 and expression[0] in "'\"" and expression[-1] == expression[0]:
+        return expression[1:-1]
+
+    if re.fullmatch(r"[A-Za-z_$][\w$]*", expression):
+        if expression in seen or expression not in string_vars:
+            return None
+        return resolve_storage_key(string_vars[expression], string_vars, seen | {expression})
+
+    parts = re.split(r"\s*\+\s*", expression, maxsplit=1)
+    if len(parts) == 2:
+        left = resolve_storage_key(parts[0], string_vars, seen)
+        right = resolve_storage_key(parts[1], string_vars, seen)
+        if left is not None and left.endswith("*"):
+            return left
+        if left is not None and right is not None:
+            return left + right
+        if left is not None:
+            return left + "*"
+    return None
+
+
+def storage_keys(text):
+    string_vars = {}
+    literal_decl_pat = re.compile(
+        r"""\b(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*(['"])(.*?)\2""",
+        re.S,
+    )
+    for match in literal_decl_pat.finditer(text):
+        # 保留引號，解析時才會被當成字串而不是變數名稱
+        string_vars[match.group(1)] = match.group(2) + match.group(3) + match.group(2)
+
+    tick = chr(96)
+    template_decl_pat = re.compile(
+        r"\b(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*" + tick + r"([^" + tick + r"]*)" + tick,
+        re.S,
+    )
+    for match in template_decl_pat.finditer(text):
+        string_vars[match.group(1)] = tick + match.group(2) + tick
+
+    keys, unresolved = set(), set()
+    call_pat = re.compile(
+        r"""\blocalStorage\s*\.\s*(?:getItem|setItem|removeItem)\s*\(\s*([^,)\n]+)""",
+        re.I,
+    )
+    bracket_pat = re.compile(r"""\blocalStorage\s*\[\s*([^]\n]+)\s*\]""", re.I)
+    for pattern in (call_pat, bracket_pat):
+        for match in pattern.finditer(text):
+            key = resolve_storage_key(match.group(1), string_vars)
+            if key:
+                keys.add(key)
+            else:
+                unresolved.add(match.group(1).strip())
+    return keys, unresolved
+
+
 key_owner = defaultdict(set)
 for p in html_files():
-    for key in set(key_pat.findall(p.read_text(encoding="utf-8"))):
+    text = p.read_text(encoding="utf-8")
+    keys, unresolved = storage_keys(text)
+    for key in keys:
         key_owner[key].add(rel(p))
+    for expr in sorted(unresolved):
+        warn(f"{rel(p)} 的 localStorage 鍵無法靜態解析：{expr!r}（請人工確認前綴）")
 for key, files in sorted(key_owner.items()):
     if key.startswith(RESERVED_PREFIXES):
         err(f"localStorage 鍵 {key!r} 使用了歷史站的前綴（{', '.join(sorted(files))}）")
@@ -64,13 +166,33 @@ for key, files in sorted(key_owner.items()):
     if not re.search(r"[-_]", key):
         msg = f"localStorage 鍵 {key!r} 沒有前綴（{', '.join(sorted(files))}）"
         (warn if key in LEGACY_KEYS else err)(msg)
+    # 前綴要登記在 CLAUDE.md，而且登記的頁面要對得上
+    if PREFIX_REGISTRY and key not in LEGACY_KEYS and not key.startswith(RESERVED_PREFIXES):
+        matched = [pre for pre in PREFIX_REGISTRY if pre and key.startswith(pre)]
+        if not matched:
+            err(f"localStorage 鍵 {key!r} 的前綴沒有登記在 CLAUDE.md 前綴表（{', '.join(sorted(files))}）")
+        else:
+            owner = PREFIX_REGISTRY[max(matched, key=len)]
+            owner_files = set(re.findall(r"[\w./-]+\.html", owner))
+            for f in sorted(files):
+                if f not in owner_files:
+                    err(f"localStorage 鍵 {key!r} 在 {f} 使用，但 CLAUDE.md 登記的頁面是：{owner}")
 
 # 3. 教師版不可上線
+teacher_marker_pat = re.compile(
+    # 只比對完整標記，避免 { teacher: ... } 或說明文字裡的「teacher:」誤判
+    r"""teacher:(?:start|end)\b|(?:<!--|/\*)\s*student:|:student\s*(?:-->|\*/)"""
+    r"""|id\s*=\s*["']teacher-mode["']|class\s*=\s*["'][^"']*\bteacher-note\b|st\.teacher\b""",
+    re.I,
+)
 for p in html_files():
     text = p.read_text(encoding="utf-8")
     title = re.search(r"<title>([^<]*)", text)
     if title and "教師" in title.group(1):
         err(f"{rel(p)} 的標題含「教師」，教師版不能放上公開網站")
+    marker = teacher_marker_pat.search(text)
+    if marker:
+        err(f"{rel(p)} 殘留教師版或學生版標記：{marker.group(0)!r}")
 
 # 4. 手機基本要求與重複 id
 for p in html_files():

@@ -14,9 +14,9 @@
 
 1. **只放學生版。** 含答案、教師手冊、錯誤概念講解的教師版，一律不能進 repo（repo 是公開的）。同一個模擬若有教師版，以腳本從教師版產生學生版，只提交學生版。
    - 教師版放在 repo 外，裡面的教師內容一律加標記：HTML 用 `<!-- teacher:start -->…<!-- teacher:end -->`，JS/CSS 用 `/* teacher:start */…/* teacher:end */`；只在學生版出現的替代內容用 `<!--student:…:student-->` 或 `/*student:…:student*/`。
-   - 用 `python3 scripts/build_student.py <教師版> <學生版>` 產生學生版；腳本發現殘留的教師內容會報錯、不寫檔。沒有標記的教師內容腳本抓不到，所以新寫或修改教師版時，就要同時加標記。
-2. **不放學生個資。** 不放學生作答資料、成績、照片或班級座號。學生作品的署名方式要先問老師。
-3. **localStorage 一定要加前綴。** `cwkuo99.github.io` 底下的所有網站共用同一個來源（含歷史複習站 `history-review`）。每個頁面使用專屬前綴，並登記在下表。新頁面要先選一個不重複的前綴。讀寫都包在 try/catch 裡，沒有儲存功能時，頁面也要能正常運作。
+   - 用 `python3 scripts/build_student.py <教師版> <學生版>` 產生學生版；腳本發現殘留的教師內容會報錯、不寫檔。沒有標記的教師內容腳本抓不到，所以新寫或修改教師版時，就要同時加標記。公開頁的 `scripts/check.py` 會攔殘留標記，但無法辨識未標記的教師內容，仍要人工檢查。
+2. **不放學生個資。** 不放學生作答資料、成績、照片或班級座號。學生作品公開署名只放名，不放姓、班級或座號；署名呈現先和老師確認。
+3. **localStorage 一定要加前綴。** `cwkuo99.github.io` 底下的所有網站共用同一個來源（含歷史複習站 `history-review`）。每個頁面使用專屬前綴，並登記在下表（`scripts/check.py` 會讀這張表：前綴沒登記、或登記的頁面對不上，都會報錯）。新頁面要先選一個不重複的前綴。讀寫都包在 try/catch 裡，沒有儲存功能時，頁面也要能正常運作。
 
    | 前綴 | 頁面 |
    | --- | --- |
@@ -27,6 +27,7 @@
    | `heatlab-` | heat_lab.html |
    | `heatpow-` | heat_power.html |
    | `heatbook-` | heat_book.html |
+   | `element_rain_` | game_rain.html |
    | `matterlab-` | matter_lab.html |
    | `matterhub-` | matter_hub.html |
    | `pc-` | 另一個 repo：課程站（同一個來源，不要用這個前綴） |
@@ -44,5 +45,5 @@
 - 改完執行 `python3 scripts/check.py`，必須沒有錯誤才能 commit。
 - 用 Playwright 在 390px 和 1280px 寬度截圖看過，並確認 console 沒有錯誤。
 - 一個 commit 只做一件事，commit 訊息用中文寫「頁面：做了什麼」，例如 `聲音模擬實驗室：修正手機聽不到聲音`。
-- 推送前先 `git fetch origin main && git rebase origin/main`。推送後約 1 分鐘，GitHub Pages 才會更新。
+- 推送前先 `git fetch origin main`，再用 `git merge-base --is-ancestor origin/main HEAD` 檢查：main 已包含在分支內就不必 rebase；沒包含才 `git rebase origin/main`。若分支裡有 merge commit（例如之前合併過 main），不要 rebase（會重播舊 commit 造成衝突），改用 `git merge origin/main`。推送後約 1 分鐘，GitHub Pages 才會更新。
 - 每次交付時，最後列出 2–3 個可能的邏輯盲點或邊界情況（例如極端數值、手機瀏覽器差異、學生可能的誤解）。
