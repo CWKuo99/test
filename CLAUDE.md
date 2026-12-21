@@ -14,8 +14,8 @@
 
 1. **只放學生版。** 含答案、教師手冊、錯誤概念講解的教師版，一律不能進 repo（repo 是公開的）。同一個模擬若有教師版，以腳本從教師版產生學生版，只提交學生版。
    - 教師版放在 repo 外，裡面的教師內容一律加標記：HTML 用 `<!-- teacher:start -->…<!-- teacher:end -->`，JS/CSS 用 `/* teacher:start */…/* teacher:end */`；只在學生版出現的替代內容用 `<!--student:…:student-->` 或 `/*student:…:student*/`。
-   - 用 `python3 scripts/build_student.py <教師版> <學生版>` 產生學生版；腳本發現殘留的教師內容會報錯、不寫檔。沒有標記的教師內容腳本抓不到，所以新寫或修改教師版時，就要同時加標記。
-2. **不放學生個資。** 不放學生作答資料、成績、照片或班級座號。學生作品的署名方式要先問老師。
+   - 用 `python3 scripts/build_student.py <教師版> <學生版>` 產生學生版；腳本發現殘留的教師內容會報錯、不寫檔。沒有標記的教師內容腳本抓不到，所以新寫或修改教師版時，就要同時加標記。 公開頁的 `scripts/check.py` 會攔殘留標記，但無法辨識未標記的教師內容，仍要人工檢查。
+2. **不放學生個資。** 不放學生作答資料、成績、照片或班級座號。學生作品公開署名只放名，不放姓、班級或座號；署名呈現先和老師確認。
 3. **localStorage 一定要加前綴。** `cwkuo99.github.io` 底下的所有網站共用同一個來源（含歷史複習站 `history-review`）。每個頁面使用專屬前綴，並登記在下表。新頁面要先選一個不重複的前綴。讀寫都包在 try/catch 裡，沒有儲存功能時，頁面也要能正常運作。
 
    | 前綴 | 頁面 |
@@ -27,6 +27,9 @@
    | `heatlab-` | heat_lab.html |
    | `heatpow-` | heat_power.html |
    | `heatbook-` | heat_book.html |
+   | `element_rain_` | game_rain.html |
+   | `matterlab-` | matter_lab.html |
+   | `matterhub-` | matter_hub.html |
    | `pc-` | 另一個 repo：課程站（同一個來源，不要用這個前綴） |
    | `periodic_game_scores`（舊，未加前綴） | game_periodtable.html |
    | `sciUltraS…`（舊，未加前綴） | students/student_kai_game_202601012.html |
