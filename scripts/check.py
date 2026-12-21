@@ -103,7 +103,8 @@ def storage_keys(text):
         re.S,
     )
     for match in literal_decl_pat.finditer(text):
-        string_vars[match.group(1)] = match.group(3)
+        # 保留引號，解析時才會被當成字串而不是變數名稱
+        string_vars[match.group(1)] = match.group(2) + match.group(3) + match.group(2)
 
     tick = chr(96)
     template_decl_pat = re.compile(
