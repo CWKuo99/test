@@ -345,6 +345,40 @@ h3{font-size:18px;margin:14px 0 8px;font-weight:700}
   flex-wrap:wrap;
 }
 .pair input[type=range]{width:145px}
+.rel-layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:16px;align-items:start}
+.rel-controls{display:grid;gap:8px;min-width:0}
+.rel-controls .rel-factor{display:grid;grid-template-columns:minmax(0,1fr) minmax(78px,1.05fr) auto;gap:6px;min-width:0;flex-wrap:nowrap}
+.rel-controls .rel-factor input[type=range]{width:100%;min-width:0}
+.rel-factor-label{display:flex;align-items:center;gap:5px;white-space:nowrap}
+.factor-role{display:inline-flex;align-items:center;min-height:26px;padding:1px 7px;border-radius:999px;background:var(--soft);color:var(--muted);font-size:15px;font-weight:700;white-space:nowrap}
+.rel-factor.is-locked .factor-role{background:#e2e8f0;color:#475569}
+.rel-factor.is-driver .factor-role{background:var(--acc-soft);color:var(--acc)}
+.rel-factor.is-derived .factor-role{background:#f1f5f9;color:#475569}
+.locked-summary{display:none;border:1.5px solid #cbd5e1;border-radius:10px;background:#f1f5f9;color:#334155;padding:8px 10px;font-size:16px;font-weight:700;line-height:1.45}
+.rel-range-note{margin:0;font-size:16px}
+.rel-chart{min-width:0}
+.rel-chart canvas{display:block;width:100%;height:auto}
+@media (min-width:900px) and (max-width:1020px){
+  .rel-factor-label{flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;line-height:1.15}
+  .rel-controls .rel-factor{grid-template-columns:68px minmax(55px,1fr) max-content}
+}
+@media (min-width:681px) and (max-width:899px){
+  .rel-layout{grid-template-columns:1fr}
+  .rel-controls{grid-template-columns:1fr}
+  .rel-controls .rel-factor{grid-template-columns:minmax(0,1fr) minmax(100px,1.1fr) max-content}
+}
+@media (max-width:680px){
+  .rel-layout{grid-template-columns:1fr;gap:8px}
+  .rel-controls{display:flex;flex-direction:column;gap:6px}
+  .rel-controls .rel-factor{grid-template-columns:68px minmax(45px,1fr) max-content;gap:5px}
+  .rel-factor-label{flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;line-height:1.15}
+  .rel-factor-label .lab{font-size:16px}
+  .factor-role{font-size:15px;padding:1px 5px}
+  .rel-factor > b{white-space:nowrap;font-size:16px}
+  .rel-factor.is-locked{display:none}
+  .locked-summary{display:block}
+  .rel-chart canvas{max-width:100%}
+}
 .seg{
   display:inline-flex;
   flex-wrap:wrap;
@@ -1326,29 +1360,35 @@ body.show-mq .mnode .mq{display:block}
         <button data-v="s,dt">固定 S、ΔT</button>
       </div>
     </div>
-    <div class="bar">
-      <div class="pair">
-        <span class="lab" id="s3-lbl-h">熱量 H</span>
-        <input type="range" id="s3-h" min="200" max="4000" step="50" value="1000" aria-label="熱量 H">
-        <b data-probe="h">1000 卡</b>
+    <div class="rel-layout">
+      <div class="rel-controls" id="s3-rel-controls">
+        <div class="locked-summary" data-probe="s3-locked" hidden></div>
+        <div class="pair rel-factor" data-factor="h">
+          <span class="lab rel-factor-label" id="s3-lbl-h"><span>熱量 H</span><span class="factor-role" data-probe="role-h">固定</span></span>
+          <input type="range" id="s3-h" min="200" max="4000" step="50" value="1000" aria-label="熱量 H">
+          <b data-probe="h">1000 卡</b>
+        </div>
+        <div class="pair rel-factor" data-factor="m">
+          <span class="lab rel-factor-label" id="s3-lbl-m"><span>質量 m</span><span class="factor-role" data-probe="role-m">固定</span></span>
+          <input type="range" id="s3-m" min="20" max="400" step="10" value="100" aria-label="質量 m">
+          <b data-probe="m">100 g</b>
+        </div>
+        <div class="pair rel-factor" data-factor="s">
+          <span class="lab rel-factor-label" id="s3-lbl-s"><span>比熱 S</span><span class="factor-role" data-probe="role-s">你調</span></span>
+          <input type="range" id="s3-s" min="0.1" max="1.0" step="0.05" value="0.5" aria-label="比熱 S">
+          <b data-probe="s">0.50 卡／公克·℃</b>
+        </div>
+        <div class="pair rel-factor" data-factor="dt">
+          <span class="lab rel-factor-label" id="s3-lbl-dt"><span>溫升 ΔT</span><span class="factor-role" data-probe="role-dt">跟著變</span></span>
+          <input type="range" id="s3-dt" min="2" max="100" step="0.5" value="20" aria-label="溫升 ΔT">
+          <b data-probe="dt">20.0℃</b>
+        </div>
+        <div class="panel warn rel-range-note" id="s3-range-note" aria-live="polite" hidden></div>
       </div>
-      <div class="pair">
-        <span class="lab" id="s3-lbl-m">質量 m</span>
-        <input type="range" id="s3-m" min="20" max="400" step="10" value="100" aria-label="質量 m">
-        <b data-probe="m">100 g</b>
-      </div>
-      <div class="pair">
-        <span class="lab" id="s3-lbl-s">比熱 S</span>
-        <input type="range" id="s3-s" min="0.1" max="1.0" step="0.05" value="0.5" aria-label="比熱 S">
-        <b data-probe="s">0.50 卡／公克·℃</b>
-      </div>
-      <div class="pair">
-        <span class="lab" id="s3-lbl-dt">溫升 ΔT</span>
-        <input type="range" id="s3-dt" min="2" max="100" step="0.5" value="20" aria-label="溫升 ΔT">
-        <b data-probe="dt">20.0℃</b>
+      <div class="rel-chart">
+        <canvas id="s3-cv-rel" aria-label="甲乙兩物體四量長條比較圖"></canvas>
       </div>
     </div>
-    <canvas id="s3-cv-rel" aria-label="甲乙兩物體四量長條比較圖"></canvas>
     <div class="panel" id="s3-rel-note"></div>
 
     <h3>自編關係快問快答</h3>
@@ -1520,6 +1560,7 @@ body.show-mq .mnode .mq{display:block}
         <li>沸騰（100℃，汽化熱 540 卡／公克）：吸熱 54000 卡，需 <b>54.00 分</b>（累計 73 分）</li>
         <li>水蒸氣升溫（100→120℃，S＝0.48）：吸熱 960 卡，需 <b>0.96 分</b>（累計 73.96 分）</li>
       </ul>
+      <p style="margin:8px 0 0">平台段溫度不變的前提：純物質、壓力固定（1 大氣壓）、穩定加熱、整杯溫度均勻（要攪拌）。</p>
     </div>
   </div>
 
@@ -2808,6 +2849,8 @@ const HB = (() => {
     qIdx: 0, qPick: null,
     cliMode: 'coast', hour: 14, dayPlaying: false
   };
+  let relDriver = 's';
+  let relClampMessages = [];
 
   const cvGly = HB.setupCanvas($('#s3-cv-gly'), w => w < 520 ? 300 : 340);
   const cvRel = HB.setupCanvas($('#s3-cv-rel'), w => w < 520 ? 270 : 280);
@@ -2934,37 +2977,105 @@ const HB = (() => {
   // 3. Four-variable Relationship Tool (H = m * S * dT)
   const ALL_VARS = ['h', 'm', 's', 'dt'];
   const BOUNDS = { h: [200, 4000], m: [20, 400], s: [0.1, 1.0], dt: [2, 100] };
+  const STEPS = { h: 50, m: 10, s: 0.05, dt: 0.5 };
+  const REL_NAMES = { h: '熱量 H', m: '質量 m', s: '比熱 S', dt: '溫升 ΔT' };
+  const REL_FORMAT = { h: v => `${Math.round(v)} 卡`, m: v => `${v.toFixed(0)} g`, s: v => `${v.toFixed(2)} 卡／公克·℃`, dt: v => `${v.toFixed(1)}℃` };
   function clampVar(k, v) { return Math.max(BOUNDS[k][0], Math.min(BOUNDS[k][1], v)); }
+  function snapVar(k, v) {
+    return Number((BOUNDS[k][0] + Math.round((clampVar(k, v) - BOUNDS[k][0]) / STEPS[k]) * STEPS[k]).toFixed(8));
+  }
+
+  function solveValue(k, v) {
+    if (k === 'h') v.h = v.m * v.s * v.dt;
+    else if (k === 'm') v.m = v.h / (v.s * v.dt);
+    else if (k === 's') v.s = v.h / (v.m * v.dt);
+    else if (k === 'dt') v.dt = v.h / (v.m * v.s);
+  }
 
   function solveRemaining(changedKey) {
     const free = ALL_VARS.filter(k => !ST.fix.includes(k));
     const dep = free.find(k => k !== changedKey) || free[1];
     const v = ST.val;
-    if (dep === 'h') v.h = v.m * v.s * v.dt;
-    else if (dep === 'm') v.m = v.h / (v.s * v.dt);
-    else if (dep === 's') v.s = v.h / (v.m * v.dt);
-    else if (dep === 'dt') v.dt = v.h / (v.m * v.s);
+    relClampMessages = [];
+    solveValue(dep, v);
+    if (v[dep] < BOUNDS[dep][0] || v[dep] > BOUNDS[dep][1]) {
+      const edge = v[dep] < BOUNDS[dep][0] ? 0 : 1;
+      v[dep] = BOUNDS[dep][edge];
+      relClampMessages.push({ key: dep, edge });
+      solveValue(changedKey, v);
+      if (v[changedKey] < BOUNDS[changedKey][0] || v[changedKey] > BOUNDS[changedKey][1]) {
+        const driverEdge = v[changedKey] < BOUNDS[changedKey][0] ? 0 : 1;
+        v[changedKey] = BOUNDS[changedKey][driverEdge];
+        relClampMessages.push({ key: changedKey, edge: driverEdge });
+      } else {
+        v[changedKey] = snapVar(changedKey, v[changedKey]);
+      }
+      solveValue(dep, v);
+      if (v[dep] < BOUNDS[dep][0] || v[dep] > BOUNDS[dep][1]) {
+        const finalEdge = v[dep] < BOUNDS[dep][0] ? 0 : 1;
+        v[dep] = BOUNDS[dep][finalEdge];
+        const previous = relClampMessages.find(x => x.key === dep);
+        if (previous) previous.edge = finalEdge;
+        else relClampMessages.push({ key: dep, edge: finalEdge });
+      }
+    }
+  }
+
+  function applyRelChange(k, rawValue) {
+    const raw = Number(rawValue);
+    const directEdge = raw < BOUNDS[k][0] ? 0 : (raw > BOUNDS[k][1] ? 1 : null);
+    const bounded = clampVar(k, raw);
+    ST.val[k] = directEdge === null ? snapVar(k, bounded) : bounded;
+    relDriver = k;
+    solveRemaining(k);
+    if (directEdge !== null && !relClampMessages.some(x => x.key === k)) {
+      relClampMessages.unshift({ key: k, edge: directEdge });
+    }
   }
 
   function updateRelUI() {
+    const free = ALL_VARS.filter(k => !ST.fix.includes(k));
+    if (!free.includes(relDriver)) relDriver = free[0];
+    const dependent = free.find(k => k !== relDriver) || free[1];
+    const roles = {};
+    ALL_VARS.forEach(k => { roles[k] = ST.fix.includes(k) ? '固定' : (k === relDriver ? '你調' : '跟著變'); });
     ALL_VARS.forEach(k => {
       const locked = ST.fix.includes(k);
       const inp = $('#s3-' + k);
       inp.disabled = locked;
+      inp.step = roles[k] === '跟著變' ? 'any' : String(STEPS[k]);
       inp.value = clampVar(k, ST.val[k]);
-      $('#s3-lbl-' + k).textContent = ({ h: '熱量 H', m: '質量 m', s: '比熱 S', dt: '溫升 ΔT' }[k]) + (locked ? '（固定）' : '');
+      const pair = $(`#s3-lbl-${k}`).closest('.rel-factor');
+      const roleEl = $(`[data-probe="role-${k}"]`);
+      roleEl.textContent = roles[k];
+      pair.classList.toggle('is-locked', locked);
+      pair.classList.toggle('is-driver', k === relDriver);
+      pair.classList.toggle('is-derived', k === dependent);
     });
     $('[data-probe="h"]').textContent = `${Math.round(ST.val.h)} 卡`;
     $('[data-probe="m"]').textContent = `${ST.val.m.toFixed(0)} g`;
     $('[data-probe="s"]').textContent = `${ST.val.s.toFixed(2)} 卡／公克·℃`;
     $('[data-probe="dt"]').textContent = `${ST.val.dt.toFixed(1)}℃`;
 
-    const free = ALL_VARS.filter(k => !ST.fix.includes(k));
-    const names = { h: '熱量 H', m: '質量 m', s: '比熱 S', dt: '溫升 ΔT' };
+    const lockedKeys = ALL_VARS.filter(k => ST.fix.includes(k));
+    const lockedChip = $('[data-probe="s3-locked"]');
+    lockedChip.textContent = `🔒 ${lockedKeys.map(k => `${REL_NAMES[k]}＝${REL_FORMAT[k](ST.val[k])}`).join('、')}`;
+    lockedChip.hidden = false;
+    const rangeNote = $('#s3-range-note');
+    if (relClampMessages.length) {
+      rangeNote.textContent = relClampMessages.map(({ key, edge }) =>
+        `已到模擬範圍${edge ? '上限' : '下限'}：${REL_NAMES[key]}${edge ? '最大' : '最小'} ${key === 's' ? BOUNDS[key][edge].toFixed(1) : (key === 'dt' ? BOUNDS[key][edge].toFixed(0) : BOUNDS[key][edge])}${key === 'h' ? ' 卡' : key === 'm' ? ' g' : key === 's' ? '（卡／公克·℃）' : '℃'}（這是模擬設定的範圍，不是物理限制）`
+      ).join('；');
+      rangeNote.hidden = false;
+    } else {
+      rangeNote.textContent = '';
+      rangeNote.hidden = true;
+    }
+
     const isInverse = !free.includes('h'); // H fixed -> remaining two are inversely proportional
     $('#s3-rel-note').innerHTML =
-      `固定 <b>${names[ST.fix[0]]}</b> 與 <b>${names[ST.fix[1]]}</b> 時，` +
-      `<b>${names[free[0]]}</b> 與 <b>${names[free[1]]}</b> 成 <b>${isInverse ? '反比' : '正比'}</b>（甲為基準、乙為目前調整值）。`;
+      `固定 <b>${REL_NAMES[ST.fix[0]]}</b> 與 <b>${REL_NAMES[ST.fix[1]]}</b> 時，` +
+      `<b>${REL_NAMES[free[0]]}</b> 與 <b>${REL_NAMES[free[1]]}</b> 成 <b>${isInverse ? '反比' : '正比'}</b>（甲為基準、乙為目前調整值）。`;
     drawRel();
   }
 
@@ -2981,7 +3092,7 @@ const HB = (() => {
       { k: 'dt', label: '溫升 ΔT', max: 100, fmt: v => v.toFixed(1) }
     ];
     const topPad = 36, rowH = (H - topPad - 12) / 4;
-    const lblW = 86, cmpW = 56, barL = lblW, barR = W - cmpW - 14, barW = Math.max(80, barR - barL);
+    const lblW = 132, cmpW = 56, barL = lblW, barR = W - cmpW - 14, barW = Math.max(60, barR - barL);
 
     // Legend
     c.font = `bold 16px ${HB.FONT}`;
@@ -2997,10 +3108,11 @@ const HB = (() => {
       const a = BASE[r.k], b = ST.val[r.k];
       const rel = Math.abs(b - a) / Math.max(a, 0.01) < 0.02 ? '＝' : (a > b ? '＞' : '＜');
 
-      c.fillStyle = locked ? '#64748b' : '#0f172a';
-      c.font = `${locked ? '' : 'bold '}16px ${HB.FONT}`;
+      const roleMark = locked ? '🔒' : (r.k === relDriver ? '✋' : '→');
+      c.fillStyle = locked ? '#64748b' : (r.k === relDriver ? '#059669' : '#475569');
+      c.font = `bold 16px ${HB.FONT}`;
       c.textAlign = 'right'; c.textBaseline = 'middle';
-      c.fillText(r.label, lblW - 10, y + rowH / 2);
+      c.fillText(`${roleMark} ${r.label}`, lblW - 10, y + rowH / 2);
 
       // Bar A (甲)
       const wA = Math.min(barW, (a / r.max) * barW);
@@ -3023,13 +3135,14 @@ const HB = (() => {
   HB.seg($('#s3-fix-seg'), v => {
     ST.fix = v.split(',');
     ST.val = Object.assign({}, BASE);
+    relDriver = ALL_VARS.find(k => !ST.fix.includes(k));
+    relClampMessages = [];
     updateRelUI();
   });
   ALL_VARS.forEach(k => {
     $('#s3-' + k).addEventListener('input', e => {
       if (ST.fix.includes(k)) return;
-      ST.val[k] = Number(e.target.value);
-      solveRemaining(k);
+      applyRelChange(k, e.target.value);
       updateRelUI();
     });
   });
@@ -3197,9 +3310,19 @@ const HB = (() => {
   HB.registerSet(['t53', 'glyTime', 's3-t'], v => { ST.playing = false; ST.tMin = Math.max(0, Math.min(3, Number(v))); updateGlyUI(); });
   HB.registerSet(['targetRise53', 's3-dtline'], v => { ST.targetDT = Math.max(5, Math.min(40, Number(v))); updateGlyUI(); });
   HB.registerSet(['substance', 's3-mat'], v => { if (MATS.some(x => x.key === v)) { ST.matKey = v; renderBars(); } });
-  HB.registerSet(['fix', 's3-fix'], v => { ST.fix = String(v).split(','); ST.val = Object.assign({}, BASE); updateRelUI(); });
+  HB.registerSet(['fix', 's3-fix'], v => {
+    ST.fix = String(v).split(',');
+    ST.val = Object.assign({}, BASE);
+    relDriver = ALL_VARS.find(k => !ST.fix.includes(k));
+    relClampMessages = [];
+    updateRelUI();
+  });
   ALL_VARS.forEach(k => {
-    HB.registerSet([k, 's3-' + k], v => { ST.val[k] = Number(v); solveRemaining(k); updateRelUI(); });
+    HB.registerSet([k, 's3-' + k], v => {
+      if (ST.fix.includes(k)) return;
+      applyRelChange(k, v);
+      updateRelUI();
+    });
   });
   HB.registerSet(['climate', 's3-cli'], v => { ST.cliMode = v === 'desert' || v === 'city' ? 'city' : 'coast'; updateSeaUI(); });
   HB.registerSet(['hour', 's3-hr'], v => { ST.hour = Math.max(0, Math.min(24, Number(v))); updateSeaUI(); });
@@ -3709,13 +3832,9 @@ const HB = (() => {
     c.font = `bold 16px ${HB.FONT}`; c.textAlign = 'center';
     c.fillStyle = '#b45309';
     c.textBaseline = 'bottom';
-    c.fillText('熔化（式子不能用）', ax.tx(0.24), ax.ty(0) - 8);
+    c.fillText('熔化', ax.tx(0.24), ax.ty(0) - 8);
     c.textBaseline = 'top';
-    c.fillText('沸騰（式子不能用）', ax.tx(0.70), ax.ty(100) + 10);
-
-    c.fillStyle = '#6d28d9';
-    c.textBaseline = 'middle';
-    c.fillText('H=mSΔT', ax.tx(0.42), ax.ty(50));
+    c.fillText('沸騰', ax.tx(0.70), ax.ty(100) + 10);
 
     // Current dot
     const ev = curveEval(ST.cMin);
@@ -5035,7 +5154,7 @@ const HB = (() => {
          '切換海邊與城市，比較一天之中最高溫和最低溫的差距。'],
     s4: ['按「自動升溫」，同時看左邊的體積變化和右邊的粒子間距。',
          '把水溫從 0℃ 慢慢拖到 10℃，找出體積最小的位置。',
-         '按各階段按鈕，比較斜線段和平台段時，粒子圖怎麼變。',
+         '按各階段按鈕，比較斜線段和平台段時粒子圖怎麼變；再比較冰、水、水蒸氣三段斜線的傾斜程度。',
          '點每個箭頭，分辨哪些變化吸熱、哪些放熱。'],
     s5: ['換成鐵、玻璃、木頭各播放一次，比較同樣時間後的中點溫度。',
          '底部加熱、上方加熱各播放一次，比較上層和底層的溫度。',
