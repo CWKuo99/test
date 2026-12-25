@@ -2701,7 +2701,7 @@ function drawParts(real) {
   const nS = Math.round(n * st.s), sl = SUB[S.sub], heat = (st.T - sl.lo) / (sl.hi - sl.lo);
   const x0 = (W - (cols - 1) * 26 * k) / 2, yb = H - 20 - R - 4;
   for (let i = 0; i < n; i++) {
-    const p = parts[i], gx = x0 + (i % cols) * 26 * k, gy = yb - Math.floor(i / cols) * 25 * k, solid = i < nS;
+    const p = parts[i], gx = x0 + (i % cols) * 26 * k, gy = yb - Math.floor(i / cols) * 25 * k, solid = S.sub === 'water' ? i >= n - nS : i < nS;   // 冰浮在水面，固態萘沉在底部
     if (solid) { p.dx *= .85; p.dy *= .85; }
     else {
       const f = 26 * k, a = Math.min(1, real * 12);
