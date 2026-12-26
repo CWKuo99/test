@@ -1553,6 +1553,12 @@ body.show-mq .mnode .mq{display:block}
     </div>
     <canvas id="s4-cv-ph" aria-label="固液氣三態變化吸熱與放熱方向圖"></canvas>
     <div class="panel" id="s4-ph-info"></div>
+    <div class="advbox advonly" hidden>
+      <b>進階｜冷氣機怎麼搬走熱</b>：室內機裡的液態冷媒汽化，吸收室內空氣的熱；氣態冷媒到室外機後被壓縮、凝結成液態，把熱放到室外。
+    </div>
+    <div class="advbox advonly" hidden>
+      <b>進階｜熱與化學變化</b>：藍色的含水硫酸銅晶體加熱後失去水，變成白色粉末，過程吸熱。白色粉末加水又變回藍色，過程放熱。
+    </div>
   </div>
 
 </section>
@@ -5229,6 +5235,13 @@ body:has(#hx[open]){overflow:hidden}
  #hx .hx-host .m-fold[aria-expanded=true]::after{content:'▴'}
  #hx .hx-host .m-fold[aria-expanded=false]+#ccSet{display:none}
 }
+#hx button{min-width:44px}
+#hx .st-row{flex-wrap:nowrap;gap:6px;margin:0 0 6px}
+#hx .st-row b{min-width:42px}
+#hx .st-row span{white-space:nowrap}
+#hx .st-row button{padding:8px 10px}
+#hx .hx-facts .tbl{width:100%;background:#fff}
+#hx .tbl th,#hx .tbl td{padding:6px 8px}
 </style>
 <dialog id="hx" aria-labelledby="hx-title">
  <div class="hx-head"><span id="hx-section"></span><h2 id="hx-title"></h2><button id="hx-reset">重設</button><button id="hx-close" aria-label="關閉探究">關閉</button></div>
@@ -5742,10 +5755,14 @@ const modules={
  proof:[3,'比熱判斷','兩物體吸收相同熱量。只憑目前看得到的資料，能比較比熱嗎？','假設相同的穩定熱源、相同加熱時間，熱量完全被物體吸收且無相變。材質是用來比較的假想材料。'],
  expand:[4,'熱脹冷縮的應用','先預測，再改變溫度，看看長度和孔的大小怎麼變。','線膨脹係數：鋼筋混凝土 1.2×10⁻⁵／℃，銅 1.7×10⁻⁵／℃。伸縮縫兩側各為一段等長的橋面，每段以中點固定，縫寬的變化等於一段橋面的長度變化；圖中橋長未按比例。環與球在 20℃ 時內徑 25.000 mm、直徑 25.040 mm，圖中的大小變化放大 60 倍。乒乓球為示意圖。'],
  curve:[4,'加熱與冷卻曲線','先做完一條曲線，再改一個條件，預測水平段會怎樣變化。','1 大氣壓下的純物質，每分鐘吸收或移走的熱量固定，內部溫度均勻，不計過冷。比熱（卡／g·℃）：冰 0.50、水 1.0、固態萘 0.34、液態萘 0.41。熔化熱：冰 80、萘 35.5 卡／g。'],
+ boil:[4,'蒸發與沸騰','先預測，再比較不加熱、小火、大火時的水溫和水量。','200 g、25℃ 的水，1 大氣壓。小火每分鐘供給 500 卡、大火 1000 卡，全部由水吸收，不計散熱與容器。水的汽化熱取 540 卡／g。沸騰前的蒸發沒有計入；不加熱時每小時約蒸發 1 g，是概略值，會隨溼度、風和杯口大小改變。'],
+ state:[4,'用熔點、沸點判斷狀態','調整溫度，比較它和熔點、沸點的高低。','1 大氣壓下的熔點與沸點，取整數℃。酒精指純乙醇。氧、水銀、萘只看資料判斷，不做實驗。'],
  coin:[5,'錢幣包白布','用點燃的線香碰白布。先預測會不會燒破，再播放。','示意模型：線香紅熱端取 600℃，布約在 300℃ 以上燒破，錢幣取 3.8 g 的銅（約一元硬幣）。只計算接觸點的熱收支，溫度是概略值，用來比較不同做法。實際操作時請由老師示範，線香碰布的時間不要太久。'],
- beaker:[5,'燒杯加熱位置','先預測水往哪裡流，再加熱。','400 g、20℃ 的水，熱源每秒供給 15 卡，不計散熱與水面蒸發。水流由簡化的平面模型算出，只用來看方向與上下溫差。']
+ beaker:[5,'燒杯加熱位置','先預測水往哪裡流，再加熱。','400 g、20℃ 的水，熱源每秒供給 15 卡，不計散熱與水面蒸發。水流由簡化的平面模型算出，只用來看方向與上下溫差。'],
+ flask:[5,'拆解保溫瓶','拿掉一種設計，看看多了哪一條傳熱的路。','示意模型：500 g 的水，室溫 25℃，瓶內水溫均勻，散熱快慢和內外溫差成正比，各條路的傳熱量直接相加。各項設計的影響是概略值，不是某個品牌的實測。棉被以厚度與傳熱量成反比計算，棉絮層的導熱係數取 0.04 W／(m·K)。'],
+ radiate:[5,'溫度與輻射','改變物體的溫度，比較它放出和吸收的輻射。','理想的黑色表面，周圍各方向都是 25℃。只計算輻射，不計傳導與對流。數字是相對值，把 25℃ 時放出的輻射當作 100。']
 };
-const ids=['tube','liquid','axes','reverse','mix','balls','proof','expand','curve','coin','beaker'];
+const ids=['tube','liquid','axes','reverse','mix','balls','proof','expand','curve','boil','state','coin','beaker','flask','radiate'];
 const meta=id=>id==='reverse'?[2,'從末溫反推質量','看兩邊各變了幾度，再判斷哪一杯水比較多。','兩杯水絕熱混合，忽略容器吸熱。橫軸為交換進程示意，計算採未取位的溫度。']:id==='mix'?[3,'不同物質的熱平衡','任選兩種物質，改變質量與初溫，再觀察熱流的方向。',modules.mix[3]]:modules[id];
 const colors=['',['#086899','#e1f3fd'],['#97490d','#fff1d7'],['#066758','#e1f4ed'],['#6d28d9','#ede9fe'],['#be123c','#ffe4e6']];
 const svg=(s,w=420,h=234)=>`<svg viewBox="0 0 ${w} ${h}" aria-hidden="true">${s}</svg>`;
@@ -6140,6 +6157,147 @@ setup.coin=()=>{
 const host=(hid,api)=>()=>{c.hidden=view.hidden=out.hidden=true;c.innerHTML=out.innerHTML=view.innerHTML='';render=()=>{};dlg.querySelector('#'+hid).hidden=false;if(!dlg.open)dlg.showModal();api().open()};
 setup.curve=host('m-cc',()=>HB_CC);
 setup.beaker=host('m-beaker',()=>HB_BK);
+// ===== 第二批共用：先預測再開放操作 =====
+const ask=(q,opts)=>'<div class="hx-cmd">先預測：'+q+'</div>'+row(Object.entries(opts).map(([k,s])=>btn('g-'+k,s)).join(''));
+const mark=(ok,s)=>'<b class="'+(ok?'good">✔ 預測正確':'bad">✘ 再想一下')+'：'+s+'</b>';
+const minus=(x,d=0)=>(x<0?'−':'')+Math.abs(x).toFixed(d);
+// ===== 5-4 蒸發與沸騰 =====
+setup.boil=()=>{
+ const F={room:['不加熱',0],low:['小火',500],high:['大火',1000]},M=200,T0=25,L=540,END=60;
+ Object.assign(v,{f:'low',p:0,guess:''});
+ const at=(k,t)=>{const P=F[k][1];if(!P)return {T:T0,m:M-t/60,boil:false};
+  const tb=M*(100-T0)/P;return t<tb?{T:T0+P*t/M,m:M,boil:false}:{T:100,m:M-(t-tb)*P/L,boil:true}};
+ function form(){
+  c.innerHTML=v.guess?row(Object.entries(F).map(([k,s])=>btn(k,s[0],v.f===k)).join(''))+row(range('p','時間',0,100,1,'%')+btn('play','播放 60 分鐘')+btn('why','比一比',!!v.why)):
+   ask('水已經沸騰，再把火開大，水溫會……',{up:'更高',same:'不變',down:'更低'});
+  render()
+ }
+ for(const k in F)actions[k]=()=>{v.f=k;form()};
+ for(const k of ['up','same','down'])actions['g-'+k]=()=>{v.guess=k;v.p=100;form()};
+ actions.play=()=>play('p');actions.why=()=>{v.why=!v.why;form()};
+ render=()=>{
+  const t=v.guess?v.p/100*END:0,s=at(v.f,t),fire=F[v.f][1]/500,top=196-104*s.m/M;
+  let g='<rect x="22" y="'+top+'" width="126" height="'+(198-top)+'" fill="'+(s.T>=100?'#fecaca':s.T>60?'#fde2d3':'#d6ecfa')+'"/>'+line(22,70,22,198,ink,3)+line(148,70,148,198,ink,3)+line(22,198,148,198,ink,3);
+  if(s.boil)g+=times(fire>1?20:10,i=>'<circle cx="'+(34+(i*47)%104)+'" cy="'+(188-(i*31)%Math.max(20,180-top))+'" r="'+(3+i%4)+'" fill="#fff" stroke="'+A+'" stroke-width="1.5"/>');
+  if(t>0||!v.guess)g+=times(s.boil?5:3,i=>{const x=s.boil?40+i*23:55+i*30;return '<path d="M'+x+','+(top-8)+' q-7,-9 0,-18 t0,-'+(s.boil?18:8)+'" fill="none" stroke="#64748b" stroke-width="2.5"'+(s.boil?'':' stroke-dasharray="3 5"')+'/>'});
+  if(fire)g+=times(fire>1?3:2,i=>'<path d="M'+((fire>1?55:70)+i*30)+',230 q-'+(8+4*fire)+',-12 0,-'+(12+7*fire)+' q'+(8+4*fire)+','+(7*fire)+' 0,'+(12+7*fire)+' Z" fill="#f97316"/>');
+  g+=txt(85,48,num(s.T,1)+'℃',s.T>=100?A:B,'middle',23);
+  const X=m=>214+m/END*186,Y=T=>200-T*1.4;
+  g+=times(3,i=>line(214,Y(i*50),400,Y(i*50))+txt(206,Y(i*50)+6,i*50,ink,'end',17))+times(4,i=>txt(X(i*20),222,i*20,ink,'middle',17))+txt(214,42,'水溫（℃）',ink,'middle',17)+txt(400,246,'時間（分）',ink,'end',17);
+  if(v.guess)for(const k in F){const on=k===v.f;let d='';for(let i=0;i<=60;i++)d+=X(t*i/60)+','+Y(at(k,t*i/60).T)+' ';g+='<polyline points="'+d+'" fill="none" stroke="'+(on?A:'#94a3b8')+'" stroke-width="'+(on?4:2.5)+'"'+(on?'':' stroke-dasharray="6 5"')+'/>'}
+  let info=v.guess?fact(num(t,0)+' 分鐘　'+F[v.f][0],s.boil?'沸騰中，溫度停在 100℃':fire?'還沒沸騰，溫度上升中':'水溫接近室溫',s.boil?'hx-a':'')+
+   fact('剩下的水　'+num(s.m,1)+' g',s.boil?'每分鐘約減少 '+num(F[v.f][1]/L,2)+' g':fire?'沸騰前的蒸發沒有計入':'表面慢慢蒸發（概略值）')+
+   fact(s.boil?'汽化發生在整杯水':'汽化只發生在表面',s.boil?'內部也產生大量氣泡':'蒸發，內部不產生水蒸氣氣泡'):fact('一杯 200 g、25℃ 的水','1 大氣壓');
+  let msg=v.guess?mark(v.guess==='same','1 大氣壓下沸騰時，水溫維持 100℃。火越大，只是水減少得越快。'):'';
+  if(v.why)msg+='<table class="tbl"><thead><tr><th></th><th>蒸發</th><th>沸騰</th></tr></thead><tbody><tr><th>位置</th><td>表面</td><td>表面和內部</td></tr><tr><th>溫度</th><td>不必到沸點</td><td>到達沸點</td></tr><tr><th>快慢</th><td>緩慢</td><td>劇烈，有大量氣泡</td></tr><tr><th>熱量</th><td>吸熱</td><td>吸熱</td></tr></tbody></table>溫度高、有風、表面積大、空氣乾燥，都會讓蒸發變快。';
+  show(svg(g,420,254),info,msg)
+ };form()
+};
+// ===== 5-4 用熔點、沸點判斷狀態 =====
+setup.state=()=>{
+ const D=[['氧',-218,-183],['酒精',-114,78],['水銀',-39,357],['水',0,100],['萘',80,218]],K=['固態','液態','氣態'],C=['#93c5fd','#2563eb','#fdba74'];
+ Object.assign(v,{T:25,quiz:false,ans:{},done:false,n:0});
+ const st=(d,T)=>T<d[1]?0:T<d[2]?1:2,near=T=>D.some(d=>Math.abs(T-d[1])<4||Math.abs(T-d[2])<4);
+ const bank=[-60,150,50,-200,250,90,-20,300];
+ function form(){
+  c.innerHTML=row(btn('free','自己調溫度',!v.quiz)+btn('quiz',v.quiz?'換一個溫度':'考考我'))+
+   (v.quiz?'<div class="hx-cmd">在 '+minus(v.T)+'℃ 時，下列物質各是什麼狀態？</div>':row(range('T','溫度',-220,380,5,'℃')));
+  render()
+ }
+ const rows=()=>D.map((d,i)=>'<div class="hx-row st-row"><b>'+d[0]+'</b>'+K.map((k,j)=>'<button data-do="a'+i+j+'" aria-pressed="'+(v.ans[i]===j)+'">'+k+'</button>').join('')+(v.done?'<span class="'+(v.ans[i]===st(d,v.T)?'good">✔':'bad">✘ '+K[st(d,v.T)])+'</span>':'')+'</div>').join('')+row('<button class="hx-go" data-do="check"'+(Object.keys(v.ans).length<D.length?' disabled':'')+'>檢查</button>');
+ actions.free=()=>{v.quiz=false;v.done=false;form()};
+ actions.quiz=()=>{v.quiz=true;v.done=false;v.ans={};v.T=bank[v.n++%bank.length];form()};
+ D.forEach((d,i)=>K.forEach((k,j)=>actions['a'+i+j]=()=>{if(v.done)return;v.ans[i]=j;form()}));
+ actions.check=()=>{v.done=true;form()};
+ render=()=>{
+  const X=T=>70+(T+220)/600*338,open=!v.quiz||v.done;let g='';
+  D.forEach((d,i)=>{const y=40+i*42,seg=[[-220,d[1]],[d[1],d[2]],[d[2],380]];
+   g+=txt(60,y+19,d[0],ink,'end',19);
+   seg.forEach(([a,b],j)=>g+='<rect x="'+X(a)+'" y="'+y+'" width="'+(X(b)-X(a))+'" height="26" fill="'+(open?C[j]:'#e2e8f0')+'"/>');
+   for(const T of [d[1],d[2]])g+=line(X(T),y-2,X(T),y+28,ink,2.5)});
+  g+=line(X(v.T),30,X(v.T),252,A,3)+txt(Math.max(100,Math.min(372,X(v.T))),22,minus(v.T)+'℃',A,'middle',21);
+  g+=times(3,i=>txt(X(-200+i*200),274,minus(-200+i*200),ink,'middle',17));
+  const info=D.map(d=>'<tr><th>'+d[0]+'</th><td>'+minus(d[1])+'</td><td>'+minus(d[2])+'</td>'+(open?'<td>'+K[st(d,v.T)]+'</td>':'')+'</tr>').join('');
+  const edge=D.filter(d=>v.T===d[1]||v.T===d[2]).map(d=>d[0]+'正好在'+(v.T===d[1]?'熔點，固態和液態':'沸點，液態和氣態')+'可以共存。').join('');
+  show(svg(g,420,282),'<table class="tbl"><thead><tr><th></th><th>熔點</th><th>沸點</th>'+(open?'<th>狀態</th>':'')+'</tr></thead><tbody>'+info+'</tbody></table>',
+   v.quiz?rows()+(v.done?'<b>答對 '+D.filter((d,i)=>v.ans[i]===st(d,v.T)).length+'／'+D.length+'。</b>低於熔點是固態，介於熔點和沸點之間是液態，高於沸點是氣態。':''):edge||'圖上兩條黑線是熔點和沸點。<span style="color:#1d4ed8">淺藍</span>是固態、深藍是液態、橘色是氣態。')
+ };form()
+};
+// ===== 5-5 拆解保溫瓶 =====
+setup.flask=()=>{
+ // 每分鐘、每相差 1℃ 傳走的熱量（卡）。完整瓶參考一般保溫瓶 6 小時的降溫幅度，其餘為概略值
+ const BASE=.5,VAC=2.6,FILM=2,LID={hot:3,cold:.3},M=500,ROOM=25,HR=6;
+ Object.assign(v,{tab:'flask',w:'cold',vac:1,film:1,lid:1,p:0,guess:'',d:4});
+ const G=(a,b,l)=>BASE+(a?0:VAC)+(b?0:FILM)+(l?0:LID[v.w]),T0=()=>v.w==='hot'?90:5;
+ const temp=(k,h)=>ROOM+(T0()-ROOM)*Math.exp(-k*h*60/M);
+ function form(){
+  const tabs=row(btn('t-flask','保溫瓶',v.tab==='flask')+btn('t-quilt','棉被的空氣層',v.tab==='quilt'));
+  c.innerHTML=tabs+(v.tab==='quilt'?row(range('d','棉被蓬鬆的厚度',1,6,.5,' cm')+btn('why','看原理',!!v.why)):
+   !v.guess?ask('保溫瓶改裝冷水，還能讓水保持低溫嗎？',{y:'可以',n:'不行，只能保溫'}):
+   row(btn('hot','裝熱水',v.w==='hot')+btn('cold','裝冷水',v.w==='cold')+btn('vac','真空夾層',!!v.vac)+btn('film','光亮鍍膜',!!v.film)+btn('lid','瓶蓋',!!v.lid))+
+   row(range('p','經過時間',0,100,1,'%')+btn('play','播放 6 小時')+btn('why','看原理',!!v.why)));
+  render()
+ }
+ actions['t-flask']=()=>{v.tab='flask';v.why=false;form()};actions['t-quilt']=()=>{v.tab='quilt';v.why=false;form()};
+ for(const k of ['y','n'])actions['g-'+k]=()=>{v.guess=k;v.p=100;form()};
+ for(const k of ['hot','cold'])actions[k]=()=>{v.w=k;form()};
+ for(const k of ['vac','film','lid'])actions[k]=()=>{v[k]=v[k]?0:1;form()};
+ actions.play=()=>play('p');actions.why=()=>{v.why=!v.why;form()};
+ const arrow=(x,y,dx,dy,col,w)=>'<path d="M'+x+','+y+' l'+dx+','+dy+'" stroke="'+col+'" stroke-width="'+w+'" stroke-linecap="round"/><circle cx="'+(x+dx)+'" cy="'+(y+dy)+'" r="'+(w*.9)+'" fill="'+col+'"/>';
+ render=()=>{
+  let g='',info='',msg='';
+  if(v.tab==='quilt'){
+   const q=.04*20/(v.d/100);
+   g+='<rect x="30" y="200" width="340" height="26" rx="8" fill="#e2e8f0"/><rect x="60" y="172" width="280" height="28" rx="14" fill="#fed7aa"/>'+txt(200,193,'身體',ink,'middle',18);
+   const h=v.d*18;g+='<rect x="48" y="'+(168-h)+'" width="304" height="'+h+'" rx="'+Math.min(18,h/2)+'" fill="#dbeafe" stroke="#60a5fa" stroke-width="3"/>'+(v.d>=2?txt(200,175-h/2,'不流動的空氣',B,'middle',18):'');
+   const w=Math.max(2,q/80*16);g+=times(3,i=>arrow(110+i*90,164-h,0,-24,A,w));
+   info=fact('棉被厚 '+v.d+' cm','羽毛或棉花的量不變，只是蓬鬆程度不同')+fact('傳出的熱量是最扁時的 '+num(100/v.d,0)+'%','把 1 cm 厚時當作 100%','hx-a');
+   if(v.why)msg='空氣是熱的不良導體，但要<b>不流動</b>才能保溫。棉絮把空氣困成許多小空隙，空氣不易對流，熱只能慢慢傳導。棉被壓扁後空氣層變薄，熱就傳得比較快。';
+   show(svg(g,400,236),info,msg);return
+  }
+  const h=v.guess?v.p/100*HR:0,k=G(v.vac,v.film,v.lid),T=temp(k,h),Tf=temp(BASE,h),hot=v.w==='hot',liq=hot?'#fdba74':'#93c5fd',s=hot?1:-1,go=hot?A:B;
+  g+='<rect x="52" y="60" width="116" height="180" rx="16" fill="'+(v.vac?'#fff':'#e0f2fe')+'" stroke="'+ink+'" stroke-width="3"/><rect x="72" y="60" width="76" height="162" rx="10" fill="'+liq+'" stroke="'+(v.film?'#94a3b8':ink)+'" stroke-width="'+(v.film?7:2)+'"/><rect x="75" y="52" width="70" height="38" fill="#fff"/>';
+  if(v.lid)g+='<rect x="60" y="34" width="100" height="26" rx="6" fill="#475569"/>';
+  if(!v.vac)g+=arrow(hot?140:196,190,56*s,0,go,7)+txt(208,196,'傳導、對流',go,'start',18);
+  if(!v.film)g+='<path d="M'+(hot?140:200)+',138 q'+(8*s)+',-14 '+(15*s)+',0 t'+(15*s)+',0 t'+(15*s)+',0 t'+(15*s)+',0" fill="none" stroke="'+go+'" stroke-width="4"/>'+txt(208,144,'輻射',go,'start',18);
+  if(!v.lid)g+=(hot?arrow(110,80,0,-50,go,8)+txt(130,30,'對流、蒸發',go,'start',18):arrow(110,28,0,40,go,3)+txt(130,30,'少量的熱進入',go,'start',18));
+  g+=txt(110,160,num(T,1)+'℃',ink,'middle',20);
+  if(v.guess){
+   info=fact(num(h,1)+' 小時後　'+num(T,1)+'℃','完整的保溫瓶 '+num(Tf,1)+'℃，室溫 25℃',hot?'hx-a':'hx-b')+
+    fact(hot?'熱由瓶內往外傳':'熱由外面往瓶內傳',[['vac','真空夾層：擋傳導、對流'],['film','鍍膜：擋輻射'],['lid','瓶蓋：擋對流，也減少蒸發']].map(([a,b])=>(v[a]?'✔ ':'✘ 已拿掉 ')+b).join('<br>'));
+   msg=mark(v.guess==='y','保溫和保冷是同一件事，都是讓熱不容易通過。');
+   if(v.why)msg+='<br>真空幾乎沒有介質，傳導和對流都很難發生。輻射不需要介質，所以還要加上光亮的鍍膜把輻射反射回去。'+(hot?'熱水不蓋瓶蓋時，熱空氣上升，水也大量蒸發，降溫很快。':'冷水不蓋瓶蓋時，瓶口的冷空氣密度大，不易上升離開，影響比裝熱水時小。');
+  }else info=fact('保溫瓶裡裝 5℃ 的冷水','水 500 g，室溫 25℃');
+  show(svg(g,320,250),info,msg)
+ };form()
+};
+// ===== 5-5 溫度與輻射 =====
+setup.radiate=()=>{
+ Object.assign(v,{T:25,guess:''});
+ const E=T=>100*((T+273)/298)**4;                                  // 以 25℃ 時放出的輻射為 100
+ function form(){
+  c.innerHTML=v.guess?row(range('T','物體的溫度',-20,200,5,'℃')+btn('t25','和周圍同溫')+btn('why','看原理',!!v.why)):
+   ask('物體和周圍都是 25℃，它還會放出輻射嗎？',{y:'會',n:'不會'});
+  render()
+ }
+ for(const k of ['y','n'])actions['g-'+k]=()=>{v.guess=k;form()};
+ actions.t25=()=>{v.T=25;form()};actions.why=()=>{v.why=!v.why;form()};
+ render=()=>{
+  const e=E(v.T),d=e-100,q=Math.max(0,Math.min(1,(v.T+20)/220)),on=!!v.guess;
+  const wave=(x,y,n,w,col,flip)=>{let p='M'+x+','+y;for(let i=0;i<n;i++)p+=' q6,-12 12,0 t12,0';const ex=x+24*n,hx=flip?x:ex,s=flip?1:-1;return '<path d="'+p+'" fill="none" stroke="'+col+'" stroke-width="'+w+'"/><path d="M'+(hx+s*9)+','+(y-9)+' L'+(hx-s*3)+','+y+' L'+(hx+s*9)+','+(y+9)+'" fill="none" stroke="'+col+'" stroke-width="'+w+'"/>'};
+  let g='<rect x="1" y="1" width="398" height="218" rx="14" fill="#f1f5f9"/>'+txt(200,28,'周圍 25℃',ink)+'<circle cx="200" cy="124" r="46" fill="rgb('+Math.round(120+120*q)+','+Math.round(150-70*q)+','+Math.round(190-130*q)+')"/>'+txt(200,131,minus(v.T)+'℃','#fff','middle',22);
+  if(on){
+   const w=1.5+Math.min(9,e/75),wi=1.5+100/75;
+   g+=wave(256,100,4,w,A)+wave(48,100,4,wi,B,false)+txt(306,72,'放出',A)+txt(96,72,'吸收',B);
+   g+='<rect x="256" y="150" width="'+Math.min(130,e*.2)+'" height="16" fill="'+A+'"/>'+txt(256,190,num(e,0),A,'start')+'<rect x="48" y="150" width="20" height="16" fill="'+B+'"/>'+txt(48,190,'100',B,'start');
+  }
+  const info=on?fact('放出的輻射　'+num(e,0),'以 25℃ 時放出的量為 100','hx-a')+fact('吸收的輻射　100','來自 25℃ 的周圍','hx-b')+
+   fact(Math.abs(d)<.5?'放出＝吸收':d>0?'放出＞吸收':'放出＜吸收',Math.abs(d)<.5?'溫度不變，但輻射沒有停止':d>0?'只看輻射，物體會降溫':'只看輻射，物體會升溫'):fact('物體 25℃','周圍也是 25℃');
+  let msg=on?mark(v.guess==='y','物體表面一直在放出輻射，同時也吸收周圍的輻射。'):'';
+  if(v.why)msg+='<br>物體的溫度越高，放出的輻射越多。和周圍同溫時，放出和吸收的一樣多，所以溫度不變。額溫槍就是測量人體放出的紅外線來推算溫度。';
+  show(svg(g,400,220),info,msg)
+ };form()
+};
 function launch(where,keys){
  const bar=document.createElement('div');bar.className='hx-open';
  keys.forEach(k=>{
@@ -6151,8 +6309,8 @@ function launch(where,keys){
 launch('#s1 .keycard',['tube','liquid']);
 launch('#s2 .keycard',['axes','reverse']);
 launch('#s3 .keycard',['mix','balls','proof']);
-launch('#s4 .keycard',['expand','curve']);
-launch('#s5 .keycard',['coin','beaker']);
+launch('#s4 .keycard',['expand','curve','boil','state']);
+launch('#s5 .keycard',['coin','beaker','flask','radiate']);
 const requested=new URLSearchParams(location.search).get('lab');
 // 有效的分節連結優先，僅在同節或未指定分節時開啟探究。
 if(ids.includes(requested)){
