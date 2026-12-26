@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>第六章 物質的基本結構</title>
 <meta name="claude:search" content="國中理化第六章互動模擬站，分記憶、科學史、理解、探究四個入口。探究入口的元素檢測台可以對鋁、鐵、銅、石墨、硫等待測物做砂紙、導電、敲擊、磁鐵、密度測試，白底簡約畫面。">
-<style>:root{--ink:#1f2328;--muted:#6b7280;--line:#e6e8eb;--soft:#f5f6f8;--hi:#b0522a}
+<style>:root{--paper:#f5f5ef;--card:#fffefa;--ink:#172726;--muted:#5b6764;--line:#d9dfd6;--soft:#e8efe8;--teal:#286c64;--teal-dark:#164b46;--mint:#dceee6;--orange:#e87955;--hi:#a84a24;--shadow:0 12px 34px rgba(30,54,48,.08)}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
@@ -24,7 +24,7 @@ h2{font-size:20px;margin:18px 0 8px;font-weight:700}
 .cards button{font:inherit;font-size:17px;min-height:44px;padding:6px 14px;border:1px solid var(--line);border-radius:22px;background:#fff;color:var(--ink);cursor:pointer}
 .cards button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:600}
 .cards button:disabled{color:var(--muted);border-style:dashed;cursor:default}
-.cards button small{font-size:14px;margin-left:4px}
+.cards button small{font-size:16px;margin-left:4px}
 .bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:0 0 10px}
 .grp{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
 .lab{font-size:16px;color:var(--muted)}
@@ -38,6 +38,8 @@ h2{font-size:20px;margin:18px 0 8px;font-weight:700}
 .switch input{width:22px;height:22px;accent-color:var(--ink)}
 canvas{display:block;width:100%;height:auto;max-width:760px;border:1px solid var(--line);border-radius:14px;background:#fff;touch-action:manipulation}
 .reads{display:flex;flex-wrap:wrap;gap:6px 22px;margin:10px 0;font-size:17px;color:var(--muted);min-height:34px;align-items:baseline}
+.reads{--hi:var(--teal-dark)}
+#fm-fb .pill-warn{background:#fef3e2;color:#a84a24}
 .reads b{font-variant-numeric:tabular-nums;font-size:22px;color:var(--ink)}
 .note{font-size:16px;color:var(--muted);margin:8px 0}
 .plan{list-style:none;padding:0;margin:12px 0;display:grid;gap:8px;max-width:760px}
@@ -71,7 +73,7 @@ canvas{display:block;width:100%;height:auto;max-width:760px;border:1px solid var
 .sh-range{width:100%;max-width:340px;min-height:44px;accent-color:var(--hi);cursor:pointer}
 .rng{width:160px;max-width:100%;min-height:44px;accent-color:var(--ink);cursor:pointer}
 .iso-grid{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:16px;margin:4px 0 0;color:var(--ink)}
-.pill-warn{display:inline-block;padding:2px 10px;border-radius:999px;background:#fef3e2;color:var(--hi);font-size:16px;font-weight:600}
+.pill-warn{display:inline-block;padding:2px 10px;border-radius:999px;background:var(--mint);color:var(--teal-dark);font-size:16px;font-weight:600}
 .mend-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:12px;background:#fff;padding:8px;margin:8px 0}
 .mend-grid{display:grid;gap:6px;min-width:1320px}
 .mend-grid.g8{grid-template-columns:repeat(7,minmax(122px,1fr)) minmax(390px,3fr)}
@@ -87,11 +89,11 @@ canvas{display:block;width:100%;height:auto;max-width:760px;border:1px solid var
 .mcard{width:128px;min-height:84px;padding:6px 8px;border:1.5px solid #cfd5dc;border-radius:10px;background:#fff;text-align:left;cursor:pointer;font-size:16px;line-height:1.3;display:flex;flex-direction:column;justify-content:space-between;user-select:none}
 .mend-cell .mcard{width:100%;min-height:84px;border-color:#94a3b8}
 .mcard.sel{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
-.mcard.qcard{background:#fffbeb;border-color:#d97706}
+.mcard.qcard{background:var(--mint);border-color:var(--teal)}
 .mcard.noble{background:#f0f9ff;border-color:#0284c7}
 .mcard .mtop{display:flex;justify-content:space-between;align-items:baseline;gap:4px;font-weight:700}
 .mcard .mwt{font-variant-numeric:tabular-nums;color:var(--ink)}
-.mcard .mz{font-size:16px;color:var(--hi);font-weight:700}
+.mcard .mz{font-size:16px;color:var(--teal-dark);font-weight:700}
 .mcard .mmeta{font-size:16px;color:var(--muted)}
 .mend-pred{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:10px 0;max-width:760px}
 .mend-pred .pbox{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff}
@@ -137,7 +139,7 @@ canvas{display:block;width:100%;height:auto;max-width:760px;border:1px solid var
 .tl-track::before{content:"";position:absolute;left:16px;right:16px;top:11px;height:3px;background:var(--line)}
 .tl-card{flex:0 0 300px;border:1px solid var(--line);border-radius:14px;padding:14px;background:#fff;display:flex;flex-direction:column;gap:8px;position:relative}
 .tl-card::before{content:"";position:absolute;top:-21px;left:22px;width:14px;height:14px;border-radius:50%;background:var(--ink);border:3px solid #fff;box-shadow:0 0 0 2px var(--ink)}
-.tl-yr{font-variant-numeric:tabular-nums;font-size:16px;font-weight:700;color:var(--hi)}
+.tl-yr{font-variant-numeric:tabular-nums;font-size:16px;font-weight:700;color:var(--teal-dark)}
 .tl-name{font-size:20px;font-weight:700;margin:0}
 .tl-dl{margin:0;display:grid;gap:6px;font-size:16px}
 .tl-dl dt{font-weight:700;color:var(--muted)}
@@ -152,15 +154,96 @@ canvas{display:block;width:100%;height:auto;max-width:760px;border:1px solid var
   .tl-card{flex:1 1 auto;width:100%}
   .tl-card::before{top:18px;left:-25px}
 }
-#c-atom .nuc-q{vertical-align:super;font-size:.75em;font-weight:700;margin-left:1px}
+/* 原子組裝台：圖中文字獨立排版，避免隨畫布縮小 */
+#c-atom{padding-top:10px}
+#c-atom .atom-stage{display:grid;grid-template-columns:minmax(0,760px);gap:12px}
+#c-atom .atom-figure{margin:0;min-width:0}
+#c-atom figcaption{font-size:16px;color:#525866;text-align:center;margin-top:6px}
+#c-atom .atom-key{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px}
+#c-atom .atom-key span{display:inline-flex;align-items:center;gap:5px}
+#atom-sh input{font:inherit}
+#atom-shells{color:#94431e}
+#atom-reads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:center;align-items:center;gap:8px 14px;margin:0;padding:16px;border:1px solid var(--line);border-radius:14px;font-size:16px;color:#535e69}
+#atom-reads .atom-wide{grid-column:1/-1}
+#atom-reads .atom-name{font-size:24px;line-height:1.35;color:var(--ink)}
+#atom-reads .atom-stat{display:flex;justify-content:space-between;align-items:center;gap:4px;white-space:nowrap;min-height:44px;border-top:1px solid var(--line)}
+#atom-reads .atom-stat b{font-size:20px}
+#atom-reads .nuc-q{align-self:flex-start;font-size:16px;line-height:1;font-weight:700}
+#atom-reads .atom-lamp{display:flex;align-items:center;gap:9px;border-radius:10px;padding:8px 10px;font-weight:700}
+#atom-reads .atom-lamp::before{content:"";flex:none;width:12px;height:12px;border-radius:50%;background:currentColor}
+#atom-reads .stable{background:#e7f6ec;color:#196b3a}
+#atom-reads .radioactive{background:#fff0db;color:#a14b00}
+#atom-reads .unlisted,#atom-reads .outside{background:#eff1f3;color:#525866}
+#atom-reads .atom-charge-tip{color:var(--teal-dark);font-weight:600}
+@media(min-width:1000px){
+  #c-atom .atom-stage{grid-template-columns:minmax(0,1fr) 368px;gap:20px}
+}
+@media(max-width:540px){
+  #c-atom>.bar{display:grid;gap:6px}
+  #c-atom .ctl .cname{margin-right:auto}
+  #c-atom .ctl .cval{min-width:48px}
+  #c-atom .grp .btn{flex:auto}
+  #atom-reads{padding:12px;gap:6px 14px}
+}
 #c-formulas sub{font-size:16px}
+/* 圖內讀數依畫布的實際寬度排版。 */
+#mol-frame{overflow:auto;max-width:760px;overscroll-behavior-x:contain}
+#cv-molecule{touch-action:none}
+#mol-frame.large canvas{width:160%;max-width:1216px}
+#mol-frame.large{padding-bottom:20px}
+#mol-zoom[aria-pressed=true]{background:var(--ink);color:white}
+#md-grid .mtop{flex-wrap:wrap}
+#md-grid .mcard{min-width:0;overflow-wrap:anywhere}
+#pt-reads .note{margin:0}
+#c-precip .obs-chip{font-variant-numeric:tabular-nums}
+#pr-drop-btns{max-width:100%}
+#pr-drop-btns button{padding-inline:10px}
+#c-particles .seg button:disabled,#pt-check:disabled,#sy-submit:disabled,#fm-submit:disabled{cursor:default;opacity:.72}
+
+/* 與章首頁 matter_hub.html 共用的風格 */
+body{background:var(--paper)}
+a{color:var(--teal-dark)}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--teal-dark);outline-offset:3px}
+.mast{background:rgba(245,245,239,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.brandmark{flex:none;width:44px;height:44px;display:grid;place-items:center;border-radius:14px;background:var(--teal);color:#fff}
+.brandmark svg{width:30px;height:30px}
+h1{letter-spacing:-.01em;font-weight:800}
+.tabs button[aria-selected="true"]{color:var(--teal-dark);border-bottom-color:var(--teal);font-weight:750}
+.cards button{background:var(--card);font-weight:600}
+.cards button[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);font-weight:750}
+.seg button,.ctl button{border-radius:10px}
+.seg button[aria-pressed="true"]{background:var(--card);color:var(--teal-dark);font-weight:750}
+.seg button.hi1[aria-pressed="true"]{color:var(--hi)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:14px;background:var(--card);font-weight:700;text-decoration:none}
+.btn.primary{background:var(--teal);border-color:var(--teal);font-weight:750}
+.switch input,.rng{accent-color:var(--teal)}
+canvas{border-radius:20px;box-shadow:var(--shadow)}
+#mol-frame.large{border-radius:20px}
+.qpanel,#atom-reads{background:var(--card);border-radius:20px;box-shadow:var(--shadow)}
+.fold,.tl-card,.obs-chip,.chl-item,.abtn,.mend-scroll,.mend-pred .pbox{background:var(--card)}
+.fold,.mend-scroll,.mend-tray,.tl-card{border-radius:18px}
+.qopt{background:#fff;border-radius:14px}
+.qopt[aria-pressed="true"]{border-color:var(--teal);background:var(--mint)}
+.qopt.ok{border-color:#1b6b3a;background:#e7f6ec}
+.qopt.no{border-color:#b91c1c;background:#fef2f2}
+.chl-item.done{background:#e7f6ec}
+.mcard.sel{border-color:var(--teal);box-shadow:0 0 0 2px var(--teal)}
+.mend-cell{background:#f9faf5}
+.mend-cell.over{border-color:var(--teal);background:var(--mint)}
+.mend-cell.inv{background:#fff4ec}
+.tl-track::before{background:#cfdcd3}
+.tl-card::before{background:var(--teal);border-color:var(--paper);box-shadow:0 0 0 2px var(--teal)}
+#mol-zoom[aria-pressed=true]{background:var(--teal)}
+@media(max-width:540px){.brandmark{width:38px;height:38px;border-radius:13px}.brandmark svg{width:26px;height:26px}}
 </style>
 </head>
 <body>
 <header class="mast">
   <div class="wrap top">
-    <h1>第六章 物質的基本結構</h1>
+    <div class="brand"><span class="brandmark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="11" fill="currentColor" opacity=".18"/><circle cx="16" cy="16" r="7" fill="currentColor" opacity=".22"/><circle cx="16" cy="16" r="3" fill="#f1c86a"/></svg></span><h1>第六章 物質的基本結構</h1></div>
     <div class="grp">
+      <a class="btn" href="matter_hub.html">← 返回章首頁</a>
       <div class="seg" id="lvl" aria-label="層級"><button data-v="jh" aria-pressed="true">國中</button><button data-v="sh" aria-pressed="false">高一</button></div>
     </div>
   </div>
@@ -233,10 +316,10 @@ canvas{display:block;width:100%;height:auto;max-width:760px;border:1px solid var
       <div class="bar">
         <div class="grp"><span class="lab">部首規則</span>
           <div class="seg" id="rd-rad">
-            <button type="button" data-v="金" aria-pressed="false">金部（固態金屬）</button>
-            <button type="button" data-v="石" aria-pressed="false">石部（固態非金屬）</button>
-            <button type="button" data-v="水" aria-pressed="false">水部（液態元素）</button>
-            <button type="button" data-v="气" aria-pressed="false">气部（氣態非金屬）</button>
+            <button type="button" data-v="金" aria-pressed="false">金部</button>
+            <button type="button" data-v="石" aria-pressed="false">石部</button>
+            <button type="button" data-v="水" aria-pressed="false">水部</button>
+            <button type="button" data-v="气" aria-pressed="false">气部</button>
           </div>
         </div>
       </div>
@@ -340,8 +423,17 @@ canvas{display:block;width:100%;height:auto;max-width:760px;border:1px solid var
         <button type="button" class="btn" id="atom-clear">清除</button>
       </div>
     </div>
-    <canvas id="cv-atom" width="760" height="420" aria-label="原子組裝台"></canvas>
-    <div class="reads" id="atom-reads" aria-live="polite"></div>
+    <div class="atom-stage">
+      <figure class="atom-figure">
+        <canvas id="cv-atom" width="760" height="380" aria-label="原子組裝台"></canvas>
+        <figcaption>
+          <div class="atom-key"><span><i class="dot dot-p"></i>質子 (+)</span><span><i class="dot dot-n"></i>中子 (0)</span><span><i class="dot dot-e"></i>電子 (−)</span></div>
+          <div id="atom-shells" hidden></div>
+          原子核放大約 ×10000（實際原子直徑約為原子核的 10⁴～10⁵ 倍）
+        </figcaption>
+      </figure>
+      <div class="reads" id="atom-reads" aria-live="polite" aria-atomic="true"></div>
+    </div>
     <div class="sh-box" id="atom-sh" hidden>
       <div id="atom-iso-status"></div>
       <details id="atom-iso-table">
@@ -381,9 +473,10 @@ canvas{display:block;width:100%;height:auto;max-width:760px;border:1px solid var
       <button type="button" class="btn" id="rf-clear">清除</button>
     </div>
     <canvas id="cv-rutherford" width="760" height="420" aria-label="金箔散射模擬"></canvas>
+    <p class="note">左側是 α 粒子源。向右直行為 0°，垂直向上或向下為 90°。</p>
     <div class="reads" id="rf-reads" aria-live="polite"></div>
     <p class="note"><b id="rf-model-name" style="color:var(--ink)"></b>。原子核畫大了，實際約為原子直徑的十萬分之一；金箔厚度與原子都是示意。</p>
-    <p class="note">α 粒子束由左側射向中央金箔，外圈 360° 螢光屏會在粒子打到的位置留下亮點。</p>
+    <p class="note">α 粒子束由左側射向中央金箔，外圈 360° 螢光屏會在粒子打到的位置留下亮點。離開此卡時會停止發射，已發射的粒子會立即計入。</p>
   </div>
 
   <div id="c-molecule" hidden>
@@ -400,11 +493,13 @@ canvas{display:block;width:100%;height:auto;max-width:760px;border:1px solid var
     <div class="bar">
       <button type="button" class="btn" id="mol-del" disabled>刪除選取</button>
       <button type="button" class="btn" id="mol-clear">清除畫布</button>
+      <button type="button" class="btn" id="mol-zoom" aria-pressed="false" aria-controls="mol-frame">放大畫布</button>
       <span class="lab">點選或拖曳原子進畫布；依序點兩顆原子連鍵（再點切換單／雙／三鍵與拆鍵）。</span>
     </div>
-    <canvas id="cv-molecule" width="760" height="420" aria-label="分子球棍模型畫布"></canvas>
+    <div id="mol-frame"><canvas id="cv-molecule" width="760" height="420" aria-label="分子球棍模型畫布"></canvas></div>
+    <p class="note" id="mol-pan" hidden>左右滑動畫布下緣，或拖曳空白處移動畫面。</p>
     <div class="reads" id="mol-reads" aria-live="polite"></div>
-    <p class="note">NaCl、金屬不能在這裡組，它們沒有獨立分子。<button type="button" class="link-btn" id="mol-to-pt">前往微觀圖判讀 →</button></p>
+    <p class="note">NaCl、金屬不能在這裡組，它們沒有獨立分子。<button type="button" class="link-btn" id="mol-to-pt">前往微觀圖判讀 →</button> <span id="mol-pt-jh">（NaCl、金屬的微觀圖要切到高一層才有。）</span></p>
 
     <details class="fold" id="mol-challenges">
       <summary>挑戰清單（組出下列 9 種分子）</summary>
@@ -443,10 +538,11 @@ canvas{display:block;width:100%;height:auto;max-width:760px;border:1px solid var
           <button type="button" data-v="mixture" aria-pressed="false">混合物</button>
         </div>
       </div>
-      <div class="grp" id="pt-mol-wrap" hidden><span class="lab" style="color:var(--hi)">圖中粒子是分子嗎？</span>
+      <div class="grp" id="pt-mol-wrap" hidden><span class="lab" style="color:var(--hi)">圖中哪些粒子是分子？</span>
         <div class="seg" id="pt-ismol">
-          <button type="button" data-v="yes" class="hi1" aria-pressed="false">是</button>
-          <button type="button" data-v="no" class="hi1" aria-pressed="false">否</button>
+          <button type="button" data-v="all" class="hi1" aria-pressed="false">全部是</button>
+          <button type="button" data-v="some" class="hi1" aria-pressed="false">部分是</button>
+          <button type="button" data-v="none" class="hi1" aria-pressed="false">都不是</button>
         </div>
       </div>
     </div>
@@ -456,6 +552,8 @@ canvas{display:block;width:100%;height:auto;max-width:760px;border:1px solid var
       <button type="button" class="btn" id="pt-reset-score">歸零答對數</button>
     </div>
     <canvas id="cv-particles" width="760" height="420" aria-label="微觀圖判讀方框"></canvas>
+    <p class="note">紅球 O 是氧，藍球 N 是氮，白色小球是氫，深灰球 C 是碳，淡紫球 He 是氦。同一組相接的球表示原子結合。
+      <span id="pt-crystal-key" hidden>紫球「+」是鈉離子（Na⁺），綠球「−」是氯離子（Cl⁻），無字的棕色球代表金屬原子。</span></p>
     <div class="reads" id="pt-reads" aria-live="polite"></div>
   </div>
 </section>
@@ -528,32 +626,34 @@ canvas{display:block;width:100%;height:auto;max-width:760px;border:1px solid var
     <div class="bar">
       <div class="grp"><span class="lab">階段</span>
         <div class="seg" id="md-stage">
-          <button type="button" data-v="1869" aria-pressed="true">1869 依原子量與性質</button>
+          <button type="button" data-v="1869" aria-pressed="true">1871 依原子量與性質</button>
           <button type="button" data-v="1913" aria-pressed="false">改依原子序排</button>
         </div>
       </div>
     </div>
     <div class="bar">
       <button type="button" class="btn" id="md-sort">托盤依原子量排</button>
+      <button type="button" class="btn" id="md-sort-z" hidden>托盤依原子序排</button>
       <button type="button" class="btn" id="md-shuffle">打亂托盤</button>
       <button type="button" class="btn" id="md-clear">清空表格</button>
     </div>
-    <p class="note" id="md-hint">點一張卡再點下方格子（或直接拖曳）排列；點表格中已放的卡可移動或放回托盤。遇性質空缺可放入「?」卡。</p>
+    <p class="note">門得列夫在 1869 年首次發表週期表。這裡的八行排法與預測值取自他 1871 年的版本，卡片原子量用 1869 年的近似值。</p>
+    <p class="note" id="md-hint">托盤可上下滑，表格可左右滑。點一張卡再點下方格子（或直接拖曳）排列；點表格中已放的卡可移動或放回托盤。遇性質空缺可放入「?」卡。</p>
     <div class="mend-tray" id="md-tray" aria-label="待排元素卡片"></div>
     <div class="mend-scroll">
       <div class="mend-grid g8" id="md-grid" aria-label="元素排列格"></div>
     </div>
     <div class="reads" id="md-reads" aria-live="polite"></div>
     <div class="mend-pred" id="md-preds">
-      <div class="pbox"><b>? 空格 1 預測</b><input type="text" id="md-pred-q1" placeholder="例：原子量約 44、性質…" aria-label="空格 1 預測"></div>
-      <div class="pbox"><b>? 空格 2 預測</b><input type="text" id="md-pred-q2" placeholder="例：原子量約 68、密度…" aria-label="空格 2 預測"></div>
-      <div class="pbox"><b>? 空格 3 預測</b><input type="text" id="md-pred-q3" placeholder="例：原子量約 72、密度…" aria-label="空格 3 預測"></div>
+      <div class="pbox"><b>? 空格 1 預測</b><input type="text" id="md-pred-q1" placeholder="原子量約 ___" aria-label="空格 1 預測"></div>
+      <div class="pbox"><b>? 空格 2 預測</b><input type="text" id="md-pred-q2" placeholder="原子量約 ___" aria-label="空格 2 預測"></div>
+      <div class="pbox"><b>? 空格 3 預測</b><input type="text" id="md-pred-q3" placeholder="原子量約 ___" aria-label="空格 3 預測"></div>
     </div>
     <details class="fold" id="md-reveal">
       <summary>揭曉：門得列夫的預測 vs 實測（與參考排法）</summary>
       <div class="tbl-wrap">
         <table class="stbl">
-          <thead><tr><th>門得列夫暫名</th><th>後來發現</th><th>預測值</th><th>實測值</th></tr></thead>
+          <thead><tr><th>門得列夫暫名</th><th>後來發現</th><th>預測值（1871 年）</th><th>實測值</th></tr></thead>
           <tbody>
             <tr><td>類硼</td><td>鈧 Sc（1879）</td><td>原子量約 44</td><td>原子量 45.0</td></tr>
             <tr><td>類鋁</td><td>鎵 Ga（1875）</td><td>原子量約 68、密度 5.9</td><td>原子量 69.7、密度 5.9</td></tr>
@@ -599,7 +699,7 @@ canvas{display:block;width:100%;height:auto;max-width:760px;border:1px solid var
     <canvas id="cv-precip" width="760" height="420" aria-label="碳酸鈉滴管沉澱模擬"></canvas>
     <div class="reads" id="pr-reads" aria-live="polite"></div>
     <div class="obs-row" id="pr-obs"></div>
-    <p class="note">點上方按鈕或直接點畫布中的試管滴入，每滴 0.05 mL。</p>
+    <p class="note">點上方按鈕或直接點畫布中的試管滴入，每滴 0.05 mL。離開此卡時，已滴出的液滴會立即計入。</p>
   </div>
 </section>
 </main>
@@ -630,6 +730,8 @@ function openCard(g, id) {
   const btns = [...sec.querySelectorAll('.cards button[data-card]')];
   if (!btns.length) return;
   if (!btns.some(b => b.dataset.card === id)) id = GATE_DEFAULTS[g] || btns[0].dataset.card;
+  const previous = activeCards[g];
+  if (previous !== id) CARD_MODULES[previous]?.leave?.();
   activeCards[g] = id;
   ST.set('card-' + g, id);
   btns.forEach(b => b.setAttribute('aria-pressed', b.dataset.card === id));
@@ -643,18 +745,30 @@ function openCard(g, id) {
 document.querySelectorAll('section[id^="g-"] .cards button[data-card]').forEach(b => {
   b.addEventListener('click', () => {
     const sec = b.closest('section[id^="g-"]');
-    if (sec) openCard(sec.id.slice(2), b.dataset.card);
+    if (sec) navigate(sec.id.slice(2), b.dataset.card);
   });
 });
 
-function openGate(g) {
+function openGate(g, id = activeCards[g] || GATE_DEFAULTS[g]) {
+  if (activeGate !== g) CARD_MODULES[activeCards[activeGate]]?.leave?.();
   activeGate = g;
   tabs.forEach(b => b.setAttribute('aria-selected', b.dataset.gate === g));
   document.querySelectorAll('section[id^="g-"]').forEach(s => s.hidden = s.id !== 'g-' + g);
   ST.set('gate', g);
-  openCard(g, activeCards[g] || GATE_DEFAULTS[g]);
+  openCard(g, id);
 }
-tabs.forEach(b => b.addEventListener('click', () => openGate(b.dataset.gate)));
+tabs.forEach(b => b.addEventListener('click', () => navigate(b.dataset.gate)));
+
+function navigate(g, id = activeCards[g] || GATE_DEFAULTS[g], stage, fromHash = false) {
+  if (id === 'mendeleev' && stage) mendeleev.setStage(stage);
+  openGate(g, id);
+  const suffix = id === 'mendeleev' ? '-' + mendeleev.stage : '';
+  const hash = '#' + g + '-' + id + suffix;
+  if (!fromHash && location.hash !== hash) {
+    try { history.replaceState(null, '', hash); } catch { location.hash = hash; }
+  }
+  window.scrollTo(0, 0);
+}
 
 let level = ST.get('level', 'jh');
 function setLevel(v) {
@@ -663,9 +777,16 @@ function setLevel(v) {
   ST.set('level', v);
   if (CARD_MODULES.bench) bench.refreshSamples();
   const curId = activeCards[activeGate];
+  if (curId !== 'symbols') symbols.syncLevel();
   if (curId && curId !== 'bench' && CARD_MODULES[curId]) CARD_MODULES[curId].draw();
 }
 document.querySelectorAll('#lvl button').forEach(b => b.addEventListener('click', () => setLevel(b.dataset.v)));
+
+// 760 單位畫布縮到手機時，維持字體至少 16 CSS px。
+function diagramFont(cv, minSize = 16, weight = 500) {
+  const size = Math.max(minSize, Math.ceil(16 * 760 / (cv.clientWidth || 760)));
+  return `${weight} ${size}px system-ui,"PingFang TC",sans-serif`;
+}
 
 /* ---------- 元素檢測台 ----------
    密度 g/cm³：Al 2.70、Fe 7.87、Cu 8.96、S（斜方）2.07、Hg 13.53、I₂ 4.93、Si 2.33。
@@ -734,7 +855,7 @@ const bench = (() => {
     g.addColorStop(0.5, `rgba(255,255,255,${0.1 * a})`); g.addColorStop(1, 'rgba(0,0,0,0.12)');
     return g;
   }
-  function label(txt, x, y, col) { ctx.fillStyle = col || '#1f2328'; ctx.font = '18px system-ui,"PingFang TC",sans-serif'; ctx.textAlign = 'center'; ctx.fillText(txt, x, y); }
+  function label(txt, x, y, col) { ctx.fillStyle = col || '#1f2328'; ctx.font = diagramFont(cv,18); ctx.textAlign = 'center'; ctx.fillText(txt, x, y); }
 
   // 樣品外形：rod / lump / xtal / drop；opts: sanded(0–1), dent(0–1), broken(bool), dx
   function sample(cx, cy, opts) {
@@ -819,7 +940,7 @@ const bench = (() => {
     [60, 150].forEach(x => {
       ctx.fillStyle = '#2f3a48'; rr(x, 140, 86, 34, 6); ctx.fill();
       ctx.fillStyle = '#b8c0ca'; ctx.fillRect(x + 86, 149, 6, 16);
-      ctx.fillStyle = '#fff'; ctx.font = '15px system-ui'; ctx.textAlign = 'center'; ctx.fillText('1.5V  +', x + 46, 162);
+      ctx.fillStyle = '#fff'; ctx.font = diagramFont(cv); ctx.textAlign = 'center'; ctx.fillText(cv.clientWidth < 540 ? '+' : '1.5V  +', x + 46, 162);
     });
     // 燈泡
     const bx = 400, by = 80;
@@ -839,7 +960,11 @@ const bench = (() => {
     sample(cx, cy);
     // 夾子
     if (k >= 1) [lx, rx].forEach(x => { ctx.fillStyle = '#c0392b'; rr(x - 7, ty - 10, 14, 16, 3); ctx.fill(); });
-    if (ran && t >= 1) reads.innerHTML = `燈泡：<b>${s.cond ? '亮' : '不亮'}</b>`;
+    if (ran && t >= 1) {
+      reads.innerHTML = (sel === 'Si' || sel === 'I')
+        ? '<b>此電路燈泡不亮</b>　僅憑燈泡不亮，無法判定完全不導電。'
+        : `燈泡：<b>${s.cond ? '亮' : '不亮'}</b>`;
+    }
   }
 
   function drawHit() {
@@ -872,7 +997,7 @@ const bench = (() => {
     ctx.lineWidth = 26; ctx.lineCap = 'butt';
     ctx.strokeStyle = '#c0392b'; ctx.beginPath(); ctx.moveTo(-50, -34); ctx.lineTo(10, -34); ctx.arc(10, 0, 34, -Math.PI / 2, 0); ctx.stroke();
     ctx.strokeStyle = '#2c5aa0'; ctx.beginPath(); ctx.arc(10, 0, 34, 0, Math.PI / 2); ctx.lineTo(-50, 34); ctx.stroke();
-    ctx.fillStyle = '#fff'; ctx.font = 'bold 16px system-ui'; ctx.textAlign = 'center'; ctx.fillText('N', -38, -29); ctx.fillText('S', -38, 40);
+    ctx.fillStyle = '#fff'; ctx.font = diagramFont(cv,16,700); ctx.textAlign = 'center'; ctx.fillText('N', -38, -29); ctx.fillText('S', -38, 40);
     ctx.restore();
     if (ran && t >= 1) reads.innerHTML = `磁鐵靠近：<b>${s.mag ? '被吸過去' : '沒有被吸'}</b>`;
   }
@@ -884,9 +1009,9 @@ const bench = (() => {
     const onScale = !ran || t < 0.45 || s.liquid;
     ctx.fillStyle = '#d5d9de'; rr(60, 290, 240, 40, 8); ctx.fill();
     ctx.fillStyle = '#9aa1a9'; ctx.fillRect(90, 278, 180, 12);
-    ctx.fillStyle = '#18222c'; rr(120, 300, 120, 24, 4); ctx.fill();
+    ctx.fillStyle = '#18222c'; rr(88, 292, 184, 36, 4); ctx.fill();
     const shown = ran ? (s.liquid ? m : (t < 0.15 ? 0 : m)) : 0;
-    ctx.fillStyle = '#7CFC9A'; ctx.font = '18px ui-monospace,Menlo,monospace'; ctx.textAlign = 'right'; ctx.fillText(shown.toFixed(1) + ' g', 232, 318);
+    ctx.fillStyle = '#7CFC9A'; ctx.font = diagramFont(cv,18); ctx.textAlign = 'center'; ctx.fillText(shown.toFixed(1) + ' g', 180, 321);
     if (ran && onScale && !s.liquid && t >= 0.08) { ctx.save(); ctx.translate(180, 262); ctx.scale(0.45, 0.45); ctx.translate(-380, -290); sample(380, 290); ctx.restore(); }
     if (s.liquid && ran) { // 汞：量筒裝著放上秤，已歸零扣除量筒
       label('已扣除量筒質量', 180, 360, '#6b7280');
@@ -903,9 +1028,9 @@ const bench = (() => {
       ctx.save(); ctx.translate(gx + gw / 2, yy); ctx.scale(0.22, 0.22); ctx.rotate(s.shape === 'rod' ? Math.PI / 2 : 0); ctx.translate(-380, -290); sample(380, 290); ctx.restore();
     }
     ctx.strokeStyle = '#6b7280'; ctx.lineWidth = 2; ctx.strokeRect(gx, gy, gw, gh);
-    ctx.fillStyle = '#6b7280'; ctx.font = '14px system-ui'; ctx.textAlign = 'left';
+    ctx.fillStyle = '#6b7280'; ctx.font = diagramFont(cv); ctx.textAlign = 'left';
     for (let v = 0; v <= cap; v += 10) { ctx.fillRect(gx + gw, py(v), v % 50 ? 8 : 14, 1.5); if (v % 20 === 0) ctx.fillText(v, gx + gw + 18, py(v) + 5); }
-    label('mL', gx + gw + 30, gy - 10, '#6b7280');
+    label('mL', gx + gw + 30, gy - 30, '#6b7280');
     if (ran && t >= 1) reads.innerHTML = s.liquid ? `電子秤：<b>${m.toFixed(1)} g</b>　量筒中汞的體積：<b>${vol.toFixed(1)} mL</b>` : `電子秤：<b>${m.toFixed(1)} g</b>　量筒：<b>${base.toFixed(1)} → ${vol.toFixed(1)} mL</b>`;
   }
 
@@ -913,7 +1038,7 @@ const bench = (() => {
     ctx.clearRect(0, 0, W, H); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H);
     reads.innerHTML = '';
     ({ sand: drawSand, elec: drawElec, hit: drawHit, mag: drawMag, dens: drawDens })[test]();
-    if (!ran) label('按「開始」', 380, 40, '#9aa1a9');
+    if (!ran) label('按「開始」', 380, 40, '#526070');
   }
   fit();
   window.addEventListener('resize', () => { fit(); draw(); });
@@ -948,11 +1073,28 @@ const ELEMS = [
 
 const atom = (() => {
   const cv = document.getElementById('cv-atom'), ctx = cv.getContext('2d');
-  const W = 760, H = 420, CX = 380, CY = 198;
+  const W = 760, H = 380, CX = 380, CY = 190;
+  // 21～26 只辨識元素，不擴充穩定核種與主層判讀表。
+  const elements = ELEMS.concat([
+    {sym:'Sc', name:'鈧'}, {sym:'Ti', name:'鈦'}, {sym:'V', name:'釩'},
+    {sym:'Cr', name:'鉻'}, {sym:'Mn', name:'錳'}, {sym:'Fe', name:'鐵'}
+  ]);
+  const maxZ = elements.length - 1, maxN = 30;
+  const radioactive = new Set([
+    'H-3', 'Be-7', 'Be-10', 'C-11', 'C-14', 'N-13', 'O-15', 'F-18',
+    'Na-22', 'Na-24', 'Al-26', 'Si-32', 'P-32', 'P-33', 'S-35', 'Cl-36',
+    'Ar-39', 'K-40', 'Ca-41', 'Ca-45'
+  ]);
+  function nucleusStatus(el, A) {
+    if (!el.stable) return ['outside', '範圍外，不判斷'];
+    if (el.stable.includes(A) || (el.sym === 'Ca' && A === 48)) return ['stable', '穩定：自然界存在'];
+    if (radioactive.has(el.sym + '-' + A)) return ['radioactive', '有放射性：會衰變'];
+    return ['unlisted', '本表未收錄，暫不判斷'];
+  }
   const saved = ST.get('atom-state', { p: 6, n: 6, e: 6 });
-  let p = clampInt(saved.p, 0, 20);
-  let n = clampInt(saved.n, 0, 28);
-  let e = clampInt(saved.e, 0, 20);
+  let p = clampInt(saved.p, 0, maxZ);
+  let n = clampInt(saved.n, 0, maxN);
+  let e = clampInt(saved.e, 0, maxZ);
   let flyers = [], raf = 0;
 
   const elP = document.getElementById('atom-p-val'), elN = document.getElementById('atom-n-val'), elE = document.getElementById('atom-e-val');
@@ -970,7 +1112,8 @@ const atom = (() => {
   const clCalc = document.getElementById('atom-cl-calc');
 
   function clampInt(v, lo, hi) { const x = parseInt(v, 10); return Number.isFinite(x) ? Math.max(lo, Math.min(hi, x)) : lo; }
-  function maxN() { return level === 'sh' ? 28 : 20; }
+  const shellNote = document.getElementById('atom-shells');
+  function showShells() { return level === 'sh' && p <= 20 && e <= 20; }
 
   function fit() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -1001,13 +1144,13 @@ const atom = (() => {
       const sp = total > 36 ? 8.3 : total > 26 ? 9.4 : 11.2;
       const r = total <= 1 ? 0 : Math.sqrt(i + 0.35) * sp;
       const a = i * 2.399963229728653;
-      list.push({ type, x: CX + Math.cos(a) * r, y: CY + Math.sin(a) * r });
+      list.push({ type, number: type === 'p' ? tp - rp : tn - rn, x: CX + Math.cos(a) * r, y: CY + Math.sin(a) * r });
     }
     return list;
   }
 
   function electronPos(index, total) {
-    if (level === 'sh') {
+    if (showShells()) {
       const shells = shellDist(total);
       const radii = [82, 110, 138, 164];
       let acc = 0;
@@ -1027,37 +1170,31 @@ const atom = (() => {
     return { x: CX + Math.cos(ang) * r, y: CY + Math.sin(ang) * r };
   }
 
+  // 以同類粒子的序號追蹤位置，連按或核內重新排列時仍指向新加入的那一顆。
+  const flightMs = 260, flashMs = 600;
   function launchFlyer(type) {
     if (RM) return;
-    let tx = CX, ty = CY;
-    if (type === 'e') {
-      const pos = electronPos(Math.max(0, e - 1), e);
-      tx = pos.x; ty = pos.y;
-    } else {
-      const slots = nucleusSlots(p, n);
-      const last = slots[slots.length - 1];
-      if (last) { tx = last.x; ty = last.y; }
-    }
+    const number = type === 'p' ? p : type === 'n' ? n : e;
     const sx = type === 'p' ? 190 : type === 'n' ? 380 : 570;
-    flyers.push({ type, sx, sy: 24, tx, ty, t0: performance.now(), dur: 260 });
+    flyers.push({ type, number, sx, t0: performance.now() });
     if (!raf) raf = requestAnimationFrame(tick);
   }
 
   function tick(now) {
-    flyers = flyers.filter(f => now - f.t0 < f.dur);
+    flyers = flyers.filter(f => now - f.t0 < flightMs + (f.type === 'e' ? 0 : flashMs));
     drawCanvas(now);
-    if (flyers.length) raf = requestAnimationFrame(tick);
-    else raf = 0;
+    raf = flyers.length ? requestAnimationFrame(tick) : 0;
   }
 
   function change(kind, delta) {
     const prev = { p, n, e };
-    if (kind === 'p') p = clampInt(p + delta, 0, 20);
-    if (kind === 'n') n = clampInt(n + delta, 0, maxN());
-    if (kind === 'e') e = clampInt(e + delta, 0, 20);
+    if (kind === 'p') p = clampInt(p + delta, 0, maxZ);
+    if (kind === 'n') n = clampInt(n + delta, 0, maxN);
+    if (kind === 'e') e = clampInt(e + delta, 0, maxZ);
     if (p === prev.p && n === prev.n && e === prev.e) return;
     save();
     if (delta > 0) launchFlyer(kind);
+    else flyers = flyers.filter(f => f.type !== kind || f.number !== prev[kind]);
     draw();
   }
 
@@ -1081,6 +1218,7 @@ const atom = (() => {
   document.getElementById('atom-neutral').addEventListener('click', () => {
     const added = p > e;
     e = p; save();
+    flyers = flyers.filter(f => f.type !== 'e' || f.number <= e);
     if (added) launchFlyer('e');
     draw();
   });
@@ -1126,16 +1264,17 @@ const atom = (() => {
     if (type === 'p') {
       ctx.fillStyle = '#d9483b'; ctx.fill();
       ctx.strokeStyle = '#991f17'; ctx.lineWidth = 1.2; ctx.stroke();
-      ctx.fillStyle = '#fff'; ctx.font = `bold ${Math.max(12, Math.round(radius * 1.4))}px system-ui`;
-      ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('+', x, y + 0.5);
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(x - radius * .6, y - 1, radius * 1.2, 2);
+      ctx.fillRect(x - 1, y - radius * .6, 2, radius * 1.2);
     } else if (type === 'n') {
       ctx.fillStyle = '#94a0ad'; ctx.fill();
       ctx.strokeStyle = '#5f6975'; ctx.lineWidth = 1.2; ctx.stroke();
     } else {
       ctx.fillStyle = '#2563eb'; ctx.fill();
       ctx.strokeStyle = '#1d4ed8'; ctx.lineWidth = 1.2; ctx.stroke();
-      ctx.fillStyle = '#fff'; ctx.font = 'bold 13px system-ui';
-      ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('−', x, y + 0.5);
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(x - radius * .6, y - 1, radius * 1.2, 2);
     }
     ctx.restore();
   }
@@ -1146,7 +1285,7 @@ const atom = (() => {
     ctx.fillRect(0, 0, W, H);
 
     // 外圈電子區域
-    if (level === 'sh') {
+    if (showShells()) {
       const shells = shellDist(e);
       const radii = [82, 110, 138, 164];
       const countToDraw = Math.max(1, shells.length);
@@ -1160,17 +1299,6 @@ const atom = (() => {
         ctx.stroke();
         ctx.restore();
       }
-      // 主層說明與排列數（高一層專屬）
-      ctx.fillStyle = '#b0522a';
-      ctx.font = '600 15px system-ui,"PingFang TC",sans-serif';
-      ctx.textAlign = 'right';
-      ctx.textBaseline = 'alphabetic';
-      ctx.fillText('主層是能量分組，不是實際軌道', W - 18, 28);
-
-      ctx.fillStyle = '#1f2328';
-      ctx.font = '16px system-ui,"PingFang TC",sans-serif';
-      ctx.textAlign = 'left';
-      ctx.fillText('主層電子排列：' + (shells.length ? shells.join(', ') : '0'), 18, 28);
     } else if (e > 0) {
       // 國中層：雲狀電子分布，不畫軌道
       const g = ctx.createRadialGradient(CX, CY, 58, CX, CY, 174);
@@ -1191,6 +1319,8 @@ const atom = (() => {
     }
 
     // 畫原子核
+    const slots = nucleusSlots(p, n);
+    const nr = (p + n) > 36 ? 7.8 : (p + n) > 26 ? 8.8 : 10.2;
     if (p + n === 0) {
       ctx.save();
       ctx.beginPath();
@@ -1200,78 +1330,68 @@ const atom = (() => {
       ctx.lineWidth = 1.8;
       ctx.stroke();
       ctx.restore();
-      ctx.fillStyle = '#6b7280';
-      ctx.font = '16px system-ui,"PingFang TC",sans-serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText('點「＋」放入粒子', CX, CY);
     } else {
-      const slots = nucleusSlots(p, n);
-      const nr = (p + n) > 36 ? 7.8 : (p + n) > 26 ? 8.8 : 10.2;
       slots.forEach(s => drawParticle(s.x, s.y, s.type, nr));
     }
 
-    // 飛入動畫粒子
-    if (now && flyers.length) {
-      flyers.forEach(f => {
-        const k = Math.min(1, (now - f.t0) / f.dur);
-        const ease = 1 - Math.pow(1 - k, 3);
-        const x = f.sx + (f.tx - f.sx) * ease;
-        const y = f.sy + (f.ty - f.sy) * ease;
-        drawParticle(x, y, f.type, f.type === 'e' ? 8.5 : 10.5, 0.92);
-      });
+    for (const f of flyers) {
+      const pos = f.type === 'e' ? electronPos(f.number - 1, e)
+        : slots.find(s => s.type === f.type && s.number === f.number);
+      if (!pos) continue;
+      const elapsed = Math.max(0, now - f.t0);
+      if (elapsed < flightMs) {
+        const ease = 1 - Math.pow(1 - elapsed / flightMs, 3);
+        drawParticle(f.sx + (pos.x - f.sx) * ease, 24 + (pos.y - 24) * ease,
+          f.type, f.type === 'e' ? 8.5 : nr, 0.92);
+      } else if (f.type !== 'e') {
+        const phase = (elapsed - flightMs) / flashMs;
+        ctx.save();
+        ctx.globalAlpha = Math.sin(phase * 2 * Math.PI) ** 2;
+        ctx.beginPath();
+        ctx.arc(pos.x, pos.y, nr + 3, 0, Math.PI * 2);
+        ctx.lineWidth = 6; ctx.strokeStyle = '#fff'; ctx.stroke();
+        ctx.lineWidth = 4; ctx.strokeStyle = '#9a4600'; ctx.stroke();
+        ctx.restore();
+      }
     }
-
-    // 圖例（左下角，15px）
-    ctx.textAlign = 'left';
-    ctx.textBaseline = 'middle';
-    ctx.font = '15px system-ui,"PingFang TC",sans-serif';
-    drawParticle(26, 362, 'p', 7); ctx.fillStyle = '#4b5563'; ctx.fillText('質子 (+)', 39, 362);
-    drawParticle(120, 362, 'n', 7); ctx.fillStyle = '#4b5563'; ctx.fillText('中子 (0)', 133, 362);
-    drawParticle(214, 362, 'e', 7); ctx.fillStyle = '#4b5563'; ctx.fillText('電子 (−)', 227, 362);
-
-    // 尺度標示（畫布最下方，15px）
-    ctx.fillStyle = '#4b5563';
-    ctx.font = '15px system-ui,"PingFang TC",sans-serif';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'alphabetic';
-    ctx.fillText('原子核放大約 ×10000（實際原子直徑約為原子核的 10⁴～10⁵ 倍）', CX, 404);
   }
 
   function updateUI() {
-    if (n > maxN()) { n = maxN(); save(); }
     elP.textContent = p; elN.textContent = n; elE.textContent = e;
-    btnPDec.disabled = p <= 0; btnPInc.disabled = p >= 20;
-    btnNDec.disabled = n <= 0; btnNInc.disabled = n >= maxN();
-    btnEDec.disabled = e <= 0; btnEInc.disabled = e >= 20;
+    btnPDec.disabled = p <= 0; btnPInc.disabled = p >= maxZ;
+    btnNDec.disabled = n <= 0; btnNInc.disabled = n >= maxN;
+    btnEDec.disabled = e <= 0; btnEInc.disabled = e >= maxZ;
 
-    const el = ELEMS[p];
-    const A = p + n;
-    const q = p - e;
-    const qText = q === 0 ? '電中性' : (q > 0 ? `+${q}` : `−${-q}`);
-    const elHtml = el ? `<b>${el.name} ${el.sym}</b>` : '<b>不是元素</b>';
-    const symHtml = el
-      ? `<span class="nuc-sym" aria-label="質量數 ${A} 原子序 ${p} ${el.sym}"><span class="nuc-az"><span>${A}</span><span>${p}</span></span><span class="nuc-el">${el.sym}</span>${q ? `<span class="nuc-q">${Math.abs(q) > 1 ? Math.abs(q) : ''}${q > 0 ? '+' : '−'}</span>` : ''}</span>`
-      : '<b>—</b>';
-    reads.innerHTML =
-      `<span>元素 ${elHtml}</span>` +
-      `<span>原子序 <b>${p}</b></span>` +
-      `<span>質量數 A <b>${A}</b></span>` +
-      `<span>電荷 <b>${qText}</b></span>` +
-      `<span>記號 ${symHtml}</span>`;
+    const el = elements[p], A = p + n, q = p - e;
+    const qText = q === 0 ? '電中性' : (q > 0 ? '+' + q : '−' + (-q));
+    const name = el ? el.name + (q === 0 ? '原子（電中性）' : q > 0 ? '陽離子' : '陰離子')
+      : '沒有質子，不是任何元素';
+    const charge = q ? (Math.abs(q) > 1 ? String(Math.abs(q)) : '') + (q > 0 ? '+' : '−') : '';
+    const special = el?.special?.[A];
+    const [state, label] = el ? nucleusStatus(el, A) : [];
+    reads.innerHTML = `
+      <strong class="atom-wide atom-name">${name}</strong>
+      ${el ? `<div class="atom-wide atom-lamp ${state}" aria-label="原子核狀態">${label}</div>` : ''}
+      ${Math.abs(q) > 3 ? '<div class="atom-wide atom-charge-tip">常見離子的電荷多在 ±1～±3。</div>' : ''}
+      ${state === 'unlisted' ? '<div class="atom-wide">狀態燈只查教學用的小表，沒收錄不代表不存在。</div>' : ''}
+      ${special ? `<div class="atom-wide">${special}</div>` : ''}
+      ${!p && !n ? '<div class="atom-wide">點「＋」放入粒子</div>' : ''}
+      <span class="atom-stat">元素<b>${el ? el.name + ' ' + el.sym : '—'}</b></span>
+      <span class="atom-stat">原子序<b>${p}</b></span>
+      <span class="atom-stat">質量數 A<b>${A}</b></span>
+      <span class="atom-stat">電荷<b>${qText}</b></span>
+      <span class="atom-wide atom-stat">記號${el
+        ? `<span class="nuc-sym" aria-label="質量數 ${A} 原子序 ${p} ${el.sym} 電荷 ${qText}"><span class="nuc-az"><span>${A}</span><span>${p}</span></span><span class="nuc-el">${el.sym}</span><span class="nuc-q">${charge}</span></span>`
+        : '<b>—</b>'}</span>`;
 
-    // 高一層專屬面板
-    shBox.hidden = level !== 'sh';
+    shBox.hidden = shellNote.hidden = level !== 'sh';
     if (level === 'sh') {
-      if (!el) {
-        isoStatus.innerHTML = '<span class="sh-badge sh-no">同位素判讀</span>放入至少 1 顆質子後顯示穩定性。';
-      } else if (el.stable.includes(A)) {
-        isoStatus.innerHTML = `<span class="sh-badge sh-ok">自然界穩定的同位素</span><b>${el.name}-${A}</b>（${el.sym}，p=${p}、n=${n}）`;
-      } else if (el.special && el.special[A]) {
-        isoStatus.innerHTML = `<span class="sh-badge sh-warn">天然存在（特殊）</span>${el.special[A]}`;
-      } else {
-        isoStatus.innerHTML = `<span class="sh-badge sh-no">不穩定或自然界不存在</span><b>${el.name}-${A}</b>（該元素自然穩定質量數：${el.stable.join('、')}）`;
-      }
+      shellNote.textContent = showShells()
+        ? '主層電子排列：' + (shellDist(e).join(', ') || '0') + '。主層是能量分組，不是實際軌道。'
+        : '超出主層示意範圍，僅顯示電子分布。';
+      isoStatus.textContent = !el ? '放入至少 1 顆質子後顯示穩定性。'
+        : el.name + '-' + A + '（' + el.sym + '，p=' + p + '、n=' + n + '）'
+          + (el.stable ? '　自然穩定質量數：' + el.stable.join('、') : '');
     }
   }
 
@@ -1340,12 +1460,14 @@ const rutherford = (() => {
     return (single > 3 ? (Math.random() < 0.5 ? 1 : -1) : 1) * deg;
   }
 
-  function recordHit(deg) {
+  function recordHit({ deg, ex, ey }) {
     total++;
     const ad = Math.abs(deg);
     if (ad > 10) gt10++;
     if (ad > 90) gt90++;
-    const bin = ((Math.round(deg) % 360) + 360) % 360;
+    // 計數依出射角，亮點依實際落點相對圓心的極角。
+    const polar = Math.atan2(ey - CY, ex - CX) * 180 / Math.PI;
+    const bin = (Math.round(polar) + 360) % 360;
     hits[bin]++;
   }
 
@@ -1358,30 +1480,39 @@ const rutherford = (() => {
       ? CY + foilYs[Math.floor(Math.random() * foilYs.length)]
       : CY + (Math.random() - 0.5) * 86;
     const fx = CX + (Math.random() - 0.5) * 26;
-    const ex = CX + Math.cos(rad) * SR;
-    const ey = CY + Math.sin(rad) * SR;
-    if (instant || RM) {
-      recordHit(deg);
-      particles.push({ sx: 150, sy: fy, fx, fy, ex, ey, deg, p: 1, fade: 0.9, counted: true });
-      if (particles.length > 40) particles.shift();
-      return;
+    // 射線從箔內的轉折點出發，取與屏幕圓相交的正根。
+    const dx = Math.cos(rad), dy = Math.sin(rad);
+    const ox = fx - CX, oy = fy - CY;
+    const dot = ox * dx + oy * dy;
+    const distance = Math.sqrt(dot * dot + SR * SR - ox * ox - oy * oy) - dot;
+    const ex = fx + distance * dx, ey = fy + distance * dy;
+    const done = instant || RM;
+    const pt = { sx: 150, sy: fy, fx, fy, ex, ey, deg, p: done ? 1 : 0, fade: done ? 0.9 : 1, counted: done };
+    if (done) recordHit(pt);
+    particles.push(pt);
+    if (particles.length > (done ? 40 : 90)) {
+      const oldest = particles.shift();
+      if (!oldest.counted) recordHit(oldest);
     }
-    particles.push({ sx: 150, sy: fy, fx, fy, ex, ey, deg, p: 0, fade: 1, counted: false });
-    if (particles.length > 90) particles.shift();
   }
 
   function ensureLoop() {
     if (!raf) { lastTs = performance.now(); raf = requestAnimationFrame(loop); }
   }
 
+  function leave() {
+    cancelAnimationFrame(raf);
+    raf = 0;
+    firing = false;
+    emitAcc = 0;
+    btnCont.setAttribute('aria-pressed', 'false');
+    btnCont.textContent = '連續發射';
+    for (const pt of particles) if (!pt.counted) recordHit(pt);
+    particles = [];
+  }
+
   function loop(now) {
-    if (box.hidden || box.closest('section')?.hidden) {
-      firing = false;
-      btnCont.setAttribute('aria-pressed', 'false');
-      btnCont.textContent = '連續發射';
-      raf = 0;
-      return;
-    }
+    if (box.hidden || box.closest('section')?.hidden) { leave(); return; }
     const dt = Math.min(0.08, (now - lastTs) / 1000);
     lastTs = now;
     if (firing) {
@@ -1394,7 +1525,7 @@ const rutherford = (() => {
       const pt = particles[i];
       if (pt.p < 1) {
         pt.p = Math.min(1, pt.p + dt * 2.8);
-        if (pt.p >= 1 && !pt.counted) { pt.counted = true; recordHit(pt.deg); }
+        if (pt.p >= 1 && !pt.counted) { pt.counted = true; recordHit(pt); }
       } else {
         pt.fade -= dt * (firing ? 2.4 : 0.9);
         if (pt.fade <= 0) particles.splice(i, 1);
@@ -1451,12 +1582,12 @@ const rutherford = (() => {
 
     // 螢光屏角度標記（0°, 90°, −90°）
     ctx.fillStyle = '#6b7280';
-    ctx.font = '15px system-ui,"PingFang TC",sans-serif';
+    ctx.font = diagramFont(cv);
     ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
     ctx.fillText('0°', CX + SR + 12, CY);
     ctx.textAlign = 'center';
-    ctx.fillText('90°', CX, CY - SR - 14);
-    ctx.fillText('90°', CX, CY + SR + 16);
+    ctx.fillText('90°', CX, CY - SR - 22);
+    ctx.fillText('90°', CX, CY + SR + 27);
 
     // 螢光屏累積亮點
     for (let deg = 0; deg < 360; deg++) {
@@ -1506,12 +1637,12 @@ const rutherford = (() => {
     ctx.fillStyle = '#f59e0b';
     ctx.beginPath(); ctx.arc(82, CY, 11, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = '#fff';
-    ctx.font = 'bold 15px system-ui,"PingFang TC",sans-serif';
+    ctx.font = diagramFont(cv,16,700);
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillText('α', 82, CY + 1);
     ctx.fillStyle = '#475569';
-    ctx.font = '15px system-ui,"PingFang TC",sans-serif';
-    ctx.fillText('α 粒子源', 88, CY + 52);
+    ctx.font = diagramFont(cv);
+    if (cv.clientWidth >= 600) ctx.fillText('α 粒子源', 88, CY + 52);
 
     // 飛行軌跡與粒子
     particles.forEach(pt => {
@@ -1545,7 +1676,7 @@ const rutherford = (() => {
 
     // 左上角模型名稱與示意加速標示
     ctx.fillStyle = '#1f2328';
-    ctx.font = '600 16px system-ui,"PingFang TC",sans-serif';
+    ctx.font = diagramFont(cv,16,600);
     ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
     const cap = document.getElementById('rf-model-name'); if (cap) cap.textContent = mode === 'thomson' ? '湯姆森模型：正電均勻分布' : '拉塞福模型：極小、帶正電的原子核';
 
@@ -1569,7 +1700,7 @@ const rutherford = (() => {
   chkBoost.disabled = mode === 'thomson';
   fit();
   window.addEventListener('resize', () => { fit(); draw(); });
-  return { draw, get stats() { return { mode, boost, total, gt10, gt90 }; } };
+  return { draw, leave, get stats() { return { mode, boost, total, gt10, gt90 }; } };
 })();
 CARD_MODULES.rutherford = rutherford;
 
@@ -1620,15 +1751,21 @@ const molecule = (() => {
     if (!SPEC[el]) return null;
     if (x === undefined || y === undefined) {
       // 尋找空白位置放置
-      const cols = 7;
+      const cols = 6;
       const idx = atoms.length;
-      x = 140 + (idx % cols) * 82 + ((Math.floor(idx / cols) % 2) * 28);
-      y = 110 + Math.floor(idx / cols) * 86;
+      x = 110 + (idx % cols) * 108;
+      y = 60 + Math.floor(idx / cols) * 100;
       x = Math.max(46, Math.min(W - 46, x));
       y = Math.max(46, Math.min(H - 46, y));
     }
     const a = { id: nextId++, el, x, y };
     atoms.push(a);
+    if (frame.classList.contains('large')) {
+      const pos = a.x / W * frame.scrollWidth;
+      if (pos < frame.scrollLeft + 24 || pos > frame.scrollLeft + frame.clientWidth - 24) {
+        frame.scrollLeft = pos - frame.clientWidth / 2;
+      }
+    }
     draw();
     return a;
   }
@@ -1706,6 +1843,9 @@ const molecule = (() => {
       let compValid = true;
       if (isValidOzone(nodes, adj)) {
         compValid = true;
+      } else if (nodes.length === 3 && nodes.every(id => byId.get(id).el === 'O')) {
+        // 三個氧只接受開放折線 O=O−O；三單鍵閉環雖然鍵數都對，但不是臭氧
+        nodes.forEach(id => invalidIds.add(id)); compValid = false;
       } else {
         for (const id of nodes) {
           const el = byId.get(id).el;
@@ -1740,18 +1880,40 @@ const molecule = (() => {
     const d = ev.dataTransfer.getData('text/plain');
     if (d && d.startsWith('el:')) {
       const rect = cv.getBoundingClientRect();
-      const x = Math.max(36, Math.min(W - 36, ((ev.clientX - rect.left) / rect.width) * W));
-      const y = Math.max(36, Math.min(H - 36, ((ev.clientY - rect.top) / rect.height) * H));
+      const x = Math.max(edgeMargin(), Math.min(W - edgeMargin(), ((ev.clientX - rect.left) / rect.width) * W));
+      const y = Math.max(edgeMargin(), Math.min(H - edgeMargin(), ((ev.clientY - rect.top) / rect.height) * H));
       addAtom(d.slice(3), x, y);
     }
   });
 
+  // 依實際 CSS 像素換算半徑。若感應區重疊，選中心最近的原子。
   function hitAtom(x, y) {
+    const radius = 22 * W / cv.clientWidth;
+    let nearest = null, best = Infinity;
     for (let i = atoms.length - 1; i >= 0; i--) {
-      const a = atoms[i], r = SPEC[a.el].r + 6;
-      if (Math.hypot(x - a.x, y - a.y) <= r) return a;
+      const a = atoms[i], d = Math.hypot(x-a.x, y-a.y);
+      if (d < best && d <= Math.max(radius, SPEC[a.el].r + 6)) {
+        best = d; nearest = a;
+      }
     }
-    return null;
+    return nearest;
+  }
+
+  const frame = document.getElementById('mol-frame');
+  let pan = null;
+  document.getElementById('mol-zoom').addEventListener('click', ev => {
+    const large = frame.classList.toggle('large');
+    ev.currentTarget.setAttribute('aria-pressed', String(large));
+    ev.currentTarget.textContent = large ? '還原畫布' : '放大畫布';
+    document.getElementById('mol-pan').hidden = !large;
+    const focus = atoms.find(a => a.id === selId);
+    const center = focus?.x ?? (atoms.length ? atoms.reduce((sum, a) => sum + a.x, 0) / atoms.length : W / 2);
+    frame.scrollLeft = large ? center / W * frame.scrollWidth - frame.clientWidth / 2 : 0;
+    draw();
+  });
+
+  function edgeMargin() {
+    return Math.max(36, 22 * W / cv.clientWidth);
   }
 
   function canvasXY(ev) {
@@ -1765,26 +1927,38 @@ const molecule = (() => {
   cv.addEventListener('pointerdown', ev => {
     const pt = canvasXY(ev);
     const a = hitAtom(pt.x, pt.y);
-    if (!a) { selId = null; draw(); return; }
+    if (!a) {
+      selId = null;
+      pan = { x: ev.clientX, y: ev.clientY, left: frame.scrollLeft, top: window.scrollY };
+      cv.setPointerCapture(ev.pointerId);
+      draw(); return;
+    }
     cv.setPointerCapture(ev.pointerId);
     drag = { id: a.id, ox: a.x - pt.x, oy: a.y - pt.y, sx: pt.x, sy: pt.y, moved: false };
   });
 
+  cv.addEventListener('pointercancel', () => { pan = drag = null; });
   cv.addEventListener('pointermove', ev => {
+    if (pan) {
+      frame.scrollLeft = pan.left + pan.x - ev.clientX;
+      window.scrollTo(0, pan.top + pan.y - ev.clientY);
+      return;
+    }
     if (!drag) return;
     const pt = canvasXY(ev);
     if (Math.hypot(pt.x - drag.sx, pt.y - drag.sy) > 6) drag.moved = true;
     if (drag.moved) {
       const a = atoms.find(x => x.id === drag.id);
       if (a) {
-        a.x = Math.max(32, Math.min(W - 32, pt.x + drag.ox));
-        a.y = Math.max(32, Math.min(H - 32, pt.y + drag.oy));
+        a.x = Math.max(edgeMargin(), Math.min(W - edgeMargin(), pt.x + drag.ox));
+        a.y = Math.max(edgeMargin(), Math.min(H - edgeMargin(), pt.y + drag.oy));
         drawCanvas(performance.now());
       }
     }
   });
 
   cv.addEventListener('pointerup', () => {
+    pan = null;
     if (!drag) return;
     const d = drag; drag = null;
     if (d.moved) { draw(); return; }
@@ -1797,9 +1971,9 @@ const molecule = (() => {
 
   btnDel.addEventListener('click', deleteSelected);
   document.getElementById('mol-clear').addEventListener('click', () => {
-    atoms = []; bonds = []; selId = null; draw();
+    atoms = []; bonds = []; selId = null; frame.scrollLeft = 0; draw();
   });
-  document.getElementById('mol-to-pt').addEventListener('click', () => openCard('und', 'particles'));
+  document.getElementById('mol-to-pt').addEventListener('click', () => navigate('und', 'particles'));
 
   // 高一層四種化學式對照（乙醇／醋酸）
   const SH_DATA = {
@@ -1898,10 +2072,10 @@ const molecule = (() => {
     ctx.fillRect(0, 0, W, H);
 
     if (!atoms.length) {
-      ctx.fillStyle = '#9aa1a9';
-      ctx.font = '18px system-ui,"PingFang TC",sans-serif';
+      ctx.fillStyle = '#526070';
+      ctx.font = diagramFont(cv,18);
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText('點上方原子盤放入原子，再依序點兩顆原子連鍵', W / 2, H / 2);
+      ctx.fillText('點上方原子盤，放入第一顆原子', W / 2, H / 2);
       return;
     }
 
@@ -1931,17 +2105,18 @@ const molecule = (() => {
     const flashOn = RM ? true : (Math.sin((now || 0) / 160) > -0.15);
     atoms.forEach(a => {
       const sp = SPEC[a.el];
+      const radius = Math.max(sp.r, (a.el === 'Cl' ? 15 : 12) * W / (cv.clientWidth || W));
       const bad = invalidIds.has(a.id);
       if (bad && flashOn) {
         ctx.beginPath();
-        ctx.arc(a.x, a.y, sp.r + 6, 0, Math.PI * 2);
+        ctx.arc(a.x, a.y, radius + 6, 0, Math.PI * 2);
         ctx.strokeStyle = '#ef4444';
         ctx.lineWidth = 4;
         ctx.stroke();
       }
       if (a.id === selId) {
         ctx.beginPath();
-        ctx.arc(a.x, a.y, sp.r + 9, 0, Math.PI * 2);
+        ctx.arc(a.x, a.y, radius + 9, 0, Math.PI * 2);
         ctx.strokeStyle = '#1f2328';
         ctx.setLineDash([5, 4]);
         ctx.lineWidth = 2.5;
@@ -1949,11 +2124,11 @@ const molecule = (() => {
         ctx.setLineDash([]);
       }
       ctx.beginPath();
-      ctx.arc(a.x, a.y, sp.r, 0, Math.PI * 2);
+      ctx.arc(a.x, a.y, radius, 0, Math.PI * 2);
       ctx.fillStyle = sp.fill; ctx.fill();
       ctx.strokeStyle = sp.stroke; ctx.lineWidth = 2; ctx.stroke();
       ctx.fillStyle = sp.txt;
-      ctx.font = 'bold 17px system-ui,"PingFang TC",sans-serif';
+      ctx.font = diagramFont(cv,17,700);
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.fillText(a.el, a.x, a.y + 0.5);
     });
@@ -1970,6 +2145,7 @@ const molecule = (() => {
   function updateUI() {
     btnDel.disabled = selId === null;
     shBox.hidden = level !== 'sh';
+    document.getElementById('mol-pt-jh').hidden = level === 'sh';
 
     if (!atoms.length) {
       readsEl.innerHTML = '<span>化學式 <b>—</b></span><span>原子數 <b>0</b></span>';
@@ -2013,10 +2189,11 @@ const molecule = (() => {
 CARD_MODULES.molecule = molecule;
 
 /* ---------- U4 微觀圖判讀 ---------- */
+const heliumNote = '<div class="note" style="color:#525866">註：IUPAC 定義分子是『由一個以上原子組成的電中性粒子』（原子數 n &gt; 1，至少兩個），依此定義 He 不算分子；高中教材常把鈍氣稱為『單原子分子』，兩種說法並存。</div>';
 const particles = (() => {
   const cv = document.getElementById('cv-particles'), ctx = cv.getContext('2d');
-  const W = 760, H = 420;
-  const BX = 110, BY = 28, BW = 540, BH = 364;
+  let W, H, BW, BH;
+  const BX = 6, BY = 6;
 
   const COLORS = {
     He: { fill: '#a78bfa', stroke: '#6d28d9' },
@@ -2034,94 +2211,98 @@ const particles = (() => {
   let lastKey = '';
   let pickCat = null;
   let pickMol = null;
-  let checked = false;
+  let submission = null;
 
   const molWrap = document.getElementById('pt-mol-wrap');
+  const HELIUM_KEYS = ['he', 'mix3'];
+  const molNames = { all: '全部是', some: '部分是', none: '都不是' };
   const readsEl = document.getElementById('pt-reads');
 
   function fit() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    W = cv.clientWidth || 756;
+    BW = W - 2 * BX;
+    const cols = Math.max(2, Math.min(6, Math.floor(BW / 82)));
+    const items = cur?.items || [];
+    const rows = Math.ceil(items.length / cols);
+    BH = Math.max(254, rows * 84);
+    H = BH + 2 * BY;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    items.forEach((it,i) => {
+      const row = Math.floor(i / cols);
+      const count = Math.min(cols, items.length - row * cols);
+      it.x = BX + (i % cols + 0.5) * BW / count;
+      it.y = BY + (row + 0.5) * BH / rows;
+    });
   }
 
   function randInt(lo, hi) { return lo + Math.floor(Math.random() * (hi - lo + 1)); }
 
   function placeNonOverlap(specs) {
-    const placed = [];
-    for (const sp of specs) {
-      let ok = false;
-      for (let t = 0; t < 120; t++) {
-        const x = BX + 38 + Math.random() * (BW - 76);
-        const y = BY + 38 + Math.random() * (BH - 76);
-        const r = sp.bound;
-        if (placed.every(p => Math.hypot(x - p.x, y - p.y) >= r + p.bound + 8)) {
-          placed.push({ ...sp, x, y, ang: Math.random() * Math.PI * 2 });
-          ok = true;
-          break;
-        }
-      }
-      if (!ok) {
-        placed.push({ ...sp, x: BX + 44 + Math.random() * (BW - 88), y: BY + 44 + Math.random() * (BH - 88), ang: Math.random() * Math.PI * 2 });
-      }
+    for (let i = specs.length - 1; i > 0; i--) {
+      const j = randInt(0,i);
+      [specs[i], specs[j]] = [specs[j], specs[i]];
     }
-    return placed;
+    return specs.map(sp => ({ ...sp, ang: Math.random() * Math.PI * 2 }));
   }
 
   function buildQuestion() {
     const jhPool = [
-      { key: 'he',   cat: 'element',  isMol: true,  sh: false, title: '氦（He，單原子元素）', reason: '全部由同一種獨立原子構成，屬於元素（鈍氣亦屬單原子分子）。', make: () => placeNonOverlap(Array.from({ length: randInt(14, 20) }, () => ({ kind: 'He', bound: 15 }))) },
-      { key: 'o2',   cat: 'element',  isMol: true,  sh: false, title: '氧氣（O₂，雙原子元素）', reason: '所有分子皆相同，且每個分子只由同一種原子構成，屬於元素。', make: () => placeNonOverlap(Array.from({ length: randInt(12, 16) }, () => ({ kind: 'O2', bound: 22 }))) },
-      { key: 'n2',   cat: 'element',  isMol: true,  sh: false, title: '氮氣（N₂，雙原子元素）', reason: '所有分子皆相同，且僅含同一種原子，屬於元素。', make: () => placeNonOverlap(Array.from({ length: randInt(12, 16) }, () => ({ kind: 'N2', bound: 22 }))) },
-      { key: 'h2o',  cat: 'compound', isMol: true,  sh: false, title: '水（H₂O，化合物分子）', reason: '所有分子皆相同，但每個分子由兩種不同原子鍵結而成，屬於化合物。', make: () => placeNonOverlap(Array.from({ length: randInt(12, 16) }, () => ({ kind: 'H2O', bound: 22 }))) },
-      { key: 'co2',  cat: 'compound', isMol: true,  sh: false, title: '二氧化碳（CO₂，化合物分子）', reason: '所有分子皆相同，且由兩種不同原子以固定比例鍵結而成，屬於化合物。', make: () => placeNonOverlap(Array.from({ length: randInt(12, 15) }, () => ({ kind: 'CO2', bound: 26 }))) },
-      { key: 'mix1', cat: 'mixture',  isMol: true,  sh: false, title: '氧氣與氮氣的混合物（O₂ ＋ N₂）', reason: '方框內混有兩種以上不同粒子，屬於混合物。', make: () => {
+      { key: 'he',   cat: 'element',  molecules: 'none', sh: false, title: '氦（He，單原子物質）', reason: '每顆粒子都是一個獨立的氦原子，只有一種原子，屬於元素。', make: () => placeNonOverlap(Array.from({ length: randInt(14, 20) }, () => ({ kind: 'He' }))) },
+      { key: 'o2',   cat: 'element',  molecules: 'all', sh: false, title: '氧氣（O₂，雙原子元素）', reason: '所有分子皆相同，且每個分子只由同一種原子構成，屬於元素。', make: () => placeNonOverlap(Array.from({ length: randInt(12, 16) }, () => ({ kind: 'O2' }))) },
+      { key: 'n2',   cat: 'element',  molecules: 'all', sh: false, title: '氮氣（N₂，雙原子元素）', reason: '所有分子皆相同，且僅含同一種原子，屬於元素。', make: () => placeNonOverlap(Array.from({ length: randInt(12, 16) }, () => ({ kind: 'N2' }))) },
+      { key: 'h2o',  cat: 'compound', molecules: 'all', sh: false, title: '水（H₂O，化合物分子）', reason: '所有分子皆相同，但每個分子由兩種不同原子鍵結而成，屬於化合物。', make: () => placeNonOverlap(Array.from({ length: randInt(12, 16) }, () => ({ kind: 'H2O' }))) },
+      { key: 'co2',  cat: 'compound', molecules: 'all', sh: false, title: '二氧化碳（CO₂，化合物分子）', reason: '所有分子皆相同，且由兩種不同原子以固定比例鍵結而成，屬於化合物。', make: () => placeNonOverlap(Array.from({ length: randInt(12, 15) }, () => ({ kind: 'CO2' }))) },
+      { key: 'mix1', cat: 'mixture',  molecules: 'all', sh: false, title: '氧氣與氮氣的混合物（O₂ ＋ N₂）', reason: '氧分子和氮分子各由兩顆同種原子結合。兩種分子混在一起，屬於混合物。', make: () => {
         const n1 = randInt(6, 9), n2 = randInt(6, 9);
-        return placeNonOverlap([...Array.from({ length: n1 }, () => ({ kind: 'O2', bound: 22 })), ...Array.from({ length: n2 }, () => ({ kind: 'N2', bound: 22 }))]);
+        return placeNonOverlap([...Array.from({ length: n1 }, () => ({ kind: 'O2' })), ...Array.from({ length: n2 }, () => ({ kind: 'N2' }))]);
       }},
-      { key: 'mix2', cat: 'mixture',  isMol: true,  sh: false, title: '水蒸氣與氧氣的混合物（H₂O ＋ O₂）', reason: '方框內同時含有化合物分子與元素分子，屬於混合物。', make: () => {
+      { key: 'mix2', cat: 'mixture',  molecules: 'all', sh: false, title: '水蒸氣與氧氣的混合物（H₂O ＋ O₂）', reason: '方框內同時含有化合物分子與元素分子，屬於混合物。', make: () => {
         const n1 = randInt(6, 9), n2 = randInt(6, 9);
-        return placeNonOverlap([...Array.from({ length: n1 }, () => ({ kind: 'H2O', bound: 22 })), ...Array.from({ length: n2 }, () => ({ kind: 'O2', bound: 22 }))]);
+        return placeNonOverlap([...Array.from({ length: n1 }, () => ({ kind: 'H2O' })), ...Array.from({ length: n2 }, () => ({ kind: 'O2' }))]);
       }},
-      { key: 'mix3', cat: 'mixture',  isMol: true,  sh: false, title: '氦氣與二氧化碳的混合物（He ＋ CO₂）', reason: '方框內混有兩種不同粒子，屬於混合物。', make: () => {
+      { key: 'mix3', cat: 'mixture',  molecules: 'some', sh: false, title: '氦氣與二氧化碳的混合物（He ＋ CO₂）', reason: '氦以單顆原子存在，二氧化碳由分子組成。兩種粒子混在一起，屬於混合物。', make: () => {
         const n1 = randInt(7, 10), n2 = randInt(6, 8);
-        return placeNonOverlap([...Array.from({ length: n1 }, () => ({ kind: 'He', bound: 15 })), ...Array.from({ length: n2 }, () => ({ kind: 'CO2', bound: 26 }))]);
+        return placeNonOverlap([...Array.from({ length: n1 }, () => ({ kind: 'He' })), ...Array.from({ length: n2 }, () => ({ kind: 'CO2' }))]);
       }}
     ];
     const shPool = [
-      { key: 'nacl',  cat: 'compound', isMol: false, sh: true, title: '氯化鈉（NaCl，離子晶體）', reason: '由 Na⁺ 與 Cl⁻ 兩種不同離子以固定 1:1 比例規則交錯排列，屬於化合物，但沒有獨立分子。', make: () => [{ kind: 'NaCl' }] },
-      { key: 'metal', cat: 'element',  isMol: false, sh: true, title: '金屬晶體（如銅／鐵，原子堆疊）', reason: '全部由同一種金屬原子規則密排堆疊而成，屬於元素，但沒有獨立分子。', make: () => [{ kind: 'Metal' }] }
+      { key: 'nacl',  cat: 'compound', molecules: 'none', sh: true, title: '氯化鈉（NaCl，離子晶體）', reason: '由 Na⁺ 與 Cl⁻ 兩種不同離子以固定 1:1 比例規則交錯排列，屬於化合物，但沒有獨立分子。', make: () => [{ kind: 'NaCl' }] },
+      { key: 'metal', cat: 'element',  molecules: 'none', sh: true, title: '金屬晶體（如銅／鐵，原子堆疊）', reason: '全部由同一種金屬原子規則密排堆疊而成，屬於元素，但沒有獨立分子。', make: () => [{ kind: 'Metal' }] }
     ];
 
     const pool = (level === 'sh' ? [...jhPool, ...shPool, ...shPool] : jhPool).filter(q => q.key !== lastKey);
     const picked = pool[Math.floor(Math.random() * pool.length)];
     lastKey = picked.key;
     cur = { ...picked, items: picked.make() };
-    pickCat = null; pickMol = null; checked = false;
+    pickCat = null; pickMol = null; submission = null;
     document.querySelectorAll('#pt-cat button, #pt-ismol button').forEach(b => b.setAttribute('aria-pressed', 'false'));
     draw();
   }
 
   document.querySelectorAll('#pt-cat button').forEach(b => b.addEventListener('click', () => {
-    if (checked) return;
+    if (submission) return;
     pickCat = b.dataset.v;
     document.querySelectorAll('#pt-cat button').forEach(x => x.setAttribute('aria-pressed', x === b));
   }));
 
   document.querySelectorAll('#pt-ismol button').forEach(b => b.addEventListener('click', () => {
-    if (checked) return;
+    if (submission) return;
     pickMol = b.dataset.v;
     document.querySelectorAll('#pt-ismol button').forEach(x => x.setAttribute('aria-pressed', x === b));
   }));
 
   document.getElementById('pt-check').addEventListener('click', () => {
     if (!cur) return;
-    if (checked) return;
+    if (submission) return;
     if (!pickCat) { readsEl.innerHTML = '<span style="color:var(--hi)">請先選擇「元素／化合物／混合物」。</span>'; return; }
-    if (level === 'sh' && !pickMol) { readsEl.innerHTML = '<span style="color:var(--hi)">請同時回答「圖中粒子是分子嗎？」。</span>'; return; }
-    checked = true;
+    if (level === 'sh' && !pickMol) { readsEl.innerHTML = '<span style="color:var(--hi)">請同時回答「圖中哪些粒子是分子？」。</span>'; return; }
     const catOk = pickCat === cur.cat;
-    const molOk = level !== 'sh' || ((pickMol === 'yes') === cur.isMol);
+    // 含氦題的分子判斷兩種定義並存，不計分
+    const molOk = level !== 'sh' || HELIUM_KEYS.includes(cur.key) || pickMol === cur.molecules;
     const allOk = catOk && molOk;
+    submission = { level, allOk, catOk, molOk };
     score.total++;
     if (allOk) score.ok++;
     ST.set('particles-score', score);
@@ -2141,13 +2322,14 @@ const particles = (() => {
     ctx.arc(x, y, r, 0, Math.PI * 2);
     ctx.fillStyle = c.fill; ctx.fill();
     ctx.strokeStyle = c.stroke; ctx.lineWidth = 1.6; ctx.stroke();
+    if (!label && ['O','N','C','He'].includes(colKey)) label = colKey;
     // 微高光
     ctx.beginPath();
     ctx.arc(x - r * 0.3, y - r * 0.3, r * 0.28, 0, Math.PI * 2);
     ctx.fillStyle = 'rgba(255,255,255,0.4)'; ctx.fill();
     if (label) {
-      ctx.fillStyle = '#fff';
-      ctx.font = 'bold 13px system-ui';
+      ctx.fillStyle = colKey === 'He' ? '#1f1641' : '#fff';
+      ctx.font = '700 16px system-ui';
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.fillText(label, x, y + 0.5);
     }
@@ -2167,22 +2349,22 @@ const particles = (() => {
     if (!cur) return;
     cur.items.forEach(it => {
       if (it.kind === 'He') {
-        ball(it.x, it.y, 12, 'He');
+        ball(it.x, it.y, 17, 'He');
       } else if (it.kind === 'O2' || it.kind === 'N2') {
         const el = it.kind === 'O2' ? 'O' : 'N';
-        const dx = Math.cos(it.ang) * 9, dy = Math.sin(it.ang) * 9;
-        ball(it.x - dx, it.y - dy, 11, el);
-        ball(it.x + dx, it.y + dy, 11, el);
+        const dx = Math.cos(it.ang) * 12, dy = Math.sin(it.ang) * 12;
+        ball(it.x - dx, it.y - dy, 13, el);
+        ball(it.x + dx, it.y + dy, 13, el);
       } else if (it.kind === 'H2O') {
         const a1 = it.ang - 0.92, a2 = it.ang + 0.92;
-        ball(it.x + Math.cos(a1) * 13, it.y + Math.sin(a1) * 13, 8, 'H');
-        ball(it.x + Math.cos(a2) * 13, it.y + Math.sin(a2) * 13, 8, 'H');
-        ball(it.x, it.y, 12, 'O');
+        ball(it.x + Math.cos(a1) * 21, it.y + Math.sin(a1) * 21, 8, 'H');
+        ball(it.x + Math.cos(a2) * 21, it.y + Math.sin(a2) * 21, 8, 'H');
+        ball(it.x, it.y, 14, 'O');
       } else if (it.kind === 'CO2') {
-        const dx = Math.cos(it.ang) * 17, dy = Math.sin(it.ang) * 17;
-        ball(it.x - dx, it.y - dy, 10.5, 'O');
-        ball(it.x + dx, it.y + dy, 10.5, 'O');
-        ball(it.x, it.y, 11.5, 'C');
+        const dx = Math.cos(it.ang) * 24, dy = Math.sin(it.ang) * 24;
+        ball(it.x - dx, it.y - dy, 13, 'O');
+        ball(it.x + dx, it.y + dy, 13, 'O');
+        ball(it.x, it.y, 13, 'C');
       } else if (it.kind === 'NaCl') {
         // 4×4 交錯離子晶格（共 16 顆離子）
         const cols = 4, rows = 4, step = 46;
@@ -2215,40 +2397,43 @@ const particles = (() => {
       }
     });
 
-    ctx.fillStyle = '#6b7280';
-    ctx.font = '15px system-ui,"PingFang TC",sans-serif';
-    ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
-    ctx.fillText('不同顏色圓球代表不同種類原子（示意圖）', W / 2, 412);
   }
 
   function updateReads() {
     const scoreTxt = `<span>累計答對 <b>${score.ok} / ${score.total}</b></span>`;
-    if (!checked || !cur) {
-      readsEl.innerHTML = `${scoreTxt}<span>請選出分類後按「檢查」。</span>`;
+    if (!submission || !cur) {
+      readsEl.innerHTML = `${scoreTxt}<span>請選出分類${level === 'sh' ? '及分子判斷' : ''}後按「檢查」。</span>`;
       return;
     }
     const catName = { element: '元素', compound: '化合物', mixture: '混合物' }[cur.cat];
-    const catOk = pickCat === cur.cat;
-    const molOk = level !== 'sh' || ((pickMol === 'yes') === cur.isMol);
-    const allOk = catOk && molOk;
-    const verdict = allOk
-      ? '<span class="fb-ok">答對！</span>'
-      : `<span class="fb-no">再想想：正確為「${catName}」${level === 'sh' ? `／分子：${cur.isMol ? '是' : '否'}` : ''}</span>`;
-    readsEl.innerHTML = `${scoreTxt}${verdict}<span>${cur.title}：${cur.reason}</span>`;
+    const graded = `<span>本題以${submission.level === 'sh' ? '高一' : '國中'}層判定</span>`;
+    const hasHelium = HELIUM_KEYS.includes(cur.key);
+    const twoParts = submission.level === 'sh';
+    const verdict = submission.catOk ? `<span class="fb-ok">${twoParts ? '分類答對！' : '答對！'}</span>`
+      : `<span class="fb-no">再想想：正確分類為「${catName}」</span>`;
+    let molAnswer = '';
+    if (twoParts && hasHelium) molAnswer = `<span>分子判斷不計分。依 IUPAC：${molNames[cur.molecules]}</span>`;
+    else if (twoParts) molAnswer = submission.molOk ? '<span class="fb-ok">分子判斷答對！</span>'
+      : `<span class="fb-no">分子判斷再想想：正確為「${molNames[cur.molecules]}」</span>`;
+    if (twoParts && !hasHelium && submission.catOk !== submission.molOk) molAnswer += '<span>兩項都答對才計分。</span>';
+    const note = level === 'sh' && submission.level === 'sh' && hasHelium ? heliumNote : '';
+    readsEl.innerHTML = `${scoreTxt}${graded}${verdict}${molAnswer}<span>${cur.title}：${cur.reason}</span>${note}`;
   }
 
   function draw() {
-    molWrap.hidden = level !== 'sh';
-    if (!cur || (level !== 'sh' && cur.sh)) {
+    molWrap.hidden = (submission?.level || level) !== 'sh';
+    document.getElementById('pt-crystal-key').hidden = molWrap.hidden;
+    document.querySelectorAll('#pt-cat button, #pt-ismol button, #pt-check').forEach(b => b.disabled = !!submission);
+    if (!cur || (!submission && level !== 'sh' && cur.sh)) {
       buildQuestion();
       return;
     }
+    fit();
     drawCanvas();
     updateReads();
   }
 
-  fit();
-  window.addEventListener('resize', () => { fit(); draw(); });
+  window.addEventListener('resize', draw);
   return { draw, get cur() { return cur; } };
 })();
 CARD_MODULES.particles = particles;
@@ -2303,6 +2488,10 @@ const electrolysis = (() => {
   });
 
   document.querySelectorAll('#el-tube button').forEach(b => b.addEventListener('click', () => {
+    if (selTube !== b.dataset.v && (testAnim || lastMsg.startsWith('這支管內'))) {
+      testAnim = null;
+      lastMsg = '';
+    }
     selTube = b.dataset.v;
     document.querySelectorAll('#el-tube button').forEach(x => x.setAttribute('aria-pressed', x === b));
     draw();
@@ -2482,7 +2671,7 @@ const electrolysis = (() => {
       ctx.fillRect(tb.x - 4, botY - 12, 8, 36);
       // 刻度（0 到 20 mL）
       ctx.fillStyle = '#475569';
-      ctx.font = '15px system-ui';
+      ctx.font = diagramFont(cv);
       const isLeft = tb.side === 'neg';
       ctx.textAlign = isLeft ? 'right' : 'left';
       ctx.textBaseline = 'middle';
@@ -2494,16 +2683,16 @@ const electrolysis = (() => {
         if (m % 5 === 0) ctx.fillText(String(m), isLeft ? tb.x - tubeW / 2 - 16 : tb.x + tubeW / 2 + 16, y);
       }
       ctx.fillStyle = '#1f2328';
-      ctx.font = '600 16px system-ui,"PingFang TC",sans-serif';
+      ctx.font = diagramFont(cv,16,600);
       ctx.textAlign = isLeft ? 'right' : 'left';
-      ctx.fillText(tb.name, isLeft ? tb.x - 16 : tb.x + 16, botY + 48);
+      ctx.fillText(cv.clientWidth < 560 ? (isLeft ? '負極 −' : '正極 ＋') : tb.name, isLeft ? tb.x - 16 : tb.x + 16, botY + 48);
     });
 
     // 刻度單位 mL
-    ctx.fillStyle = '#6b7280'; ctx.font = '15px system-ui'; ctx.textAlign = 'right';
-    ctx.fillText('mL', lx - tubeW / 2 - 16, topY - 14);
+    ctx.fillStyle = '#6b7280'; ctx.font = diagramFont(cv); ctx.textAlign = 'right';
+    ctx.fillText('mL', lx - tubeW / 2 - 16, topY - 42);
     ctx.textAlign = 'left';
-    ctx.fillText('mL', rx + tubeW / 2 + 16, topY - 14);
+    ctx.fillText('mL', rx + tubeW / 2 + 16, topY - 42);
 
     // 氣泡
     ctx.fillStyle = 'rgba(255,255,255,0.9)';
@@ -2524,9 +2713,9 @@ const electrolysis = (() => {
     ctx.fillStyle = powerOn ? '#22c55e' : '#64748b';
     ctx.beginPath(); ctx.arc(px + 20, py + 22, 6, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = '#fff';
-    ctx.font = '600 16px ui-monospace,Menlo,monospace';
+    ctx.font = diagramFont(cv,16,600);
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText(`DC ${volt} V`, px + 80, py + 22);
+    ctx.fillText(cv.clientWidth < 600 ? `${volt} V` : `DC ${volt} V`, px + 80, py + 22);
 
     // 檢驗動畫（火柴或餘燼移近選定管頂）
     if (testAnim) {
@@ -2547,7 +2736,7 @@ const electrolysis = (() => {
             ctx.strokeStyle = 'rgba(59,130,246,0.75)'; ctx.lineWidth = 3; ctx.stroke();
             ctx.fillStyle = 'rgba(147,197,253,0.45)'; ctx.fill();
           }
-          ctx.fillStyle = '#b0522a'; ctx.font = 'bold 16px system-ui,"PingFang TC",sans-serif';
+          ctx.fillStyle = '#b0522a'; ctx.font = diagramFont(cv,16,700);
           ctx.textAlign = 'center'; ctx.fillText('啵！', tx, ty - 26);
         } else {
           // 火柴火焰（正極管變大更亮）
@@ -2565,7 +2754,7 @@ const electrolysis = (() => {
           ctx.beginPath(); ctx.ellipse(sx, ty - 16, 12, 22, 0, 0, Math.PI * 2); ctx.fill();
           ctx.fillStyle = '#fef08a';
           ctx.beginPath(); ctx.ellipse(sx, ty - 12, 6, 12, 0, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = '#b0522a'; ctx.font = 'bold 16px system-ui,"PingFang TC",sans-serif';
+          ctx.fillStyle = '#b0522a'; ctx.font = diagramFont(cv,16,700);
           ctx.textAlign = 'center'; ctx.fillText('復燃！', tx, ty - 42);
         } else {
           ctx.fillStyle = '#dc2626';
@@ -2589,7 +2778,7 @@ const electrolysis = (() => {
         `理論體積比 2 : 1 → 質量比 = (2 × 0.0899) : (1 × 1.429) = <b>0.180 : 1.429</b> ≈ <b>1 : ${ratioTh}</b>（約 1 : 8）`;
       if (vH >= 0.5) {
         const mgH = vH * 0.0899, mgO = vO * 1.429;
-        s += `<br>目前兩管讀數換算：H₂ 約 <b>${mgH.toFixed(2)} mg</b>、O₂ 約 <b>${mgO.toFixed(2)} mg</b>（實測比約 1 : ${(mgO / mgH).toFixed(2)}，因 O₂ 微溶於水略低於理論值）。`;
+        s += `<br>目前兩管讀數換算：H₂ 約 <b>${mgH.toFixed(2)} mg</b>、O₂ 約 <b>${mgO.toFixed(2)} mg</b>（模擬質量比約 1 : ${(mgO / mgH).toFixed(2)}，本模型固定將氧氣讀數設為氫氣的 0.48 倍）。`;
       }
       shCalc.innerHTML = s;
     }
@@ -2608,6 +2797,7 @@ CARD_MODULES.electrolysis = electrolysis;
 
 /* ---------- I3 門得列夫排卡 ---------- */
 const mendeleev = (() => {
+  // 階段一的八行排法與預測值屬 1871 年版本；代號 '1869' 沿用舊存檔與網址錨點。
   // 嚴格採用清單指定的 1869 年近似原子量；階段二顯示現代原子量與原子序
   const BASE_CARDS = [
     { id: 'H',  name: '氫', sym: 'H',  w69: 1,    z: 1,  w13: 1.0,   st: '氣體', ox: 'H₂O',   h2o: '不反應',       pos: [0, 0] },
@@ -2663,9 +2853,13 @@ const mendeleev = (() => {
   let stage = ST.get('mendeleev-stage', '1869'); // '1869' | '1913'
   let board = ST.get('mendeleev-grid', {}); // { "r-c": cardId }；第 8 行（過渡組）每列 3 格："r-7-0"～"r-7-2"
   Object.keys(board).forEach(k => { if (/^\d+-7$/.test(k)) delete board[k]; }); // 舊版存檔的過渡組格位
+  // 沿用舊版目前排法。兩階段各自保存，歷史導覽切換時不丟卡。
+  const boards = ST.get('mendeleev-boards', {});
+  if (boards[stage]) board = boards[stage];
   let order = [...BASE_CARDS, ...NOBLE_CARDS, ...Q_CARDS].map(c => c.id);
   let selectedId = null;
 
+  const compared = new Set();
   const trayEl = document.getElementById('md-tray');
   const gridEl = document.getElementById('md-grid');
   const readsEl = document.getElementById('md-reads');
@@ -2690,7 +2884,10 @@ const mendeleev = (() => {
     return order.filter(id => allowed.has(id));
   }
 
-  function saveBoard() { ST.set('mendeleev-grid', board); }
+  function saveBoard() {
+    boards[stage] = board;
+    ST.set('mendeleev-boards', boards);
+  }
 
   function findCellOf(cardId) {
     for (const [k, v] of Object.entries(board)) if (v === cardId) return k;
@@ -2750,35 +2947,38 @@ const mendeleev = (() => {
     return btn;
   }
 
+  function setStage(next) {
+    if (stage === next) return;
+    saveBoard();
+    stage = next;
+    ST.set('mendeleev-stage', stage);
+    // 首次進入新階段才沿用相容格位，不回寫或刪除原階段的內容。
+    board = boards[next] || Object.fromEntries(Object.entries(board).filter(([pos, id]) =>
+      next === '1913' || (!ALL_MAP[id]?.noble && !pos.endsWith('-8'))));
+    saveBoard();
+    compared.clear();
+    selectedId = null;
+    document.querySelectorAll('#md-stage button').forEach(x => x.setAttribute('aria-pressed', x.dataset.v === stage));
+  }
   document.querySelectorAll('#md-stage button').forEach(b => {
     b.setAttribute('aria-pressed', b.dataset.v === stage);
-    b.addEventListener('click', () => {
-      stage = b.dataset.v;
-      ST.set('mendeleev-stage', stage);
-      document.querySelectorAll('#md-stage button').forEach(x => x.setAttribute('aria-pressed', x === b));
-      if (stage === '1869') {
-        // 移出僅限階段二的鈍氣卡與第 9 欄
-        Object.keys(board).forEach(k => {
-          const cid = board[k];
-          if (ALL_MAP[cid]?.noble || k.endsWith('-8')) delete board[k];
-        });
-        saveBoard();
-      }
-      selectedId = null;
-      draw();
-    });
+    b.addEventListener('click', () => navigate('inq', 'mendeleev', b.dataset.v));
   });
 
-  document.getElementById('md-sort').addEventListener('click', () => {
+  function sortTray(by) {
     order.sort((a, b) => {
       const ca = ALL_MAP[a], cb = ALL_MAP[b];
       if (ca.q && !cb.q) return 1;
       if (!ca.q && cb.q) return -1;
       if (ca.q && cb.q) return a.localeCompare(b);
-      return (stage === '1913' ? ca.z - cb.z : ca.w69 - cb.w69);
+      return ca[by] - cb[by];
     });
+    if (stage === '1913' && trayEl.querySelector('.mcard:not(.qcard)')) compared.add(by);
     draw();
-  });
+    trayEl.scrollTop = 0;
+  }
+  document.getElementById('md-sort').addEventListener('click', () => sortTray(stage === '1913' ? 'w13' : 'w69'));
+  document.getElementById('md-sort-z').addEventListener('click', () => sortTray('z'));
 
   document.getElementById('md-shuffle').addEventListener('click', () => {
     for (let i = order.length - 1; i > 0; i--) {
@@ -2810,6 +3010,8 @@ const mendeleev = (() => {
 
   function draw() {
     const cols = stage === '1913' ? 9 : 8;
+    const showPairs = stage === '1913' && compared.size === 2;
+    document.getElementById('md-sort-z').hidden = stage !== '1913';
     const rows = 7;
     const placedSet = new Set(Object.values(board));
 
@@ -2839,7 +3041,7 @@ const mendeleev = (() => {
       cell.className = cls;
       const cid = board[key];
       if (cid && ALL_MAP[cid]) {
-        if (stage === '1913' && invIds.has(cid)) cell.classList.add('inv');
+        if (showPairs && invIds.has(cid)) cell.classList.add('inv');
         cell.appendChild(makeCardEl(ALL_MAP[cid]));
       }
       cell.addEventListener('dragover', ev => { ev.preventDefault(); cell.classList.add('over'); });
@@ -2872,15 +3074,18 @@ const mendeleev = (() => {
     const totalCards = activeIds().length;
     const placedCount = activeIds().filter(id => placedSet.has(id)).length;
     let extra = '';
-    if (stage === '1913') {
+    if (showPairs) {
       extra = '　<span class="pill-warn">橘框為原子量倒置配對：Ar(39.9) 在 K(39.1) 前、Te(127.6) 在 I(126.9) 前</span>';
-    } else if (selectedId && ALL_MAP[selectedId]) {
-      extra = `　<span>已選取 <b>${ALL_MAP[selectedId].name}</b>，請點目標格子放入</span>`;
+    } else if (stage === '1913') {
+      extra = '<span>試試兩種托盤排序，看看哪些卡會交換先後。</span>';
+    }
+    if (selectedId && ALL_MAP[selectedId]) {
+      extra += `　<span>已選取 <b>${ALL_MAP[selectedId].name}</b>，請點目標格子放入</span>`;
     }
     readsEl.innerHTML = `<span>已放入 <b>${placedCount} / ${totalCards}</b> 張卡</span>${extra}`;
   }
 
-  return { draw, get stage() { return stage; } };
+  return { draw, setStage, get stage() { return stage; } };
 })();
 CARD_MODULES.mendeleev = mendeleev;
 
@@ -2932,6 +3137,10 @@ const precip = (() => {
     // 高一層：Na₂SO₄
     if (id === 'BaCl2') return { kind: 'strong', maxCloud: 0.95, label: '白色混濁（明顯）' };
     if (id === 'CaCl2' && conc === '0.5') return { kind: 'slow', maxCloud: 0.36, label: '白色混濁（少量）' };
+    // CaSO₄ 微溶：0.1 M 滴數少時看不出變化；滴數多時超過溶解度，但析出慢。10 滴是示意門檻，不是實測值。
+    if (id === 'CaCl2') return drops[idx] >= 10
+      ? { kind: 'slow', maxCloud: 0.16, label: '可能緩慢出現極少量白色混濁' }
+      : { kind: 'none', maxCloud: 0, label: '短時間內看不出變化' };
     return { kind: 'none', maxCloud: 0, label: '無變化' };
   }
 
@@ -2993,7 +3202,7 @@ const precip = (() => {
   cv.addEventListener('click', ev => {
     const rect = cv.getBoundingClientRect();
     const x = ((ev.clientX - rect.left) / rect.width) * W;
-    let best = -1, bestD = 54;
+    let best = -1, bestD = Math.max(54, 22 * W / cv.clientWidth);
     TUBES.forEach((t, i) => {
       const d = Math.abs(x - t.x);
       if (d < bestD) { bestD = d; best = i; }
@@ -3005,8 +3214,16 @@ const precip = (() => {
     if (!raf) { lastTs = performance.now(); raf = requestAnimationFrame(loop); }
   }
 
+  function leave() {
+    cancelAnimationFrame(raf);
+    raf = 0;
+    falling.forEach(f => applyDropEffect(f.idx));
+    falling = [];
+    cloud = targetCloud.slice();
+  }
+
   function loop(now) {
-    if (box.hidden || box.closest('section')?.hidden) { raf = 0; return; }
+    if (box.hidden || box.closest('section')?.hidden) { leave(); return; }
     const dt = Math.min(0.08, (now - lastTs) / 1000);
     lastTs = now;
     let busy = false;
@@ -3041,13 +3258,6 @@ const precip = (() => {
     ctx.clearRect(0, 0, W, H);
     ctx.fillStyle = '#fff';
     ctx.fillRect(0, 0, W, H);
-
-    // 上方試劑標籤與玻璃滴管
-    const reagLabel = reag === 'so4' ? 'Na₂SO₄ (0.5 M)' : 'Na₂CO₃ (0.5 M)';
-    ctx.fillStyle = reag === 'so4' ? '#b0522a' : '#1f2328';
-    ctx.font = '600 16px system-ui,"PingFang TC",sans-serif';
-    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
-    ctx.fillText(`滴管試劑：${reagLabel}　｜　待測液濃度：${conc} M`, 18, 28);
 
     // 畫滴管
     const dx = dropperX;
@@ -3141,16 +3351,10 @@ const precip = (() => {
       ctx.stroke();
       ctx.restore();
 
-      // 試管底部標籤與已滴體積（16px）
       ctx.fillStyle = '#1f2328';
-      ctx.font = '700 16px system-ui,"PingFang TC",sans-serif';
+      ctx.font = diagramFont(cv,16,600);
       ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
       ctx.fillText(t.label, tx, 396);
-      if (drops[i] > 0) {
-        ctx.fillStyle = '#4b5563';
-        ctx.font = '15px ui-monospace,Menlo,monospace';
-        ctx.fillText((drops[i] * 0.05).toFixed(2) + ' mL', tx, 136);
-      }
     });
   }
 
@@ -3169,7 +3373,7 @@ const precip = (() => {
     } else {
       readsEl.innerHTML = '<span>點上方按鈕或畫布中的試管，開始滴入試劑。</span>';
     }
-    obsEl.innerHTML = TUBES.map((t, i) => `<span class="obs-chip"><b>${t.label}</b>：${statusText(i)}</span>`).join('');
+    obsEl.innerHTML = TUBES.map((t, i) => `<span class="obs-chip"><b>${t.label}</b>${drops[i] ? `　${(drops[i]*0.05).toFixed(2)} mL` : ""}：${statusText(i)}</span>`).join('');
   }
 
   function draw() {
@@ -3189,7 +3393,7 @@ const precip = (() => {
 
   fit();
   window.addEventListener('resize', () => { fit(); draw(); });
-  return { draw, get state() { return { conc, reag, drops: drops.slice(), cloud: cloud.slice() }; } };
+  return { draw, leave, get state() { return { conc, reag, drops: drops.slice(), cloud: cloud.slice() }; } };
 })();
 CARD_MODULES.precip = precip;
 
@@ -3222,6 +3426,12 @@ const symbols = (() => {
   const inpEl = document.getElementById('sy-inp');
   const fbEl = document.getElementById('sy-fb');
   const btnNext = document.getElementById('sy-next');
+  const submit = document.getElementById('sy-submit');
+  const modeHint = document.createElement('p');
+  modeHint.className = 'note';
+  modeHint.textContent = '本題已計分，所選題型從下一題生效。';
+  modeHint.hidden = true;
+  btnNext.before(modeHint);
   const refList = document.getElementById('sy-ref-list');
 
   function pool() {
@@ -3261,6 +3471,7 @@ const symbols = (() => {
     if (!clean) { fbEl.innerHTML = '<span style="color:var(--hi)">請先輸入答案。</span>'; return; }
 
     answered = true;
+    inpEl.readOnly = submit.disabled = true;
     const isOk = clean === expected;
     stats.total++;
     if (isOk) stats.ok++;
@@ -3278,10 +3489,12 @@ const symbols = (() => {
     if (isOk) {
       fbEl.innerHTML = `<span class="fb-ok">答對！</span><span>${cur.sym} ＝ ${cur.name}</span>`;
     } else {
+      const gap = Math.min(3, queue.length - qIdx - 1);
+      const retryHint = gap ? `再做 ${gap} 題後補練這題。` : '下一題立即補練這題。';
       const caseHint = (cur.ask === 'n2s' && clean.toLowerCase() === expected.toLowerCase())
         ? '（注意大小寫：第一字母大寫、第二字母小寫，例如 Co ≠ CO）'
         : '';
-      fbEl.innerHTML = `<span class="fb-no">答錯：正確為「${expected}」</span><span>${caseHint} 這題 3 題後會再出現一次。</span>`;
+      fbEl.innerHTML = `<span class="fb-no">答錯：正確為「${expected}」</span><span>${caseHint} ${retryHint}</span>`;
       // 3 題後再出一次（插在 qIdx + 4 位置，亦即中間隔 3 題，或若剩餘不足則排在輪末）
       const insertAt = Math.min(queue.length, qIdx + 4);
       queue.splice(insertAt, 0, { ...cur, retry: true });
@@ -3302,6 +3515,8 @@ const symbols = (() => {
     fbEl.innerHTML = '';
     btnNext.hidden = true;
     answered = false;
+    modeHint.hidden = true;
+    inpEl.readOnly = submit.disabled = false;
 
     if (qIdx >= queue.length) {
       stats.rounds++;
@@ -3357,7 +3572,11 @@ const symbols = (() => {
     b.addEventListener('click', () => {
       mode = b.dataset.v; ST.set('symbols-mode', mode);
       document.querySelectorAll('#sy-mode button').forEach(x => x.setAttribute('aria-pressed', x === b));
-      renderCurrent();
+      if (answered) {
+        modeHint.hidden = false;
+        return;
+      }
+      if (qIdx < queue.length) renderCurrent();
     });
   });
 
@@ -3375,16 +3594,18 @@ const symbols = (() => {
   inpEl.addEventListener('keydown', ev => { if (ev.key === 'Enter') { if (answered) btnNext.click(); else checkAnswer(inpEl.value); } });
   btnNext.addEventListener('click', () => { qIdx++; renderCurrent(); });
 
-  function draw() {
-    if (!queue.length || (level !== 'sh' && roundLevel === 'sh')) {
-      startRound();
-    } else {
-      roundLevel = level;
-      renderRef();
-    }
+  function syncLevel() {
+    if (!queue.length || roundLevel === level) return;
+    startRound();
+    fbEl.textContent = '已切換至' + (level === 'sh' ? '高一' : '國中') + '題庫，重新開始本輪（10 題）。';
   }
 
-  return { draw, get current() { return queue[qIdx] || null; } };
+  function draw() {
+    if (!queue.length) startRound();
+    else syncLevel();
+  }
+
+  return { draw, syncLevel, get current() { return queue[qIdx] || null; } };
 })();
 CARD_MODULES.symbols = symbols;
 
@@ -3405,7 +3626,7 @@ const radicals = (() => {
     { name: '氯', sym: 'Cl', state: 'gas',    rad: '气', note: '常溫氣態非金屬，气部。' }
   ];
   const STATE_ZH = { solid: '固態', liquid: '液態', gas: '氣態' };
-  const RAD_ZH = { '金': '金部（固態金屬）', '石': '石部（固態非金屬）', '水': '水部（液態元素）', '气': '气部（氣態非金屬）' };
+  const RAD_ZH = { '金': '金部', '石': '石部', '水': '水部', '气': '气部' };
 
   let deck = [];
   let idx = 0;
@@ -3488,7 +3709,7 @@ CARD_MODULES.radicals = radicals;
 const formulas = (() => {
   // 課本表 6-3 的 16 種物質
   const DATA = [
-    { name: '氦氣',     f: 'He',     kind: 'mol',   shInfo: '單原子分子（鈍氣元素）' },
+    { name: '氦氣',     f: 'He',     kind: 'atom',  shInfo: '單原子物質（依 IUPAC 不算分子）' },
     { name: '氮氣',     f: 'N2',     kind: 'mol',   shInfo: '雙原子分子（元素）' },
     { name: '氧氣',     f: 'O2',     kind: 'mol',   shInfo: '雙原子分子（元素）' },
     { name: '臭氧',     f: 'O3',     kind: 'mol',   shInfo: '三原子分子（元素）' },
@@ -3521,6 +3742,12 @@ const formulas = (() => {
   const optsEl = document.getElementById('fm-opts');
   const fbEl = document.getElementById('fm-fb');
   const btnNext = document.getElementById('fm-next');
+  const submit = document.getElementById('fm-submit');
+  const modeHint = document.createElement('p');
+  modeHint.className = 'note';
+  modeHint.textContent = '本題已計分，所選題型從下一題生效。';
+  modeHint.hidden = true;
+  btnNext.before(modeHint);
   const refList = document.getElementById('fm-ref-list');
 
   refList.innerHTML = DATA.map(x => `<span>${x.name}：<b>${toSub(x.f)}</b></span>`).join('');
@@ -3540,8 +3767,11 @@ const formulas = (() => {
     let html = ok
       ? `<span class="fb-ok">答對！</span><span>${cur.name} ＝ <b>${toSub(cur.f)}</b></span>`
       : `<span class="fb-no">答錯：正確為 <b>${toSub(cur.f)}</b></span>` + (caseErr ? '<span>（注意元素符號大小寫）</span>' : '');
-    // 分子 vs 離子化合物標註：只在高一層、且答題後才顯示
-    if (level === 'sh') {
+    if (cur.f === 'He') {
+      html += '<span>氦是單原子物質，以獨立的氦原子存在。</span>';
+      if (level === 'sh') html += heliumNote;
+    }
+    if (level === 'sh' && cur.f !== 'He') {
       html += ` <span class="pill-warn">高一補充：${cur.shInfo}</span>`;
     }
     fbEl.innerHTML = html;
@@ -3553,6 +3783,7 @@ const formulas = (() => {
     const clean = normInput(val);
     if (!clean) { fbEl.innerHTML = '<span style="color:var(--hi)">請先輸入化學式（例如 H2O）。</span>'; return; }
     answered = true;
+    inpEl.readOnly = submit.disabled = true;
     const ok = clean === cur.f;
     const caseErr = !ok && clean.toLowerCase() === cur.f.toLowerCase();
     score.total++;
@@ -3576,6 +3807,8 @@ const formulas = (() => {
     if (!deck.length || idx >= deck.length) refill();
     const cur = deck[idx];
     answered = false;
+    modeHint.hidden = true;
+    inpEl.readOnly = submit.disabled = false;
     lastResult = null;
     btnNext.hidden = true;
     fbEl.innerHTML = '';
@@ -3615,6 +3848,10 @@ const formulas = (() => {
     b.addEventListener('click', () => {
       mode = b.dataset.v; ST.set('formulas-mode', mode);
       document.querySelectorAll('#fm-mode button').forEach(x => x.setAttribute('aria-pressed', x === b));
+      if (answered) {
+        modeHint.hidden = false;
+        return;
+      }
       renderQuestion();
     });
   });
@@ -3649,10 +3886,11 @@ const timeline = (() => {
     },
     {
       yr: '1780 年代', name: '拉瓦節',
-      ev: '將水分解成氫氣與氧氣，也能由氫氣與氧氣重新反應生成水。',
+      ev: '讓水蒸氣通過熾熱的鐵，得到氫氣，水中的氧則與鐵結合；也能由氫氣與氧氣反應生成水。',
       fix: '推翻「水是基本元素」的舊觀念，提出元素是無法再用化學方法分解的純物質。',
       lim: '尚未從微觀粒子解釋為何元素間總以固定質量比例結合。',
-      link: { label: '看實驗：水電解 →', gate: 'inq', card: 'electrolysis' }
+      link: { label: '看實驗：用電分解水 →', gate: 'inq', card: 'electrolysis' },
+      linkNote: '拉瓦節不是用電解。1800 年電池發明後，才有人用電池的電流分解水。'
     },
     {
       yr: '1803', name: '道耳頓',
@@ -3675,9 +3913,9 @@ const timeline = (() => {
     {
       yr: '1869', name: '門得列夫',
       ev: '比較 60 多種元素的原子量、氧化物與化學性質，發現性質隨原子量呈週期性重複。',
-      fix: '建立週期表並預留空格，成功預測類硼（鈧）、類鋁（鎵）、類矽（鍺）；並依性質將 Te 排在 I 之前。',
+      fix: '建立週期表並預留空格，1871 年進一步預測類硼（鈧）、類鋁（鎵）、類矽（鍺）的性質，後來都得到證實；並依性質將 Te 排在 I 之前。',
       lim: '尚未知道週期性與原子量倒置（Ar/K、Te/I）背後的微觀原因。',
-      link: { label: '看實驗：門得列夫排卡 →', gate: 'inq', card: 'mendeleev' }
+      link: { label: '看實驗：門得列夫排卡 →', gate: 'inq', card: 'mendeleev', stage: '1869' }
     },
     {
       yr: '1897', name: '湯姆森',
@@ -3698,7 +3936,7 @@ const timeline = (() => {
       ev: '測量各元素特徵 X 光頻率，發現與原子核內正電荷數（原子序）呈精確規律。',
       fix: '將週期表排列依據從原子量修正為原子序（質子數），徹底解決 Ar/K、Te/I 順序問題。',
       lim: '仍未找出原子核內除了質子之外的另一種粒子。',
-      link: { label: '看活動：改依原子序排 →', gate: 'inq', card: 'mendeleev' }
+      link: { label: '看活動：改依原子序排 →', gate: 'inq', card: 'mendeleev', stage: '1913' }
     },
     {
       yr: '1932', name: '查兌克',
@@ -3733,7 +3971,8 @@ const timeline = (() => {
         foot.className = 'tl-foot';
         const btn = document.createElement('button');
         btn.type = 'button'; btn.className = 'btn'; btn.textContent = it.link.label;
-        btn.addEventListener('click', () => { openGate(it.link.gate); openCard(it.link.gate, it.link.card); });
+        btn.addEventListener('click', () => navigate(it.link.gate, it.link.card, it.link.stage));
+        if (it.linkNote) { const p = document.createElement('p'); p.className = 'note'; p.style.margin = '0 0 6px'; p.textContent = it.linkNote; foot.appendChild(p); }
         foot.appendChild(btn);
         card.appendChild(foot);
       } else if (it.href) {
@@ -3757,12 +3996,9 @@ CARD_MODULES.timeline = timeline;
 setLevel(level);
 // 網址錨點 #入口-卡（例 #und-atom），供章首頁 matter_hub.html 直接跳到某張卡
 function openFromHash() {
-  const m = /^#(mem|his|und|inq)-([a-z]+)$/.exec(location.hash);
+  const m = /^#(mem|his|und|inq)-([a-z]+)(?:-(1869|1913))?$/.exec(location.hash);
   if (!m) return false;
-  openGate(m[1]);
-  openCard(m[1], m[2]);
-  const t = document.querySelector('.tabs') || document.body;
-  t.scrollIntoView({ block: 'start' });
+  navigate(m[1], m[2], m[3], true);
   return true;
 }
 if (!openFromHash()) openGate(ST.get('gate', 'inq'));
