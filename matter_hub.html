@@ -50,6 +50,26 @@ body{font-size:19px;line-height:1.7}
 }
 button,.btn,.jump,.topnav a,.complete,.tiny-next,.quiz-opts button,.sort-options button,.cosmos-controls button,select{min-height:44px}
 .split>*,.lesson-body>*{min-width:0}.periodic{grid-template-columns:repeat(18,minmax(44px,1fr))!important;min-width:880px!important}.element .elname{display:none}.element{min-height:56px!important;padding:5px 2px!important}.concept,.concept-list li{overflow-wrap:anywhere}
+/* 6-1 看微粒排列 */
+#lesson1 .visual-title{flex-wrap:wrap;gap:6px 14px;color:var(--teal-dark)}
+#lesson1 .visual-title span:first-child{font-size:19px;letter-spacing:0}
+#lesson1 .visual-title span:last-child{line-height:1.55}
+#lesson1 .matter-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+#lesson1 .matter-tile{padding:10px 4px;line-height:1.45}
+#lesson1 .matter-tile svg{display:block;width:100%;max-width:166px;margin:0 auto 5px}
+#lesson1 .matter-tile b{font-size:18px;color:var(--teal-dark)}
+#lesson1 .matter-tile small{margin-top:2px;color:#52625d}
+#lesson1 .bond-note{margin:12px 0 0;font-size:16px;color:#405852;line-height:1.5}
+@media(max-width:540px){
+  #lesson1 .visual-card{padding:14px 10px}
+  #lesson1 .visual-title{margin:0 4px 12px}
+}
+/* 6-5 每一組代表一個分子，沿用 6-1 的球與連結線。 */
+#lesson5 .formula-show{flex-wrap:wrap;padding:14px 0 6px;gap:12px 20px}
+#formulaBalls{align-items:center;gap:10px;max-width:100%}
+#formulaBalls svg{display:block;width:72px;height:58px}
+#formulaBalls .co2{width:116px}
+#formulaBalls .ratio{font-size:20px;font-weight:700;color:var(--teal-dark);background:var(--card);padding:8px 14px;border-radius:12px}
 </style>
 </head>
 <body>
@@ -95,7 +115,56 @@ button,.btn,.jump,.topnav a,.complete,.tiny-next,.quiz-opts button,.sort-options
           <div class="lesson-body split">
             <div class="concept"><p><strong>純物質</strong>由同一種粒子組成，組成固定；分成元素與化合物。<strong>混合物</strong>由兩種以上純物質混在一起，比例可以改變，通常能用物理方法分離。</p><ul class="concept-list"><li>元素：不能用化學方法再分解成更簡單物質，例如鐵、氧氣。</li><li>化合物：不同元素以固定比例結合，例如水、二氧化碳。</li><li>食鹽水是混合物；氯化鈉是化合物。名稱相近，分類不同。</li></ul><div class="callout"><b>抓住這個差別</b>化合物的性質可能和組成元素很不一樣。鈉和氯氣反應後形成的氯化鈉，不再保有金屬鈉或氯氣的性質。</div></div>
             <div>
-              <div class="visual-card"><div class="visual-title"><span>看微粒排列</span><span>同一種粒子 → 純物質</span></div><div class="matter-tiles"><div class="matter-tile"><div class="particles"><i></i><i></i><i></i></div><b>元素</b><small>相同原子</small></div><div class="matter-tile"><div class="particles"><i></i><i class="alt"></i><i></i><i class="alt"></i></div><b>化合物</b><small>固定比例結合</small></div><div class="matter-tile"><div class="particles"><i></i><i class="alt"></i><i></i></div><b>混合物</b><small>不同粒子混合</small></div></div></div>
+              <div class="visual-card">
+                <div class="visual-title"><span>看微粒排列</span><span>只有一種粒子 → 純物質；<br>粒子裡只有一種原子 → 元素</span></div>
+                <div class="matter-tiles">
+                  <div class="matter-tile">
+                    <svg viewBox="0 0 160 88" role="img" aria-label="三顆彼此分開的氦原子">
+                      <defs>
+                        <circle id="he-atom" r="9" fill="#499d92" stroke="#195b55" stroke-width="2"/>
+                        <circle id="o-atom" r="11" fill="#de5548" stroke="#98352d" stroke-width="2"/>
+                        <circle id="h-atom" r="6.5" fill="#fff" stroke="#394847" stroke-width="2.5"/>
+                        <g id="o2-molecule">
+                          <path d="M-16 0H16" stroke="#374544" stroke-width="5"/>
+                          <use href="#o-atom" x="-16"/><use href="#o-atom" x="16"/>
+                        </g>
+                        <g id="water-molecule">
+                          <path d="M-19 14.71L0 0 19 14.71" fill="none" stroke="#374544" stroke-width="4"/>
+                          <use href="#o-atom"/><use href="#h-atom" x="-19" y="14.71"/><use href="#h-atom" x="19" y="14.71"/>
+                        </g>
+                      </defs>
+                      <use href="#he-atom" x="38" y="24"/><use href="#he-atom" x="121" y="26"/><use href="#he-atom" x="79" y="65"/>
+                    </svg>
+                    <b>元素</b><small>單原子物質，<br>如氦 He</small>
+                  </div>
+                  <div class="matter-tile">
+                    <svg viewBox="0 0 160 88" role="img" aria-label="三個氧分子，每個有兩顆相連的氧原子">
+                      <use href="#o2-molecule" transform="translate(38 24) rotate(-23)"/>
+                      <use href="#o2-molecule" transform="translate(121 26) rotate(32)"/>
+                      <use href="#o2-molecule" transform="translate(79 65) rotate(-8)"/>
+                    </svg>
+                    <b>元素</b><small>雙原子分子，<br>如氧 O₂</small>
+                  </div>
+                  <div class="matter-tile">
+                    <svg viewBox="0 0 160 88" role="img" aria-label="三個相同的水分子，每個由一顆氧原子連著兩顆氫原子，呈 V 形">
+                      <use href="#water-molecule" x="38" y="17"/>
+                      <use href="#water-molecule" x="121" y="19"/>
+                      <use href="#water-molecule" x="79" y="59"/>
+                    </svg>
+                    <b>化合物</b><small>同一種分子，<br>如水 H₂O</small>
+                  </div>
+                  <div class="matter-tile">
+                    <svg viewBox="0 0 160 88" role="img" aria-label="兩個氧分子和兩個水分子混在一起">
+                      <use href="#o2-molecule" transform="translate(38 23) rotate(-22)"/>
+                      <use href="#water-molecule" x="116" y="17"/>
+                      <use href="#water-molecule" x="46" y="58"/>
+                      <use href="#o2-molecule" transform="translate(120 65) rotate(22)"/>
+                    </svg>
+                    <b>混合物</b><small>兩種以上的粒子，<br>如 O₂＋H₂O</small>
+                  </div>
+                </div>
+                <p class="bond-note">線表示原子結合在一起，不是真的有棍子。氦以單顆原子存在，氧氣則由氧分子組成。</p>
+              </div>
               <div class="sorter" aria-live="polite"><div class="sort-head"><b>快分一題</b><span class="sort-count" id="sortCount">1 / 6</span></div><p class="sort-question" id="sortQuestion">氧氣</p><div class="sort-options"><button data-sort="element">元素</button><button data-sort="compound">化合物</button><button data-sort="mixture">混合物</button></div><p class="sort-feedback" id="sortFeedback">選一個分類，看看理由。</p><div class="sort-actions"><button class="tiny-next" id="sortNext" hidden>下一個例子 →</button></div></div>
             </div>
           </div>
@@ -118,7 +187,7 @@ button,.btn,.jump,.topnav a,.complete,.tiny-next,.quiz-opts button,.sort-options
           <div class="lesson-top"><div><div class="lesson-kicker"><span>6-3</span> 原子結構</div><h3 class="lesson-title">看不見內部，怎麼知道原子裡有什麼？</h3><p class="lesson-sub">科學模型會隨新證據調整，不是一次畫定的答案。</p></div><button class="complete" data-complete="3" aria-pressed="false">標記已學會　○</button></div>
           <div class="lesson-body">
             <div class="concept"><p>原子中心有帶正電的<strong>原子核</strong>，裡面有質子與中子；帶負電的電子在核外。原子序等於質子數，質量數等於質子數加中子數。中性原子的質子數和電子數相同。</p></div>
-            <div class="lab-cta"><p><strong>到原子組裝台動手組</strong>放入質子、中子、電子，看元素、質量數與電荷怎麼變；再到金箔散射看拉塞福的證據。</p><a class="btn primary" href="matter_lab.html#und-atom">原子組裝台 ↗</a></div>
+            <div class="lab-cta"><p><strong>到原子組裝台動手組</strong>質子、中子、電子各設為 8。<br>① 加 2 顆電子，觀察電荷和狀態燈。<br>② 按「設為電中性」，再減 1 顆中子。<br>兩次操作中，哪一次讓狀態燈變色？</p><a class="btn primary" href="matter_lab.html#und-atom">原子組裝台 ↗</a></div>
             <div class="timeline" aria-label="原子模型發展時間線"><div class="time-card"><span class="year">1800s 初</span><b>道耳頓</b><small>依定比、倍比等證據提出原子說。</small></div><span class="timeline-arrow">→</span><div class="time-card"><span class="year">1897</span><b>湯姆森</b><small>發現電子，原子不是不可分割。</small></div><span class="timeline-arrow">→</span><div class="time-card"><span class="year">1911</span><b>拉塞福</b><small>金箔散射支持原子核模型。</small></div><span class="timeline-arrow">→</span><div class="time-card"><span class="year">1932</span><b>查兌克</b><small>發現中子，補上原子核成分。</small></div></div>
             <div class="lab-links"><a href="matter_lab.html#und-rutherford">金箔散射 ↗</a><a href="matter_lab.html#his-timeline">證據時間軸 ↗</a></div>
             <div class="isotope"><b>同位素：同種元素，中子數不同</b><p>例如氯-35和氯-37的質子數相同，都是氯；中子數不同，所以質量數不同。</p></div>
@@ -141,7 +210,7 @@ button,.btn,.jump,.topnav a,.complete,.tiny-next,.quiz-opts button,.sort-options
         <div class="lesson-card">
           <div class="lesson-top"><div><div class="lesson-kicker"><span>6-5</span> 分子與化學式</div><h3 class="lesson-title">符號和下標，記錄粒子組成</h3><p class="lesson-sub">讀化學式時，先看元素符號，再看右下角的小數字。</p></div><button class="complete" data-complete="5" aria-pressed="false">標記已學會　○</button></div>
           <div class="lesson-body">
-            <div class="formula-layout"><div class="concept"><p><strong>原子</strong>是元素的基本粒子；幾個原子結合，可形成<strong>分子</strong>。有些元素以分子存在，例如氧氣 O₂；有些元素不以分子存在，例如鐵由原子排列組成。</p><ul class="concept-list"><li>化學式用元素符號與數字表示純物質的組成。</li><li>右下角下標表示一個粒子裡該元素的原子個數；省略時代表 1。</li><li>前面的係數表示粒子數量，會乘上整個化學式的原子數。</li></ul><div class="callout"><b>不要把 2O 和 O₂ 看成一樣</b>2O 是兩個分開的氧原子；O₂ 是一個由兩個氧原子組成的氧分子。</div></div><div class="formula-stage"><div class="visual-title"><span>拆讀化學式</span><span>看符號・數原子</span></div><div class="formula-control"><label for="formulaPick">選一個式子</label><select id="formulaPick"><option value="H2O">H₂O・水</option><option value="O2">O₂・氧氣</option><option value="CO2">CO₂・二氧化碳</option><option value="3H2O">3H₂O・三個水分子</option><option value="NaCl">NaCl・氯化鈉</option></select></div><div class="formula-show"><div class="formula-big" id="formulaBig">H₂O</div><div class="formula-balls" id="formulaBalls" aria-hidden="true"></div></div><p class="formula-explain" id="formulaExplain">1 個水分子由 2 個氫原子和 1 個氧原子組成。</p><div class="formula-facts"><div><small>氫原子</small><b id="hydrogenCount">2 個</b></div><div><small>氧原子</small><b id="oxygenCount">1 個</b></div></div></div></div>
+            <div class="formula-layout"><div class="concept"><p><strong>原子</strong>是元素的基本粒子；幾個原子結合，可形成<strong>分子</strong>。有些元素以分子存在，例如氧氣 O₂；有些元素不以分子存在，例如鐵由原子排列組成。</p><ul class="concept-list"><li>化學式用元素符號與數字表示純物質的組成。</li><li>右下角下標表示一個粒子裡該元素的原子個數；省略時代表 1。</li><li>前面的係數表示粒子數量，會乘上整個化學式的原子數。</li></ul><div class="callout"><b>不要把 2O 和 O₂ 看成一樣</b>2O 是兩個分開的氧原子；O₂ 是一個由兩個氧原子組成的氧分子。</div></div><div class="formula-stage"><div class="visual-title"><span>拆讀化學式</span><span>看符號・數原子</span></div><div class="formula-control"><label for="formulaPick">選一個式子</label><select id="formulaPick"><option value="H2O">H₂O・水</option><option value="O2">O₂・氧氣</option><option value="CO2">CO₂・二氧化碳</option><option value="3H2O">3H₂O・3 個水分子</option><option value="NaCl">NaCl・氯化鈉</option></select></div><div class="formula-show"><div class="formula-big" id="formulaBig">H₂O</div><div class="formula-balls" id="formulaBalls" aria-hidden="true"></div></div><p class="formula-explain" id="formulaExplain">1 個水分子由 2 個氫原子和 1 個氧原子組成。</p><div class="formula-facts" id="formulaFacts"><div><small>氫原子</small><b id="hydrogenCount">2 個</b></div><div><small>氧原子</small><b id="oxygenCount">1 個</b></div></div></div></div>
             <div class="lab-links"><a href="matter_lab.html#und-molecule">分子模型 ↗</a><a href="matter_lab.html#und-particles">微觀圖判讀 ↗</a><a href="matter_lab.html#mem-formulas">常見化學式 ↗</a></div>
             <p class="scale-note" style="margin-top:16px">補充：NaCl 的組成比為鈉：氯＝1：1；食鹽是離子化合物，NaCl 表示晶體中的粒子比例，不代表一個 NaCl 分子。</p>
           </div>
@@ -195,15 +264,40 @@ const elements=[['H','氫'],['He','氦'],['Li','鋰'],['Be','鈹'],['B','硼'],[
 const groupPos=[1,18,1,2,13,14,15,16,17,18,1,2,13,14,15,16,17,18,1,2];const stateClass=['非金屬','非金屬','金屬','金屬','類金屬（高中分類）','非金屬','非金屬','非金屬','非金屬','非金屬','金屬','金屬','金屬','類金屬（高中分類）','非金屬','非金屬','非金屬','非金屬','金屬','金屬'];
 const periodic=document.getElementById('periodic');elements.forEach((el,i)=>{const [sym,name]=el;const p=i<2?1:i<10?2:i<18?3:4;const button=document.createElement('button');button.className='element';button.style.setProperty('--g',groupPos[i]);button.style.setProperty('--p',p);button.setAttribute('aria-pressed',i===5?'true':'false');button.setAttribute('aria-label',`${i+1}號${name}，${stateClass[i]}`);button.innerHTML=`<span class="z">${i+1}</span><span class="sym">${sym}</span><span class="elname">${name}</span>`;button.addEventListener('click',()=>{document.querySelectorAll('.element').forEach(x=>x.setAttribute('aria-pressed','false'));button.setAttribute('aria-pressed','true');document.getElementById('periodicSymbol').textContent=sym;document.getElementById('periodicName').textContent=`${name}・第 ${i+1} 號`;document.getElementById('periodicInfo').textContent=`第 ${p} 週期・第 ${groupPos[i]} 族・${stateClass[i]}`;});periodic.appendChild(button);});
 
-const formulaData={H2O:{pretty:'H₂O',name:'水',h:2,o:1,c:0,n:0,coefficient:1},O2:{pretty:'O₂',name:'氧氣',h:0,o:2,c:0,n:0,coefficient:1},CO2:{pretty:'CO₂',name:'二氧化碳',h:0,o:2,c:1,n:0,coefficient:1},'3H2O':{pretty:'3H₂O',name:'水',h:6,o:3,c:0,n:0,coefficient:3},NaCl:{pretty:'NaCl',name:'氯化鈉',h:0,o:0,c:0,n:0,coefficient:1}};
-function formulaUpdate(){const key=document.getElementById('formulaPick').value,d=formulaData[key];document.getElementById('formulaBig').textContent=d.pretty;let unit=key==='NaCl'?'NaCl 表示鈉與氯在晶體中的粒子比例為 1：1。':`${d.coefficient} 個${d.name}${d.coefficient>1?'分子':''}由 ${d.h} 個氫原子和 ${d.o} 個氧原子組成。`;if(key==='O2')unit='1 個氧分子由 2 個氧原子組成。';if(key==='CO2')unit='1 個二氧化碳分子由 1 個碳原子和 2 個氧原子組成。';document.getElementById('formulaExplain').textContent=unit;document.getElementById('hydrogenCount').textContent=key==='NaCl'?'—':`${d.h} 個`;document.getElementById('oxygenCount').textContent=key==='NaCl'?'—':`${d.o} 個`;const balls=document.getElementById('formulaBalls');balls.innerHTML='';let atoms=[];if(key==='NaCl')atoms=['Na','Cl'];else{for(let i=0;i<d.c;i++)atoms.push('C');for(let i=0;i<d.h;i++)atoms.push('H');for(let i=0;i<d.o;i++)atoms.push('O');}atoms.slice(0,12).forEach(a=>{const s=document.createElement('span');s.className='formula-ball '+(a==='H'?'orange':a==='C'?'gray':'');s.textContent=a;balls.appendChild(s);});}document.getElementById('formulaPick').addEventListener('change',formulaUpdate);formulaUpdate();
+const formulaData={
+  H2O: {pretty:'H₂O', unit:'water-molecule', count:1, name:'水', atoms:[['氫',2],['氧',1]]},
+  O2: {pretty:'O₂', unit:'o2-molecule', count:1, name:'氧', atoms:[['氧',2]]},
+  CO2: {pretty:'CO₂', unit:'co2', count:1, name:'二氧化碳', atoms:[['碳',1],['氧',2]]},
+  '3H2O': {pretty:'3H₂O', unit:'water-molecule', count:3, name:'水', atoms:[['氫',2],['氧',1]]},
+  NaCl: {pretty:'NaCl', ratio:true, atoms:[['鈉',1],['氯',1]]}
+};
+function formulaUpdate(){
+  const d=formulaData[document.getElementById('formulaPick').value];
+  document.getElementById('formulaBig').textContent=d.pretty;
+  const balls=document.getElementById('formulaBalls');
+  const facts=document.getElementById('formulaFacts');
+  const explain=document.getElementById('formulaExplain');
+  if(d.ratio){
+    balls.innerHTML='<span class="ratio">鈉：氯 ＝ 1：1</span>';
+    explain.textContent='NaCl 表示晶體中鈉離子與氯離子的數量比為 1：1。';
+  }else{
+    const diagram=d.unit==='co2'
+      ? '<svg class="co2" viewBox="-48 -24 96 48"><path d="M-32 0H32" stroke="#374544" stroke-width="5"/><use href="#o-atom" x="-32"/><circle r="12" fill="#374544"/><use href="#o-atom" x="32"/></svg>'
+      : `<svg viewBox="-32 -26 64 52"><use href="#${d.unit}" y="${d.name==='水'?-5:0}"/></svg>`;
+    balls.innerHTML=diagram.repeat(d.count);
+    const parts=d.atoms.map(([el,n])=>`${n*d.count} 個${el}原子`);
+    explain.textContent=`${d.count} 個${d.name}分子共含 ${parts.join('和 ')}。`;
+  }
+  facts.innerHTML=d.atoms.map(([el,n])=>`<div><small>${el}${d.ratio?'離子比例':'原子'}</small><b>${d.ratio?n+' 份':(n*d.count)+' 個'}</b></div>`).join('');
+}
+document.getElementById('formulaPick').addEventListener('change',formulaUpdate);formulaUpdate();
 
 
 const QUIZ=[
  {q:'1. 鈉在氯氣中燃燒得到白色固體，放進水中只會溶解，不會劇烈反應。這個白色固體是？',a:['鈉和氯的混合物','化合物'],r:['鈉被氯包住，所以碰不到水','產物的性質和鈉、氯都不同，是新的純物質','由兩種元素組成的都是混合物'],ans:[1,1],why:'化合物的性質和組成元素不同。鈉和氯已經結合成氯化鈉，不是被包住。',go:['#lesson1','回 6-1']},
  {q:'2. 某黑色固體能讓燈泡發亮，敲擊後碎裂。它比較可能是？',a:['金屬','非金屬'],r:['能導電的一定是金屬','要綜合多種性質，碎裂不符合金屬的延展性','黑色的物質不會是金屬'],ans:[1,1],why:'石墨就是例子：會導電，但敲擊會碎裂。分類要看一組性質，也不能只看顏色。',go:['matter_lab.html#inq-bench','元素檢測台']},
  {q:'3. 如果把原子放大成直徑 100 m 的操場，原子核大約有多大？',a:['約 1 mm','約 1 m'],r:['原子核直徑約為原子的十萬分之一','原子核大約占原子的一半','原子核比電子還小'],ans:[0,0],why:'100 m × 10⁻⁵ ＝ 1 mm，大約是操場中央的一粒芝麻。原子內部大多是空的。',go:['#afterparty','尺度穿越']},
- {q:'4. 氬的原子量比鉀大，週期表中氬卻排在鉀前面，原因是？',a:['週期表依原子序排列','依原子量排列，只是有誤差'],r:['質子數決定元素，週期表依質子數排列','氬是氣體，所以排在前面','門得列夫排錯了，一直沒有修正'],ans:[0,0],why:'氬有 18 個質子、鉀有 19 個。莫斯利之後，週期表改依原子序排列。',go:['matter_lab.html#inq-mendeleev','門得列夫排卡']},
+ {q:'4. 氬的原子量比鉀大，週期表中氬卻排在鉀前面，原因是？',a:['週期表依原子序排列','依原子量排列，只是有誤差'],r:['質子數決定元素，週期表依質子數排列','氬是氣體，所以排在前面','門得列夫排錯了，一直沒有修正'],ans:[0,0],why:'氬有 18 個質子、鉀有 19 個。莫斯利之後，週期表改依原子序排列。',go:['matter_lab.html#inq-mendeleev-1913','門得列夫排卡']},
  {q:'5. 「3H₂O」共有幾個氫原子？',a:['5 個','6 個'],r:['係數乘以下標','係數加上下標','只看下標'],ans:[1,0],why:'3 個水分子，每個有 2 個氫原子：3 × 2 ＝ 6。',go:['#lesson5','回 6-5']}
 ];
 const quizList=document.getElementById('quizList');let quizDone=new Set();
