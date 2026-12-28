@@ -1,0 +1,1906 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>原子的證據：道耳頓到軌域</title>
+<meta name="claude:search" content="國中理化 6-3 原子結構的科學史實驗頁。學生看道耳頓的一氧化氮實驗數據，操作克魯克斯管、湯姆森的三個實驗、金箔實驗、查兌克的中子實驗、氫光譜與波耳模型、電子雲與軌域，並可展開各時期科學家的結論；歸納寫在搭配的學習單上。">
+<style>
+:root{--paper:#f5f5ef;--card:#fffefa;--ink:#172726;--muted:#56625f;--line:#d9dfd6;--teal:#286c64;--teal-dark:#164b46;--mint:#dceee6;--orange:#b0522a}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}@media(min-width:701px){html{scrollbar-gutter:stable}}@media(prefers-reduced-motion:reduce){.tl,.tl .m{transition:none!important}}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.6 system-ui,-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}
+header{background:var(--card);border-bottom:1px solid var(--line)}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 16px;padding-top:12px}
+h1{font-size:23px;margin:0 auto 0 0;display:flex;align-items:center;gap:10px}h1 svg{width:32px;height:32px;flex:none}h1 span{font-size:17px;font-weight:600;color:var(--muted);border-left:1px solid var(--line);padding-left:12px;white-space:nowrap}
+h2{font-size:24px;margin:24px 0 8px}
+h3{font-size:20px;margin:22px 0 8px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.no-ext #fb-x,.no-ext #gay{display:none!important}
+main{overflow-x:clip}
+.tl{position:relative;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;margin-top:10px;height:184px;border-radius:16px;background:#f3f6f1 radial-gradient(#dbe3da 1px,transparent 1.2px) 0 0/16px 16px;transition:height .3s ease-out,opacity .3s ease-out,visibility .3s}
+.tl::-webkit-scrollbar{display:none}
+.tl.mini{height:0;margin-top:0;opacity:0;visibility:hidden}
+.tl-in{position:relative;height:184px;overflow:hidden}
+.tl svg.bone{position:absolute;left:0;top:0;pointer-events:none}
+.tl .m{position:absolute;height:60px;width:124px;margin:0;padding:0 8px;display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid #9dbdb2;border-radius:12px;background:var(--card);color:var(--teal-dark);font-size:18px;font-weight:700;line-height:1.2;white-space:nowrap;text-align:left;touch-action:manipulation;transition:background .3s,color .3s,box-shadow .3s}
+.tl .m.w{width:140px}
+.tl .m svg{width:30px;height:30px;flex:none}
+.tl .m span{display:block;font-size:16px;font-weight:400}
+.tl .m.adv{border-color:#a9b1d8;color:#4d5896}
+.tl .m.on{background:var(--teal);border-color:var(--teal);color:#fff;box-shadow:0 4px 12px rgba(22,75,70,.25)}
+.tl .m.adv.on{background:#4d5896;border-color:#4d5896}
+.fbbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 0 10px}
+.fbbar b{min-width:8.6em;text-align:center;font-size:17px;color:var(--teal-dark)}
+.fbbar .btn{padding:4px 12px}
+#fb-x{display:flex;flex-wrap:wrap;gap:8px;flex:1 1 0}
+#fb-x button{min-height:44px;padding:4px 12px;border:1px solid #f0c9b0;border-radius:10px;background:#fff3e9;color:#93421e;font-size:17px;font-weight:600;white-space:nowrap}
+#fb-x button[aria-current]{background:var(--orange);border-color:var(--orange);color:#fff}
+#fb-x button.home{background:var(--mint);border-color:#9dbdb2;color:var(--teal-dark)}
+@media(max-width:700px){#fb-x{order:9;flex-basis:100%}.fbbar b{min-width:0;flex:1}h1 svg{width:26px;height:26px}h1 span{font-size:16px}}
+#c-ray3{cursor:grab;touch-action:pan-y}
+#c-ang{background:#0c141c;border-color:#0c141c;cursor:grab}#c-ang:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+#c-orb{touch-action:pan-y;cursor:grab}
+.tag{display:inline-block;font-size:16px;font-weight:700;color:var(--orange);border:1px dashed var(--orange);border-radius:8px;padding:1px 10px;background:#fffaf6}
+.aimrow{display:grid;grid-template-columns:52px minmax(0,1fr);gap:6px}
+.vs{position:relative}
+#aim{position:absolute;left:0;width:52px;touch-action:none;cursor:ns-resize;border-radius:12px}
+#aim i{position:absolute;left:23px;width:6px;top:22px;bottom:22px;border-radius:3px;background:#cfd8d3}
+#aim b{position:absolute;left:4px;width:44px;height:44px;margin-top:-22px;border-radius:50%;background:var(--teal);border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35);display:grid;place-content:center}
+#aim b::after{content:"↕";color:#fff;font-size:22px;line-height:1}
+#aim:focus-visible{outline:3px solid var(--orange)}
+.vb{position:absolute;left:2px;width:48px;display:grid;gap:4px;text-align:center;font-size:16px;line-height:1.25}
+.vb .btn{padding:0;min-height:44px}
+.off{opacity:.35;pointer-events:none}
+.two{grid-template-columns:repeat(2,1fr)}
+.back{margin-top:16px}
+.ctx{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.ctx div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.ctx b{color:var(--teal-dark)}
+.ctx p{margin:2px 0 0;font-size:17px;line-height:1.55}
+.lab{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:10px}
+.bar{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-bottom:10px}
+.grp{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
+.seg{display:inline-flex;flex-wrap:wrap;gap:2px;background:#ecefe8;border-radius:12px;padding:3px}
+.seg button{border:0;background:transparent;font-size:17px;min-height:44px;min-width:44px;padding:4px 12px;border-radius:9px;color:var(--muted)}
+.seg button[aria-pressed=true]{background:#fff;color:var(--ink);font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.btn{font-size:17px;min-height:44px;min-width:44px;padding:4px 18px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.btn.primary{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:700}
+.btn:disabled{opacity:.45;cursor:default}
+input[type=range]{width:190px;max-width:100%;height:44px;accent-color:var(--teal);margin:0}
+.rg{flex-wrap:nowrap;max-width:100%}.rg label{white-space:nowrap}.rg input{flex:1 1 60px;min-width:60px}.rg .btn{padding:4px 12px;flex:0 0 auto}
+td:not(:last-child),th{white-space:nowrap}td:last-child{min-width:110px}
+.sw{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:17px;cursor:pointer}
+.sw input{width:22px;height:22px;accent-color:var(--teal)}
+canvas{display:block;width:100%;background:#fff;border:1px solid var(--line);border-radius:12px}
+.reads{display:flex;flex-wrap:wrap;gap:4px 24px;margin:10px 0 0;color:var(--muted);font-size:17px;align-items:baseline}
+.reads b{color:var(--ink);font-size:21px;font-variant-numeric:tabular-nums}
+.note{font-size:16px;color:var(--muted);margin:8px 0 0}
+.ps-in[hidden],.ps-note[hidden]{display:none}.ps-note{margin:10px 0 0;padding:8px 12px;border-left:4px solid var(--teal);background:#f1f6f2;border-radius:0 10px 10px 0;font-size:17px}
+.ps-note small{display:block;font-size:16px;color:var(--muted);margin-top:2px}.ps-note i{display:inline-block;width:14px;height:14px;border-radius:50%;border:2px solid var(--ink);vertical-align:-2px;margin:0 4px 0 10px}.ps-note i:first-of-type{margin-left:0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:17px;margin-top:10px;background:#fff}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:center}
+th{background:#ecefe8;font-weight:600}
+details.concl[open]{padding-bottom:16px}
+details.concl{background:var(--mint);border-radius:16px;padding:8px 16px;margin-top:14px}
+.concl summary{color:var(--teal-dark);font-size:20px}.concl[open] summary{margin-bottom:8px}
+.concl ol{margin:6px 0;padding-left:26px}
+.concl .fig{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px}
+.concl figure{margin:0;background:#fff;border-radius:12px;padding:10px;flex:1 1 240px;text-align:center;font-size:17px}
+.concl svg{width:100%;max-width:280px;height:auto}
+.adv .adv summary{color:var(--teal-dark)}
+.concl .ask summary{color:var(--orange);font-size:18px}
+details.adv{border:1px dashed var(--orange);border-radius:12px;padding:0 14px;margin-top:12px;background:#fffaf6}
+summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--orange);font-weight:700}
+summary::before{content:"＋";margin-right:6px}
+details[open]>summary::before{content:"－"}
+footer{padding:28px 0 40px;font-size:16px;color:var(--muted)}
+footer a{color:var(--teal-dark)}
+@media(max-width:700px){.ctx{grid-template-columns:1fr}h1{font-size:20px}.lab{padding:12px 10px}}
+.stagebar{display:none}
+.evo{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding-bottom:14px}
+.evo>div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;font-size:16px;line-height:1.5}
+.evo svg{display:block;width:100%;max-width:150px;height:auto;margin:0 auto}
+.evo h4{margin:4px 0;text-align:center;font-size:18px}
+.evo p{margin:4px 0 0}.evo p b{display:block;color:var(--teal-dark)}
+.evo .lock{display:grid;place-content:center;text-align:center;color:var(--muted);min-height:120px;border-style:dashed}
+/* 金箔暗室 */
+#rutherford .route{justify-content:space-between;gap:8px;margin:6px 0}
+.route strong{font-size:22px;color:var(--teal-dark);letter-spacing:.08em}
+.lead{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}.lead svg{flex:1 1 280px;max-width:360px;min-width:0}.lead>div{flex:2 1 300px;min-width:0;font-size:17px;line-height:1.55}.lead p{margin:4px 0 8px}
+.prelude summary{color:var(--teal);font-size:16px}
+#rutherford .lab23{display:grid;grid-template-columns:minmax(0,1fr) clamp(320px,31vw,390px);gap:0;overflow:hidden;padding:0;margin-top:6px}
+.lab23 h2,.prompt23{grid-column:1/-1;margin:0;padding:10px 18px}
+.lab23 h2{font-size:clamp(21px,2vw,28px)}
+.lab23 .scope{background:radial-gradient(ellipse at 53% 52%,#133748,#07141f);align-content:center;min-width:0;display:grid;grid-template-columns:minmax(0,1fr)}
+.lab23 .aimrow{grid-template-columns:52px minmax(0,1fr);color:white}
+.lab23 canvas{background:transparent;border:none;border-radius:0;touch-action:none;cursor:crosshair}
+.lab23 .side{padding:14px 16px;align-self:center;max-height:480px;overflow:auto;line-height:1.4;font-size:17px}
+.lab23 .side h3{margin:0;color:var(--teal-dark)}
+.lab23 .side p{margin:10px 0}
+.lab23 .side .seg,.lab23 .side input{width:100%}
+.lab23 .side .seg button{flex:1;padding:4px;font-size:16px}
+.lab23 .side .seg button:disabled{opacity:.65}
+.lab23 .btn{padding:5px 13px}
+.lab23 .row23,.endpoints,.prompt23,.lab23 label,.lab23 .reading{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.lab23 .reading{margin:6px 0}
+.lab23 .reading b{font-size:21px;font-variant-numeric:tabular-nums}
+.lab23 .reading.em b,.lab23 output{color:var(--teal);font-size:29px;font-weight:700}
+.lab23 .row23{margin-top:8px}
+.lab23 .row23>*{flex:1 0 auto}
+.lab23 .endpoints{color:var(--muted);font-size:16px;margin-bottom:8px}
+.lab23 .endpoints b{font-size:18px;color:var(--ink)}
+.lab23 .note{font-size:16px}
+#lock23,#g-go{width:100%}
+#goldMsg,#comparison23,#trail23{background:#eef4ee;padding:8px 10px;border-radius:8px;margin:9px 0;font-size:16px}
+#trail23{font-size:18px}
+#t-gold th,#t-gold td{padding:5px 2px;font-size:16px;min-width:0}
+#t-gold tr:last-child td{color:#a43f1b;font-weight:700}
+#t-gold.activeT tr>:nth-child(2),#t-gold.activeR tr>:nth-child(3){background:#daf3e9;font-weight:650}
+.prompt23{background:#edf5f0;min-height:59px;color:var(--teal-dark);font-size:18px}
+#rutherford .vb .btn{color:var(--ink)}
+#rutherford .side .scroll:empty{display:none}
+.stage #rutherford .side{max-height:clamp(350px,100vh - 275px,570px)}
+.stage #rutherford .lab23 h2{padding:6px 18px}
+.stage #rutherford #concl-rutherford[open]{display:block!important}
+.stage #rutherford .route{justify-content:space-between}
+@media(max-width:800px){#rutherford .lab23{grid-template-columns:minmax(0,1fr)}.lab23 .side{max-height:none;padding:12px}.route strong{font-size:19px}.route .seg{order:3;width:100%}.route .seg button{padding:4px;flex:1;font-size:16px}.lab23 .prompt23{font-size:16px}.lab23 .prompt23 button{width:100%}.lab23 h2,.prompt23{padding:9px 12px}}
+@media(min-width:801px) and (max-height:810px){
+body:not(.stage) #rutherford .route{margin:2px 0}
+body:not(.stage) #rutherford .lab23 h2{padding:6px 16px}
+body:not(.stage) #rutherford .prompt23{padding:6px 16px;min-height:50px}
+}
+#rutherford .lab23 .side{scrollbar-width:thin}
+#fire23 button{padding:5px 6px;font-size:16px}
+#t-aim td,#t-aim th{font-size:16px;min-width:0;padding:4px}#c-aim,#c-ang,#c-gold{user-select:none}
+#goldMsg{min-height:38px}
+#rutherford .route .seg button[aria-pressed=true]{background:var(--teal-dark);color:white}
+/* RD-0021 雙控制軸 */
+#rexp2 .original26{grid-column:1/-1;margin:0;padding:5px 16px 12px;justify-content:space-between;gap:8px 14px}
+#rexp2 .original26 .rg{flex:1 1 320px;max-width:560px;gap:7px}
+#rexp2 .original26 .rg label{font-weight:650}
+#rexp2 .keep26{display:flex;gap:7px}
+#rexp2 #c-aim{touch-action:pan-y;cursor:default}
+#rexp2 .vb{font-size:16px;gap:3px;line-height:1.1}
+#rexp2 .vb .btn{padding:0}
+#rexp2 #aim-box{min-height:0}
+#rexp2 .scope{overflow:hidden}
+#rexp2 .scope.aimrow{align-content:center}
+#rexp2 .side{max-height:390px}
+#rexp2 #r-aim .reading{margin:10px 0}
+.stage #rexp2 .side{max-height:clamp(345px,100vh - 333px,570px)}
+@media(max-width:800px){
+ #rexp2 .original26{padding:4px 10px 10px;gap:6px}
+ #rexp2 .original26 .rg{flex:1 1 100%;max-width:100%;min-width:0}#rexp2 .original26 .rg input{flex:1 1 0;width:0}
+ #rexp2 .side{max-height:none}
+ #rexp2 .original26 .grp,#rexp2 .original26 .btn,#rexp2 .original26 .seg button{font-size:16px}
+ #rexp2 .original26 .seg button,#rexp2 .original26 .btn{padding:4px 7px}
+}
+.lab.v13 h2{margin:0 0 4px;font-size:clamp(21px,2vw,28px)}.lab.v13 .prompt23{margin:14px -14px -14px;padding:10px 18px;border-radius:0 0 16px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.stage .lab.v13 h2,.stage .lab.v13 .prompt23{grid-column:1/-1}.stage .lab.v13 h2{font-size:22px}.stage .lab.v13 .prompt23{display:none}
+@media(max-width:700px){.lab.v13 .prompt23{margin:12px -10px -12px}}
+.no-ext .goext{display:none!important}
+@media(max-width:899px){#stage-on{display:none}}
+@media(max-width:700px){.evo{grid-template-columns:1fr 1fr}}
+.stage header,.stage footer,.stage .teacher-note,.stage:not(.info) #evo,.stage:not(.info) section.haslab>*:not(.lab):not(.bar):not(.pane),.stage:not(.info) .pane:not(.full)>*:not(.lab){display:none!important}
+.stage.info main{max-width:1100px;margin:0 auto}.stage .stagebar #st-info{position:absolute;right:16px}.stage .stagebar #st-info[aria-pressed=true]{background:var(--teal-dark);color:#fff}
+.stage .stagebar{display:flex;gap:10px;align-items:center;justify-content:center;padding:8px 16px;background:var(--card);border-bottom:1px solid var(--line)}
+.stage .stagebar b{min-width:9em;text-align:center;font-size:21px}
+.stage .stagebar #stage-off{position:absolute;left:16px}
+html:has(.stage){scrollbar-gutter:auto}.stage .wrap{max-width:none}
+.stage section.haslab>.bar{margin:8px 0 0!important;justify-content:center}
+.stage:not(.info) .lab{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:0 14px;margin-top:8px}
+.stage .lab>.bar{grid-column:1/-1}
+.stage .side{overflow:auto;max-height:calc(100vh - 200px)}
+.stage .side .reads{flex-direction:column;margin-top:0}.stage .side .reads b{font-size:24px}
+.stage .pane.full{max-width:1000px;margin:0 auto}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="top"><h1><svg viewBox="0 0 32 32" fill="none" stroke="#286c64" stroke-width="1.8" aria-hidden="true"><ellipse cx="16" cy="16" rx="14" ry="5.5" transform="rotate(35 16 16)"/><ellipse cx="16" cy="16" rx="14" ry="5.5" transform="rotate(-35 16 16)"/><circle cx="16" cy="16" r="3.4" fill="#d0632f" stroke="none"/></svg>原子的證據 <span>道耳頓到軌域</span></h1>
+  <label class="sw"><input type="checkbox" id="ext-on">資優延伸</label>
+  <button class="btn primary" id="stage-on">投影模式</button>
+  </div>
+  <nav class="tl" id="fb" aria-label="原子科學史魚骨圖"><div class="tl-in" id="fb-in"></div></nav>
+  <div class="fbbar">
+    <button class="btn" id="fb-prev" aria-label="上一站">←</button><b id="fb-now" aria-live="polite"></b><button class="btn" id="fb-next" aria-label="下一站">→</button>
+    <div id="fb-x"></div>
+    <button class="btn" id="fb-mini" aria-controls="fb"></button>
+  </div>
+</div></header>
+<div class="stagebar"><button class="btn" id="stage-off">離開投影</button><button class="btn" id="st-prev">上一站</button><b id="st-name"></b><button class="btn" id="st-next">下一站</button><button class="btn" id="st-info" aria-pressed="false">說明與結論</button></div>
+
+<main class="wrap">
+<!-- ================= 道耳頓 ================= -->
+<section id="dalton" role="tabpanel">
+  <h2>1803 年，沒有人看過原子</h2>
+  <div class="ctx">
+    <div><b>已經知道</b><p>1789 拉瓦節：反應前後總質量不變。<br>1794 起普魯斯特提出定比定律：同一種化合物，成分的質量比固定，例如水中氫：氧約為 1：8。</p></div>
+    <div><b>還在爭論</b><p>從亞里斯多德以來，很多人認為物質是連續的，可以無限分割。貝托萊也主張成分比例可以連續改變。</p></div>
+    <div><b>手邊的工具</b><p>天平、水槽、有刻度的玻璃管。能量的只有質量和體積。</p></div>
+  </div>
+  <h3>道耳頓的實驗：空氣中的氧和一氧化氮</h3>
+  <p style="margin:0">在水面上的容器裡放 100 份空氣，再加入一氧化氮。氧和一氧化氮反應後的產物會溶進水裡，剩下的氣體體積就變小。道耳頓找到兩種剛好用完的情形：</p>
+  <div class="lab">
+    <div class="bar"><label class="sw"><input type="checkbox" data-ps="dal">粒子模擬</label><div class="grp ps-in" data-psin="dal" hidden><span class="seg"><button data-psstep="dal:0">混合前</button><button data-psstep="dal:1">結合</button><button data-psstep="dal:2">溶進水裡</button></span><button class="btn" data-psplay="dal">▶ 播放</button></div></div>
+    <canvas id="c-dalton" role="img" aria-label="細管：空氣 100 份加一氧化氮 36 份，剩約 80 份。寬瓶：空氣 100 份加一氧化氮 72 份，剩約 80 份。"></canvas>
+    <canvas id="c-pd" role="img" aria-label="細管與寬瓶內的粒子：每顆氧分別結合 1 顆與 2 顆一氧化氮" hidden></canvas>
+    <div class="side">
+    <div class="scroll"><table><tr><th>容器</th><th>空氣</th><th>一氧化氮</th><th>剩下</th></tr><tr><td>細管</td><td>100 份</td><td><b>36 份</b></td><td>79～80 份</td></tr><tr><td>寬瓶</td><td>100 份</td><td><b>72 份</b></td><td>79～80 份</td></tr></table></div>
+    <p class="note">「份」是體積單位。剩下的氣體不再反應，主要是氮氣。</p>
+    <div class="ps-note" data-psnote="dal" hidden aria-live="polite"></div>
+    </div>
+  </div>
+  <h3>同一時期的另一組資料</h3>
+  <p style="margin:0">兩種只含碳和氫的氣體，取<b>等量的碳</b>來比較氫的質量：</p>
+  <div class="scroll"><table><tr><th>氣體</th><th>碳</th><th>氫</th></tr><tr><td>油氣（今名乙烯）</td><td>1 份</td><td>1 份</td></tr><tr><td>沼氣（今名甲烷）</td><td>1 份</td><td>2 份</td></tr></table></div>
+  <p class="note">碳、氫各以自己的「1 份」為單位，不是碳與氫的質量相等。一種元素的質量固定時，另一種元素的質量成簡單整數比，稱為倍比定律。</p>
+  <details class="concl" id="concl-dalton"><summary>道耳頓的解釋：原子說</summary>
+    <ol>
+      <li>所有物質都由不可分割的原子組成。</li>
+      <li>相同元素的原子，質量與性質相同；不同元素的原子，質量與性質不同。</li>
+      <li>化合物由不同元素的原子，以簡單整數比組成。</li>
+      <li>化學反應只是原子重新排列，原子不會消失、產生或改變種類。</li>
+    </ol>
+    <div class="fig">
+      <figure><svg viewBox="0 0 280 90" role="img" aria-label="一個氧粒子配一個一氧化氮粒子"><circle cx="85" cy="45" r="24" fill="#fff" stroke="#172726" stroke-width="3"/><text x="132" y="52" font-size="24" text-anchor="middle">＋</text><g transform="translate(190 45)"><circle r="24" fill="#cfe3dd" stroke="#172726" stroke-width="3"/></g></svg><br>細管：1 份氧配 1 份一氧化氮</figure>
+      <figure><svg viewBox="0 0 280 90" role="img" aria-label="一個氧粒子配兩個一氧化氮粒子"><circle cx="50" cy="45" r="24" fill="#fff" stroke="#172726" stroke-width="3"/><text x="97" y="52" font-size="24" text-anchor="middle">＋</text><circle cx="150" cy="45" r="24" fill="#cfe3dd" stroke="#172726" stroke-width="3"/><circle cx="210" cy="45" r="24" fill="#cfe3dd" stroke="#172726" stroke-width="3"/></svg><br>寬瓶：1 份氧配 2 份一氧化氮</figure>
+    </div>
+    <p class="note">圖是道耳頓當時的想法：粒子整顆結合，份量就會成簡單整數比，這兩次剛好是 1：2。單憑兩次實驗，不能排除 2：3 等其他整數比，也不能證明原子不可分割。他還沒有「分子」的概念，這些比例和今日的化學式不同。原子說在 1808 年出版的《化學哲學新系統》中完整發表。</p>
+    <details class="adv ask" id="q-dalton"><summary>這個模型還有什麼問題？</summary><p>原子說沒有說明電從哪裡來。摩擦能使物體帶電，1800 年也有人用電把水分解。如果原子是不可分割的實心球，電和原子有什麼關係？下一站「陰極射線」會找到線索。</p></details>
+  </details>
+  <details class="adv" id="gay"><summary>資優延伸・突發事件：1808 年給呂薩克的氣體實驗</summary>
+    <p>同溫、同壓下，2 份體積的氫和 1 份體積的氧剛好反應完，產生 2 份體積的水蒸氣。氣體的體積成簡單整數比。</p>
+    <p>當時的假設：同溫、同壓下，同體積的氣體含有相同數目的<b>原子</b>。照這個假設，每一格畫一顆原子：</p>
+    <div class="bar"><label class="sw"><input type="checkbox" data-ps="gl">粒子模擬</label><div class="grp ps-in" data-psin="gl" hidden><span class="seg" id="gl-cut"><button data-cut="0">氧原子不切開</button><button data-cut="1">氧原子切開</button></span><span class="seg"><button data-psstep="gl:0">反應前</button><button data-psstep="gl:1">反應後</button></span><button class="btn" data-psplay="gl">▶ 播放</button></div></div>
+    <canvas id="c-gl" role="img" aria-label="每格放相同數目的原子，看反應後裝滿幾格" hidden></canvas><div class="ps-note" data-psnote="gl" hidden aria-live="polite"></div>
+    <div class="concl" id="gl-fig" style="padding:0;background:none;margin:0"><figure><svg viewBox="0 0 430 170" style="max-width:430px" role="img" aria-label="每一格一顆原子時，每格水蒸氣只分到半顆氧原子"><text x="46" y="20" font-size="18" text-anchor="middle">氫 2 份</text><text x="174" y="55" font-size="18" text-anchor="middle">氧 1 份</text><text x="343" y="55" font-size="18" text-anchor="middle">水蒸氣 2 份</text><text x="110" y="104" font-size="24" text-anchor="middle">＋</text><text x="238" y="104" font-size="24" text-anchor="middle">→</text><rect x="8" y="30" width="76" height="60" rx="8" fill="none" stroke="#65716e" stroke-width="2"/><circle cx="46" cy="60" r="13" fill="#fff" stroke="#172726" stroke-width="2"/><rect x="8" y="100" width="76" height="60" rx="8" fill="none" stroke="#65716e" stroke-width="2"/><circle cx="46" cy="130" r="13" fill="#fff" stroke="#172726" stroke-width="2"/><rect x="136" y="65" width="76" height="60" rx="8" fill="none" stroke="#65716e" stroke-width="2"/><circle cx="174" cy="95" r="16" fill="#c0392b" stroke="#172726" stroke-width="2"/><rect x="264" y="65" width="76" height="60" rx="8" fill="none" stroke="#65716e" stroke-width="2"/><circle cx="290" cy="95" r="13" fill="#fff" stroke="#172726" stroke-width="2"/><path d="M312 79a16 16 0 0 1 0 32z" fill="#c0392b" stroke="#172726" stroke-width="2"/><rect x="346" y="65" width="76" height="60" rx="8" fill="none" stroke="#65716e" stroke-width="2"/><circle cx="372" cy="95" r="13" fill="#fff" stroke="#172726" stroke-width="2"/><path d="M394 79a16 16 0 0 1 0 32z" fill="#c0392b" stroke="#172726" stroke-width="2"/></svg><br>白：氫原子　紅：氧原子</figure></div>
+    <details class="adv" id="avo" style="margin-bottom:14px"><summary>1811 年亞佛加厥的解釋</summary>
+      <p>同溫、同壓下，同體積的氣體含有相同數目的<b>分子</b>。一個分子可以由多個原子組成。假設氫分子、氧分子都由 2 顆原子組成：</p>
+      <div class="bar"><label class="sw"><input type="checkbox" data-ps="av">粒子模擬</label><div class="grp ps-in" data-psin="av" hidden><span class="seg"><button data-psstep="av:0">反應前</button><button data-psstep="av:1">反應後</button></span><button class="btn" data-psplay="av">▶ 播放</button></div></div>
+      <canvas id="c-av" role="img" aria-label="每格放相同數目的分子，看反應後裝滿幾格" hidden></canvas><div class="ps-note" data-psnote="av" hidden aria-live="polite"></div>
+      <div class="concl" id="av-fig" style="padding:0;background:none;margin:0 0 14px"><figure><svg viewBox="0 0 430 170" style="max-width:430px" role="img" aria-label="每一格一個分子時，每格水蒸氣是一個水分子"><text x="46" y="20" font-size="18" text-anchor="middle">氫 2 份</text><text x="174" y="55" font-size="18" text-anchor="middle">氧 1 份</text><text x="343" y="55" font-size="18" text-anchor="middle">水蒸氣 2 份</text><text x="110" y="104" font-size="24" text-anchor="middle">＋</text><text x="238" y="104" font-size="24" text-anchor="middle">→</text><rect x="8" y="30" width="76" height="60" rx="8" fill="none" stroke="#65716e" stroke-width="2"/><circle cx="33" cy="60" r="13" fill="#fff" stroke="#172726" stroke-width="2"/><circle cx="59" cy="60" r="13" fill="#fff" stroke="#172726" stroke-width="2"/><rect x="8" y="100" width="76" height="60" rx="8" fill="none" stroke="#65716e" stroke-width="2"/><circle cx="33" cy="130" r="13" fill="#fff" stroke="#172726" stroke-width="2"/><circle cx="59" cy="130" r="13" fill="#fff" stroke="#172726" stroke-width="2"/><rect x="136" y="65" width="76" height="60" rx="8" fill="none" stroke="#65716e" stroke-width="2"/><circle cx="158" cy="95" r="16" fill="#c0392b" stroke="#172726" stroke-width="2"/><circle cx="190" cy="95" r="16" fill="#c0392b" stroke="#172726" stroke-width="2"/><rect x="264" y="65" width="76" height="60" rx="8" fill="none" stroke="#65716e" stroke-width="2"/><circle cx="285" cy="105" r="13" fill="#fff" stroke="#172726" stroke-width="2"/><circle cx="319" cy="105" r="13" fill="#fff" stroke="#172726" stroke-width="2"/><circle cx="302" cy="91" r="16" fill="#c0392b" stroke="#172726" stroke-width="2"/><rect x="346" y="65" width="76" height="60" rx="8" fill="none" stroke="#65716e" stroke-width="2"/><circle cx="367" cy="105" r="13" fill="#fff" stroke="#172726" stroke-width="2"/><circle cx="401" cy="105" r="13" fill="#fff" stroke="#172726" stroke-width="2"/><circle cx="384" cy="91" r="16" fill="#c0392b" stroke="#172726" stroke-width="2"/></svg><br>氫分子、氧分子各有 2 個原子，不必切開原子</figure></div>
+    </details>
+  </details>
+</section>
+
+<!-- ================= 陰極射線 ================= -->
+<section id="ray" role="tabpanel" hidden>
+  <h2>1869～1895，玻璃管裡的神祕射線</h2>
+  <div class="ctx">
+    <div><b>新的工具</b><p>更好的真空幫浦，加上能產生上萬伏特的感應線圈，可以讓電通過很稀薄的氣體。</p></div>
+    <div><b>新的發現</b><p>1869 希托夫看到障礙物的影子。1876 戈爾德斯坦命名「陰極射線」。1879 克魯克斯公開展示一系列實驗。</p></div>
+    <div><b>還在爭論</b><p>多數德國學者認為是一種波。多數英國學者認為是帶電的微粒。</p></div>
+  </div>
+  <h3>克魯克斯管</h3>
+  <div class="lab">
+    <div class="bar">
+      <div class="grp">管內氣壓 <span class="seg" data-seg="vac"><button data-v="0">1 大氣壓</button><button data-v="1">百分之一</button><button data-v="2">萬分之一</button><button data-v="3">百萬分之一</button></span></div>
+      <div class="grp">障礙物 <span class="seg" data-seg="obs"><button data-v="0">無</button><button data-v="1">金屬十字</button></span></div>
+      <div class="grp">磁鐵 <span class="seg" data-seg="mag"><button data-v="0">無</button><button data-v="N">N 極在前</button><button data-v="S">S 極在前</button></span></div>
+      <button class="btn primary" id="ray-rec">記錄</button>
+      <label class="sw"><input type="checkbox" id="ray3-on">3D 模型</label>
+      <label class="sw"><input type="checkbox" data-ps="ray">粒子模擬</label><div class="grp ps-in" data-psin="ray" hidden><button class="btn" data-psplay="ray">▶ 播放</button></div>
+      <div class="grp" id="ray3-cam" hidden>從哪裡看 <span class="seg"><button data-cam="0">斜前方</button><button data-cam="1">側面（同 2D 圖）</button><button data-cam="2">右端</button><button data-cam="3">上方</button></span></div>
+    </div>
+    <canvas id="c-ray" role="img" aria-label="克魯克斯管側面與右端管壁正面圖"></canvas>
+    <canvas id="c-ray3" role="img" aria-label="克魯克斯管與馬蹄形磁鐵的立體模型，可拖曳旋轉" hidden></canvas>
+    <div class="side">
+    <div class="reads" id="r-ray" aria-live="polite"></div>
+    <p class="note">管內沿路放了螢光板，才看得到射線的路徑。馬蹄形磁鐵放在玻璃管下方，兩極一前一後，側面只看得到前面那一極。偏移大小為示意。<span id="ray3-note" hidden>拖曳可以旋轉模型。虛線表示磁場方向，由 N 極到 S 極；線的形狀和疏密不代表強弱。</span></p>
+    <div class="ps-note" data-psnote="ray" hidden aria-live="polite"></div>
+    <div class="scroll" id="t-ray"></div>
+    </div>
+  </div>
+  <details class="concl" id="concl-ray"><summary>1895 年的僵局</summary>
+    <p style="margin:0"><b>微粒派：</b>射線會被磁鐵偏轉，像帶電的東西。1895 年法國的佩蘭收集到射線帶來的負電。</p>
+    <p style="margin:8px 0 0"><b>波動派：</b>1883 年赫茲用帶電平板試過，射線沒有偏轉，不像帶電微粒。1894 年雷納德發現射線能穿過很薄的鋁箔，當時認為原子大小的東西過不去。</p>
+    <p style="margin:8px 0 0">兩邊都有證據。湯姆森接著針對這些疑點設計實驗。</p>
+  </details>
+</section>
+
+<!-- ================= 湯姆森 ================= -->
+<section id="thomson" role="tabpanel" hidden>
+  <h2>1897，湯姆森的三個實驗</h2>
+  <div class="ctx">
+    <div><b>疑點一</b><p>佩蘭收集到負電，但負電也許只是伴隨射線，不是射線本身。</p></div>
+    <div><b>疑點二</b><p>帶電的東西應該會被電場偏轉，赫茲卻沒有看到。</p></div>
+    <div><b>疑點三</b><p>就算是微粒，是哪一種？是原子、離子，還是更小的東西？</p></div>
+  </div>
+  <div class="bar" style="margin:16px 0 0"><span class="seg" data-seg="exp"><button data-v="1">一　收集電荷</button><button data-v="2">二　電場偏轉</button><button data-v="3">三　換材料</button></span></div>
+
+  <div class="pane" id="exp1">
+    <div class="lab">
+      <div class="bar"><div class="grp rg"><label for="b1">磁鐵</label><button class="btn" id="b1-dec" aria-label="磁鐵遠離，磁場減弱">遠</button><input type="range" id="b1" min="0" max="100" step="2"><button class="btn" id="b1-inc" aria-label="磁鐵靠近，磁場增強">近</button></div><button class="btn primary" id="e1-rec">記錄</button></div>
+      <canvas id="c-e1" role="img" aria-label="射線被磁場彎曲，集電筒接靜電計"></canvas>
+      <div class="side">
+      <div class="reads" id="r-e1" aria-live="polite"></div>
+      <p class="note">磁鐵越靠近玻璃瓶，瓶內的磁場越強。湯姆森的論文沒有寫磁鐵放在哪裡，這裡依克魯克斯的做法畫在下方。</p>
+      <div class="scroll" id="t-e1"></div>
+      </div>
+    </div>
+  </div>
+  <div class="pane" id="exp2" hidden>
+    <div class="lab">
+      <div class="bar">
+        <div class="grp">真空 <span class="seg" data-seg="hv"><button data-v="0">A 氣體較多</button><button data-v="1">B 氣體極少</button></span></div>
+        <div class="grp">上方平板 <span class="seg" data-seg="pol"><button data-v="1">接正極</button><button data-v="-1">接負極</button></span></div>
+        <div class="grp rg"><label for="v2">電壓</label><button class="btn" id="v2-dec" aria-label="降低電壓">－</button><input type="range" id="v2" min="0" max="225" step="25"><button class="btn" id="v2-inc" aria-label="提高電壓">＋</button></div>
+        <button class="btn" id="e2-keep">保留這條軌跡</button><button class="btn primary" id="e2-rec">記錄</button>
+        <label class="sw"><input type="checkbox" data-ps="e2">粒子模擬</label><div class="grp ps-in" data-psin="e2" hidden><button class="btn" data-psplay="e2">▶ 播放</button></div>
+      </div>
+      <canvas id="c-e2" role="img" aria-label="射線通過兩片帶電平板後打在螢光屏"></canvas>
+      <div class="side">
+      <div class="reads" id="r-e2" aria-live="polite"></div>
+      <p class="note">平板、間距與偏移量依同一比例繪製。平板長 50 mm、相距 15 mm。</p>
+      <div class="ps-note" data-psnote="e2" hidden aria-live="polite"></div>
+      <div class="scroll" id="t-e2"></div>
+      </div>
+    </div>
+    <details class="adv"><summary>比較完再看：哪一個是赫茲的實驗？</summary><p>A 是赫茲 1883 年的情形。管內殘留的氣體被射線變成導體，抵消了平板的電場，所以看不到偏轉。圖中「完全不偏」是簡化的情形。湯姆森把氣體抽得更徹底，得到 B 的結果。</p></details>
+  </div>
+  <div class="pane" id="exp3" hidden>
+    <p style="margin:12px 0 0">湯姆森分別用電場和磁場偏轉射線，磁場由管外的一對線圈產生。比較兩種偏轉，就能算出微粒「帶相同電量時的質量」。當時已知最小的是氫離子，把它當作 1000。</p>
+    <p style="margin:8px 0 0">射線的微粒會不會是管內的氣體，或是從陰極金屬跑出來的原子？如果是，換材料後數值應該會改變。</p>
+    <div class="lab">
+      <div class="bar"><div class="grp">管內殘留的氣體 <span class="seg" data-seg="gas"><button data-v="0">空氣</button><button data-v="1">氫氣</button><button data-v="2">二氧化碳</button></span></div>
+      <div class="grp">陰極的金屬 <span class="seg" data-seg="met"><button data-v="0">鋁</button><button data-v="1">鉑</button></span></div>
+      <button class="btn primary" id="e3-run">測量</button><button class="btn" id="e3-clear">清除</button></div>
+      <canvas id="c-e3" role="img" aria-label="各種材料測得的數值比較"></canvas>
+      <div class="side">
+      <div class="reads" id="r-e3" aria-live="polite"></div>
+      </div>
+    </div>
+    <details class="adv"><summary>進階：怎麼算出來的</summary>
+      <p>電場的偏轉角 θ ＝（e/m）·E·L／v²。調整磁場，使偏轉角相同時，v ＝ E／B。兩式合併：m/e ＝ B²L／（E·θ）。</p>
+      <div class="scroll"><table><tr><th>氣體／陰極</th><th>θ（弧度）</th><th>B（高斯）</th><th>E（V/cm）</th><th>m/e 論文報值（10⁻⁸ g/C）</th></tr>
+      <tr><td>空氣／鋁</td><td>8/110</td><td>5.5</td><td>150</td><td>1.3</td></tr>
+      <tr><td>空氣／鋁</td><td>9.5/110</td><td>5.4</td><td>150</td><td>1.1</td></tr>
+      <tr><td>空氣／鋁</td><td>13/110</td><td>6.6</td><td>150</td><td>1.2</td></tr>
+      <tr><td>氫氣／鋁</td><td>9/110</td><td>6.3</td><td>150</td><td>1.5</td></tr>
+      <tr><td>二氧化碳／鋁</td><td>11/110</td><td>6.9</td><td>150</td><td>1.5</td></tr>
+      <tr><td>空氣／鉑</td><td>6/110</td><td>5.0</td><td>180</td><td>1.3</td></tr>
+      <tr><td>空氣／鉑</td><td>7/110</td><td>3.6</td><td>100</td><td>1.1</td></tr></table></div>
+      <p class="note">L ＝ 5 cm。氫離子約為 1.0×10⁻⁵ g/C。電子的現代值是 0.57×10⁻⁸ g/C，湯姆森的結果約為 2 倍，但量級正確。</p>
+    </details>
+  </div>
+
+  <details class="concl" id="concl-thomson"><summary>湯姆森的結論</summary>
+    <p style="margin:0">陰極射線是帶負電的微粒。不論用哪一種氣體或金屬，得到的都是同一種微粒，所以它是各種原子共有的一部分。原子不是最小的單位。這種微粒後來稱為<b>電子</b>。</p>
+    <div class="fig">
+      <figure><svg viewBox="0 0 200 170" role="img" aria-label="實心球"><circle cx="100" cy="85" r="70" fill="#efdcc0" stroke="#a98b5c" stroke-width="2"/></svg><br><b>道耳頓</b><br>不可分割的原子</figure>
+      <figure><svg viewBox="0 0 200 170" role="img" aria-label="帶正電的球體中散布三個電子"><circle cx="100" cy="85" r="70" fill="#f6d5c6" stroke="#b0522a" stroke-width="2"/><g fill="#b0522a" font-size="24" text-anchor="middle"><text x="105" y="48">＋</text><text x="58" y="82">＋</text><text x="100" y="94">＋</text><text x="142" y="124">＋</text><text x="105" y="145">＋</text></g><g fill="#286c64"><circle cx="78" cy="52" r="10"/><circle cx="135" cy="85" r="10"/><circle cx="72" cy="112" r="10"/></g><g stroke="#fff" stroke-width="3"><path d="M73 52h10M130 85h10M67 112h10"/></g></svg><br><b>湯姆森（1904 年的模型）</b><br>正電均勻分布，電子散布其中</figure>
+    </div>
+    <p style="margin:12px 0 0"><b>原子說被修正的地方：</b>第 1 點「原子不可分割」。</p>
+    <p class="note">原子是電中性，既然有帶負電的電子，就必須有正電。正電怎麼分布，當時沒有實驗證據，是湯姆森的假設。圖以鋰為例，電子大小未依比例。湯姆森測到的是「質量與電量的比」；他在 1899 年再測出電量，才確認電子的質量遠小於氫原子。</p>
+    <details class="adv ask" id="q-thomson"><summary>這個模型還有什麼問題？</summary><p>還沒有實驗檢驗過「正電均勻分布」。下一站「拉塞福」用 α 粒子撞擊金箔來檢驗。</p></details>
+    <p style="margin:12px 0 0">下一站：拉塞福</p>
+  </details>
+</section>
+<!-- ================= 拉塞福 ================= -->
+<section id="rutherford" role="tabpanel" hidden>
+  <details class="prelude"><summary>實驗背景　｜　用 α 粒子探測原子內部</summary>
+  <div class="ctx">
+    <div><b>已經知道</b><p>原子裡有帶負電的電子。有些元素會自己放出 α 粒子，稱為放射性。</p></div>
+    <div><b>當時相信的模型</b><p>湯姆森認為正電均勻散開在整個原子裡，電子嵌在其中。還沒有實驗檢驗過。</p></div>
+    <div><b>手邊的工具</b><p>放射源、極薄的金屬箔、螢光屏。α 粒子打到螢光屏會閃一下，要在暗室裡用顯微鏡一次一次數。</p></div>
+  </div>
+  <div class="lead"><svg viewBox="0 0 330 130" role="img" aria-label="鐳放在鉛盒裡，α 粒子只能從小孔射出，成為一束"><path d="M20 20H130V56H50V84H130V110H20Z" fill="#59636a"/><text x="75" y="15" text-anchor="middle" font-size="17" fill="#172726">鉛盒</text><circle cx="68" cy="70" r="10" fill="#b0522a"/><text x="100" y="76" text-anchor="middle" font-size="17" fill="#172726">鐳</text><g stroke="#b0522a" stroke-width="2.5"><path d="M122 64H300M122 70H306M122 76H300"/></g><path d="M302 60l18 10-18 10Z" fill="#b0522a"/><text x="222" y="50" text-anchor="middle" font-size="17" fill="#172726">一束 α 粒子</text></svg>
+  <div><b>α 粒子從哪裡來？</b><p>鐳這類放射性元素，不必加熱，也不必通電，就會自己放出 α 粒子。裝進鉛盒，只留一個小孔，就得到一束。</p><p>α 粒子<b>帶正電</b>，質量約是<b>氫原子的 4 倍</b>（電子的 7000 倍），每秒約飛行 <b>1～2 萬公里</b>。</p><button class="btn goext" data-tab="x-alpha">資優延伸：α 粒子到底是什麼</button></div></div>
+  </details>
+  <div class="bar route"><strong>金箔暗室</strong><span class="seg" data-seg="rexp"><button data-v="1">1909　發射</button><button data-v="2">1911　改模型</button><button data-v="3">1913　驗證</button></span><button class="btn" id="newGold">↻ 重做本實驗</button></div>
+  <div class="pane" id="rexp1">
+    <div class="lab lab23">
+     <h2 id="goldQuestion"></h2>
+     <div class="scope"><canvas id="c-gold" role="img" aria-label="可拖曳預測線的環形螢光屏"></canvas></div>
+     <div class="side">
+      <div id="predict23">
+       <h3>湯姆森的假設</h3><p>正電均勻散開，電子分布其中。帶正電的 α 粒子射向薄箔，最多會偏幾度？</p>
+       <label for="prediction">預測上限 <output id="guessed"></output></label>
+       <input type="range" min="0" max="180" id="prediction" value="15">
+       <div class="endpoints"><span>0° 直行</span><span>90°</span><span>180° 折返</span></div>
+       <p class="note">拖曳螢光屏上的圓點或滑桿，先在學習單二第 1 題畫出預測。</p>
+       <button class="btn primary" id="lock23">保留預測，開始實驗　→</button>
+      </div>
+      <div id="count23" hidden>
+       <div class="endpoints"><b>模擬計數</b><span id="prediction23"></span></div>
+       <div class="seg" data-seg="gmod"><button data-v="T">湯姆森模型</button><button data-v="R">1909 年比例</button></div>
+       <table id="t-gold"><thead><tr><th>角度</th><th>湯姆森</th><th>1909 比例</th></tr></thead><tbody></tbody></table>
+       <div id="goldMsg" role="status"></div>
+       <div class="row23" id="fire23"><button class="btn" id="g-1k" aria-label="發射 1,000 顆">1 千顆</button><button class="btn primary" id="g-10k">發射 1 萬顆</button><button class="btn" id="g-100k" aria-label="發射 100,000 顆">10 萬顆</button></div>
+       <button class="btn primary" id="g-go" hidden>繼續</button>
+       <div class="row23"><button class="btn" id="replay23" hidden>重看折返</button><button class="btn" id="g-clear">清除計數</button></div>
+      </div>
+     </div>
+     <div class="prompt23"><strong id="prompt1"></strong><button class="btn" id="advance23" hidden>換比例發射 →</button></div>
+    </div>
+    <p class="note">兩欄均為隨機模擬。環形螢光屏呈現部分路徑，實驗者用顯微鏡逐個方向計數。</p>
+    <details class="adv" id="after23" hidden><summary>比較兩組模擬的條件</summary><p>湯姆森模型用約 1° 的小角散射示意。1909 年比例依蓋革與馬斯登以鉑片量得約 8,000 顆有 1 顆反射的結果設定，中角度採簡化分布。下一步用金原子試算單次散射，不能把兩種材料的比例直接互換。</p></details>
+  </div>
+  <div class="pane" id="rexp2" hidden>
+    <div class="lab lab23">
+     <h2>總電量不變，正電要多集中才可能折返？</h2>
+     <div class="bar original26"><div class="grp rg"><label for="pr">正電範圍</label><button class="btn" id="pr-dec" aria-label="範圍變大">大</button><input type="range" id="pr" min="0" max="14" step="1"><button class="btn" id="pr-inc" aria-label="範圍變小">小</button></div>
+      <div class="grp">視野 <span class="seg" data-seg="view"><button data-v="0">中央放大</button><button data-v="1">整個原子</button></span></div>
+      <div class="keep26"><button class="btn" id="pin23">留軌跡</button><button class="btn primary" id="a-rec">記錄</button></div></div>
+<div class="scope aimrow"><div class="vs" id="aim-box"><div id="aim" role="slider" tabindex="0" aria-orientation="vertical" aria-label="偏離中心" aria-valuemin="0" aria-valuemax="200"><i></i><b></b></div><div class="vb"><button class="btn" id="aim-inc" aria-label="往上，遠離中心">▲</button><button class="btn" id="aim-dec" aria-label="往下，靠近中心">▼</button><span>偏離<br>中心</span></div></div><canvas id="c-aim" role="img" aria-label="一顆 α 粒子接近金原子中心的路徑"></canvas></div>
+      <div class="side">
+      <div id="r-aim" aria-live="polite"></div>
+      <div class="note" id="pinNote"></div>
+      <div class="scroll" id="t-aim"></div>
+     </div>
+     <div class="prompt23"><strong id="prompt2"></strong><button class="btn" id="toCheck">看顯微鏡　→</button></div>
+    </div>
+    <p class="note">單一金原子，α 粒子能量 7.7 MeV。半徑約 144,000 fm 的金原子內，總正電量固定為 +79e。1 fm 是 10⁻¹⁵ 公尺。灰線表示從其他位置入射。</p>
+  </div>
+  <div class="pane" id="rexp3" hidden>
+    <div class="lab v13">
+      <h2>同一個模型，能解釋各方向的閃光嗎？</h2>
+      <div class="bar"><label class="sw"><input type="checkbox" id="nd-on">顯示數據</label><button class="btn primary" id="n-rec" hidden>記錄</button><span class="note" style="margin:0">沿著圓弧拖動顯微鏡，看每個角度的閃光。</span></div>
+      <canvas id="c-ang" role="slider" tabindex="0" aria-label="顯微鏡角度" aria-valuemin="15" aria-valuemax="150"></canvas>
+      <div class="side">
+      <div class="reads" id="r-ang" aria-live="polite"></div>
+      <p class="note">畫面上閃光的疏密是示意，實際差距大得多。<span id="nd-note" hidden>15° 的閃光數約是 150° 的 4000 倍，請以數字為準。圓弧外的黃點是 1913 年這組金箔數據的角度，停在黃點才有數字可以記錄。</span></p>
+      <div class="scroll" id="t-ang"></div>
+      </div>
+      <div class="prompt23"><strong>拖動顯微鏡，比較各角度的閃光</strong><span><button class="btn" id="revisit23">← 回去改模型</button> <button class="btn" id="reveal23">對照拉塞福的結論　→</button></span></div>
+    </div>
+  </div>
+  <details class="concl" id="concl-rutherford"><summary>拉塞福的結論</summary><div id="trail23"></div>
+    <p style="margin:0">絕大多數 α 粒子直直穿過，表示原子內部大部分是空的。極少數被彈回，表示正電與幾乎全部的質量集中在極小的中心，稱為<b>原子核</b>。電子在核外運動，它的活動範圍就是原子的大小。</p>
+    <div class="fig">
+      <figure><svg viewBox="0 0 200 170" role="img" aria-label="湯姆森模型"><circle cx="100" cy="85" r="70" fill="#f6d5c6" stroke="#b0522a" stroke-width="2"/><circle cx="78" cy="52" r="7" fill="#286c64"/><path d="M74 52h8" stroke="#fff" stroke-width="2"/><circle cx="135" cy="85" r="7" fill="#286c64"/><path d="M131 85h8" stroke="#fff" stroke-width="2"/><circle cx="72" cy="112" r="7" fill="#286c64"/><path d="M68 112h8" stroke="#fff" stroke-width="2"/></svg><br><b>湯姆森</b><br>正電均勻分布</figure>
+      <figure><svg viewBox="0 0 200 170" role="img" aria-label="中央有很小的帶正電原子核，外面有電子"><circle cx="100" cy="85" r="76" fill="#eef3ef" stroke="#8aa39e" stroke-width="2" stroke-dasharray="5 5"/><circle cx="52" cy="45" r="7" fill="#286c64"/><path d="M48 45h8" stroke="#fff" stroke-width="2"/><circle cx="158" cy="72" r="7" fill="#286c64"/><path d="M154 72h8" stroke="#fff" stroke-width="2"/><circle cx="80" cy="143" r="7" fill="#286c64"/><path d="M76 143h8" stroke="#fff" stroke-width="2"/><circle cx="100" cy="85" r="8" fill="#c0392b"/><path d="M96 85h8M100 81v8" stroke="#fff" stroke-width="2"/></svg><br><b>拉塞福</b><br>正電集中在原子核</figure>
+    </div>
+    <p style="margin:12px 0 0"><b>湯姆森模型被修正的地方：</b>「正電均勻分布」。</p>
+    <p class="note">原子核的直徑只有原子的萬分之一到十萬分之一，圖中放大很多。虛線是電子活動的範圍，不是軌道。1911 年的數據還分不出中心帶正電或負電，後來才確定是正電。</p>
+    <details class="adv ask" id="q-rutherford"><summary>這個模型還有什麼問題？</summary><p>氦原子核的電量是氫原子核的 2 倍，質量卻約是 4 倍。如果原子核只由帶正電的粒子組成，電量和質量對不起來。下一站「查兌克」來找出原因。</p></details>
+  </details>
+</section>
+
+<!-- ================= 查兌克 ================= -->
+<section id="chadwick" role="tabpanel" hidden>
+  <h2>1919～1932，原子核裡還有什麼</h2>
+  <div class="ctx">
+    <div><b>已經知道</b><p>原子核帶正電，集中了幾乎全部的質量。1919 年，拉塞福發表用 α 粒子撞擊各種氣體的結果。</p></div>
+    <div><b>還在爭論</b><p>原子核還能不能再分？1920 年拉塞福猜測裡面可能有不帶電的粒子，但一直找不到。</p></div>
+    <div><b>新的線索</b><p>1930 年波特和貝克用 α 粒子撞擊鈹，出現穿透力很強的未知射線。1932 年約里奧－居禮夫婦發現它能從石蠟打出氫的原子核。</p></div>
+  </div>
+  <div class="bar" style="margin:16px 0 0"><span class="seg" data-seg="cexp"><button data-v="0">一　撞擊氣體</button><button data-v="1">二　核電荷與質量</button><button data-v="2">三　未知射線</button><button data-v="3">四　推算質量</button></span></div>
+  <div class="pane" id="cexp0" hidden>
+    <p style="margin:12px 0 0">1919 年，拉塞福讓 α 粒子通過不同的氣體。金屬片已經擋下所有 α 粒子，螢光屏上卻還有閃光。</p>
+    <div class="lab">
+      <div class="bar"><div class="grp">容器內 <span class="seg" data-seg="hgas"><button data-v="0">抽真空</button><button data-v="1">氧</button><button data-v="2">二氧化碳</button><button data-v="3">乾燥空氣</button><button data-v="4">氮</button></span></div><button class="btn primary" id="h-rec">記錄</button></div>
+      <canvas id="c-h" role="img" aria-label="放射源在容器內放出 α 粒子，金屬片擋下 α 粒子，後方的螢光屏仍有閃光"></canvas>
+      <div class="side">
+      <div class="reads" id="r-h" aria-live="polite"></div>
+      <p class="note">光點的數目只表示相對多寡，不必數。乾燥空氣約有 78% 是氮，21% 是氧。</p>
+      <div class="scroll" id="t-h"></div>
+      </div>
+    </div>
+    <details class="adv" id="h-why"><summary>推論：增加的閃光從哪裡來？</summary>
+      <p><b>1. 增加的閃光和氮有關。</b>換成氧或二氧化碳，閃光比抽真空少。換成含有氮的空氣，閃光變多；純氮又更多。抽真空時原有的少量閃光，和放射源有關。</p>
+      <p><b>2. 飛出的是氫原子核。</b>只看閃光多寡，還不知道飛出什麼。這些粒子飛得和氫原子核差不多遠；1920 年，拉塞福再用磁場比較，偏轉也和氫原子核相同，才確定它的身分。</p>
+      <p><b>3. 綜合兩次證據，氮原子核裡有氫原子核。</b>同年，拉塞福把氫原子核命名為<b>質子</b>。後來他和查兌克又從硼、氟、鈉、鋁、磷撞出質子，支持「質子是各種原子核共有的成分」。</p>
+      <button class="btn goext" style="margin-bottom:12px" data-tab="x-blackett">資優延伸：撞完之後，α 粒子去哪了</button></details>
+  </div>
+  <div class="pane full" id="cexp1">
+    <h3>怎麼知道原子核帶多少正電？</h3>
+    <p style="margin:0">1913 年起，莫斯利比較各種元素同一類的 X 射線，支持元素在週期表上每往後一個，核電荷數就增加 1。這個數目稱為原子序。</p>
+    <button class="btn goext" style="margin-top:8px" data-tab="x-moseley">資優延伸：莫斯利的證據</button>
+    <h3>核電荷數與相對質量</h3>
+    <p style="margin:0">兩欄都以氫原子核（質子）為 1，是沒有單位的比值：</p>
+    <div class="scroll"><table><tr><th>原子核</th><th>核電荷數</th><th>相對質量（約值）</th></tr><tr><td>氫</td><td>1</td><td>1</td></tr><tr><td>氦</td><td>2</td><td>4</td></tr><tr><td>鋰</td><td>3</td><td>7</td></tr><tr><td>碳</td><td>6</td><td>12</td></tr><tr><td>氮</td><td>7</td><td>14</td></tr><tr><td>鈉</td><td>11</td><td>23</td></tr></table></div>
+    <p class="note">同一種元素可能有不同質量的原子，這裡列出最多的一種。質量是取整數的約值。當時多數人認為，原子核裡另有電子，抵消了一部分質子的電。</p>
+  </div>
+  <div class="pane" id="cexp2" hidden>
+    <div class="lab">
+      <div class="bar"><div class="grp">鈹片 <span class="seg" data-seg="be"><button data-v="0">不放</button><button data-v="1">放</button></span></div>
+      <div class="grp">中間放 <span class="seg" data-seg="shield"><button data-v="0">無</button><button data-v="1">鉛板 2 公分</button><button data-v="2">石蠟</button></span></div><button class="btn primary" id="s-rec">記錄</button><label class="sw"><input type="checkbox" data-ps="be">粒子模擬</label><div class="grp ps-in" data-psin="be" hidden><button class="btn" data-psplay="be">▶ 播放</button></div></div>
+      <canvas id="c-be" role="img" aria-label="釙放出 α 粒子撞擊鈹，未知射線經過擋板到游離室"></canvas>
+      <div class="side">
+      <div class="reads" id="r-be" aria-live="polite"></div>
+      <p class="note">釙放出的 α 粒子會被鈹片或管壁擋下，到不了游離室。</p>
+      <div class="ps-note" data-psnote="be" hidden aria-live="polite"></div>
+      <div class="scroll" id="t-be"></div>
+      </div>
+    </div>
+  </div>
+  <div class="pane" id="cexp3" hidden>
+    <p style="margin:12px 0 0">查兌克讓未知射線去撞氫和氮，測量被撞出的原子核跑多快，再比較兩種假設。</p>
+    <h3>假設一：射線是 γ 射線（能量很高的光）</h3>
+    <div class="scroll"><table><tr><th>被撞的原子核</th><th>射線需要的能量</th></tr><tr><td>氫</td><td>約 55 百萬電子伏特</td></tr><tr><td>氮</td><td>約 90 百萬電子伏特</td></tr></table></div>
+    <h3>假設二：射線是不帶電的微粒</h3>
+    <div class="lab">
+      <div class="bar"><div class="grp rg"><label for="mass">微粒的質量</label><button class="btn" id="m-dec" aria-label="減少質量">－</button><input type="range" id="mass" min="0.2" max="4" step="0.05"><button class="btn" id="m-inc" aria-label="增加質量">＋</button></div><button class="btn" id="m-show">揭露氮的測量值</button><button class="btn primary" id="m-rec">記錄</button><label class="sw"><input type="checkbox" data-ps="mass">粒子模擬</label><div class="grp ps-in" data-psin="mass" hidden><span class="seg"><button data-psstep="mass:0">撞前</button><button data-psstep="mass:1">撞後</button></span><button class="btn" data-psplay="mass">▶ 播放</button></div></div>
+      <canvas id="c-mass" role="img" aria-label="未知微粒撞擊氫與氮原子核後的速度，預測與測量比較"></canvas>
+      <canvas id="c-pm" role="img" aria-label="微粒正面撞擊氫與氮的原子核，比較撞後的速度" hidden></canvas>
+      <div class="side">
+      <div class="reads" id="r-mass" aria-live="polite"></div>
+      <p class="note">質子的質量為 1。不論選哪一種質量，都能找到一個微粒速度來符合氫的測量值；再用同一個速度預測氮。</p>
+      <div class="ps-note" data-psnote="mass" hidden aria-live="polite"></div>
+      <div class="scroll" id="t-mass"></div>
+      </div>
+    </div>
+  </div>
+  <details class="concl" id="concl-chadwick"><summary>查兌克的結論</summary>
+    <p style="margin:0">未知射線是不帶電、質量和質子相近的微粒，稱為<b>中子</b>。原子核由質子和中子組成：質子的數目決定核電荷，稱為原子序；質子數加中子數稱為質量數。</p>
+    <div class="fig">
+      <figure><svg viewBox="0 0 200 170" role="img" aria-label="中央有很小的帶正電原子核，外面有電子"><circle cx="100" cy="85" r="76" fill="#eef3ef" stroke="#8aa39e" stroke-width="2" stroke-dasharray="5 5"/><circle cx="52" cy="45" r="7" fill="#286c64"/><path d="M48 45h8" stroke="#fff" stroke-width="2"/><circle cx="158" cy="72" r="7" fill="#286c64"/><path d="M154 72h8" stroke="#fff" stroke-width="2"/><circle cx="80" cy="143" r="7" fill="#286c64"/><path d="M76 143h8" stroke="#fff" stroke-width="2"/><circle cx="100" cy="85" r="8" fill="#c0392b"/><path d="M96 85h8M100 81v8" stroke="#fff" stroke-width="2"/></svg><br><b>拉塞福</b><br>帶正電的原子核</figure>
+      <figure><svg viewBox="0 0 200 170" role="img" aria-label="原子核由三個質子和四個中子組成，外面有三個電子"><circle cx="100" cy="85" r="76" fill="#eef3ef" stroke="#8aa39e" stroke-width="2" stroke-dasharray="5 5"/><circle cx="52" cy="45" r="7" fill="#286c64"/><path d="M48 45h8" stroke="#fff" stroke-width="2"/><circle cx="158" cy="72" r="7" fill="#286c64"/><path d="M154 72h8" stroke="#fff" stroke-width="2"/><circle cx="80" cy="143" r="7" fill="#286c64"/><path d="M76 143h8" stroke="#fff" stroke-width="2"/><circle cx="91" cy="76" r="8" fill="#7d8794" stroke="#fff"/><circle cx="109" cy="76" r="8" fill="#c0392b" stroke="#fff"/><circle cx="87" cy="90" r="8" fill="#c0392b" stroke="#fff"/><circle cx="113" cy="91" r="8" fill="#7d8794" stroke="#fff"/><circle cx="96" cy="99" r="8" fill="#7d8794" stroke="#fff"/><circle cx="107" cy="100" r="8" fill="#7d8794" stroke="#fff"/><circle cx="100" cy="86" r="8" fill="#c0392b" stroke="#fff"/></svg><br><b>查兌克之後</b><br>原子核＝質子（紅）＋中子（灰）</figure>
+    </div>
+    <p style="margin:12px 0 0"><b>質量謎題的答案：</b>氦有 2 個質子和 2 個中子，所以核電荷數是 2，質量數是 4。</p>
+    <p style="margin:12px 0 0"><b>α 粒子的身分：</b>1908 年已經知道，α 粒子是失去 2 個電子的氦原子。現在可以說得更清楚，它就是<b>氦的原子核</b>：2 個質子和 2 個中子。</p>
+    <p class="note">圖以鋰為例：3 個質子、4 個中子、3 個電子。原子核放大很多，虛線是電子活動的範圍，不是軌道。氫最常見的原子核只有 1 個質子，沒有中子。</p>
+    <details class="adv ask" id="q-chadwick"><summary>這個模型還有什麼問題？</summary><p>電子帶負電，為什麼不會被吸進原子核？這個問題在拉塞福提出原子核時就出現了，和中子是兩條不同的線索。</p><button class="btn goext" style="margin-bottom:12px" data-tab="bohr">進階：回到 1913 年，看波耳怎麼回答</button></details>
+  </details>
+</section>
+<!-- ================= 波耳 ================= -->
+<section id="bohr" data-adv="1" role="tabpanel" hidden>
+  <h2>1913，原子發出的光藏著什麼線索</h2>
+  <div class="ctx">
+    <div><b>已經知道</b><p>拉塞福的模型裡，電子在原子核外。1885 年巴耳末找到一個算式，能算出氫的譜線波長，但沒有人知道原因。</p></div>
+    <div><b>遇到的困難</b><p>依當時的理論，繞著原子核轉的電子會不斷放出光、失去能量，瞬間就掉進原子核。但是原子很穩定。</p></div>
+    <div><b>新的想法</b><p>1900 年普朗克、1905 年愛因斯坦：光的能量是一份一份的。波長越短，每一份的能量越大。</p></div>
+  </div>
+  <div class="bar" style="margin:16px 0 0"><span class="seg" data-seg="bexp"><button data-v="1">一　看光譜</button><button data-v="2">二　波耳的模型</button><button data-v="3">三　換原子檢驗</button></span></div>
+  <div class="pane" id="bexp1">
+    <div class="lab">
+      <div class="bar"><div class="grp">光源 <span class="seg" data-seg="lamp"><button data-v="0">白熾燈</button><button data-v="1">氫氣放電管</button><button data-v="2">氦氣放電管</button></span></div><button class="btn primary" id="l-rec">記錄</button></div>
+      <canvas id="c-spec" role="img" aria-label="光源的光經過狹縫和稜鏡後展開成光譜"></canvas>
+      <div class="side">
+      <div class="reads" id="r-spec" aria-live="polite"></div>
+      <p class="note">數字是波長，單位奈米（nm）。只選列較亮、眼睛容易看到的譜線，實際上還有更多，例如氫的 397 nm。</p>
+      <div class="scroll" id="t-spec"></div>
+      </div>
+    </div>
+  </div>
+  <div class="pane" id="bexp2" hidden>
+    <p style="margin:12px 0 0">波耳假設：電子只能在一系列固定的軌道上，在軌道上不放出光。這裡只畫出前六個。換到較低的軌道時，才放出一份光，能量等於兩個軌道的能量差。</p>
+    <p style="margin:8px 0 0">改變電子的起點和終點，找出哪些組合會產生你看到的譜線。</p>
+    <div class="lab">
+      <div class="bar"><div class="grp">起點 n＝ <span class="seg" data-seg="n1"><button data-v="2">2</button><button data-v="3">3</button><button data-v="4">4</button><button data-v="5">5</button><button data-v="6">6</button></span></div>
+      <div class="grp">終點 n＝ <span class="seg" data-seg="n2"><button data-v="1">1</button><button data-v="2">2</button><button data-v="3">3</button><button data-v="4">4</button><button data-v="5">5</button></span></div>
+      <button class="btn primary" id="j-go">換軌道</button></div>
+      <canvas id="c-jump" role="img" aria-label="氫原子的固定軌道、能階，以及算出與測量的光譜"></canvas>
+      <div class="side">
+      <div class="reads" id="r-jump" aria-live="polite"></div>
+      <p class="note">由內到外是 n＝1 到 6。軌道半徑依比例繪製，最內圈是 53 pm（1 pm＝10⁻¹² 公尺）；原子核放大很多。1 電子伏特（eV）是很小的能量單位。</p>
+      <div class="scroll" id="t-jump"></div>
+      </div>
+    </div>
+  </div>
+  <div class="pane" id="bexp3" hidden>
+    <p style="margin:12px 0 0">好的模型不能只解釋一種原子。用同一個模型去算別的原子，再和測量值比較。</p>
+    <div class="lab">
+      <div class="bar"><div class="grp">原子 <span class="seg" data-seg="atom"><button data-v="0">氫（1 個電子）</button><button data-v="1">氦離子 He⁺（1 個電子）</button><button data-v="2">氦（2 個電子）</button></span></div><button class="btn primary" id="z-rec">記錄</button></div>
+      <canvas id="c-test" role="img" aria-label="波耳模型算出的譜線與測量到的譜線上下對照"></canvas>
+      <div class="side">
+      <div class="reads" id="r-test" aria-live="polite"></div>
+      <p class="note">只比較本站選列的譜線，相差 0.5 nm 以內算相符。模型計算的範圍：氫是 3～6 → 2；He⁺ 和氦是起點到 12、終點 3 和 4。要看<b>整組</b>譜線能不能吻合，單獨一條相近可能只是巧合。氦有兩個電子，波耳的算式不能直接用，這裡先把兩個電子當成互不影響。</p>
+      <div class="scroll" id="t-test"></div>
+      </div>
+    </div>
+  </div>
+  <details class="concl" id="concl-bohr"><summary>波耳的結論</summary>
+    <p style="margin:0">電子只能在一系列固定的軌道上，每個軌道有固定的能量，稱為<b>能階</b>。電子換到較低的軌道時放出光，能量差是固定的，所以原子只發出特定波長的光。</p>
+    <div class="fig">
+      <figure><svg viewBox="0 0 200 170" role="img" aria-label="中央有很小的帶正電原子核，外面有電子"><circle cx="100" cy="85" r="76" fill="#eef3ef" stroke="#8aa39e" stroke-width="2" stroke-dasharray="5 5"/><circle cx="52" cy="45" r="7" fill="#286c64"/><path d="M48 45h8" stroke="#fff" stroke-width="2"/><circle cx="158" cy="72" r="7" fill="#286c64"/><path d="M154 72h8" stroke="#fff" stroke-width="2"/><circle cx="80" cy="143" r="7" fill="#286c64"/><path d="M76 143h8" stroke="#fff" stroke-width="2"/><circle cx="100" cy="85" r="8" fill="#c0392b"/><path d="M96 85h8M100 81v8" stroke="#fff" stroke-width="2"/></svg><br><b>拉塞福</b><br>沒有說明電子怎麼運動</figure>
+      <figure><svg viewBox="0 0 200 170" role="img" aria-label="電子在幾個固定的圓形軌道上"><circle cx="100" cy="85" r="24" fill="none" stroke="#8aa39e" stroke-width="2"/><circle cx="100" cy="85" r="48" fill="none" stroke="#8aa39e" stroke-width="2"/><circle cx="100" cy="85" r="76" fill="none" stroke="#8aa39e" stroke-width="2"/><circle cx="100" cy="85" r="9" fill="#c0392b"/><text x="100" y="90" font-size="14" fill="#fff" text-anchor="middle">＋</text><circle cx="134" cy="51" r="7" fill="#286c64"/><path d="M130 51h8" stroke="#fff" stroke-width="2"/></svg><br><b>波耳</b><br>電子在固定的軌道上</figure>
+    </div>
+    <p style="margin:12px 0 0"><b>被修正的地方：</b>電子不能在任意的位置，能量也不能是任意的數值。</p>
+    <p class="note">波耳圖以氫原子為例，只畫出三個軌道，間距沒有依照比例。</p>
+    <details class="adv ask" id="q-bohr"><summary>這個模型還有什麼問題？</summary><p>只有一個電子時算得很準，換成兩個以上的電子就不符合。波耳也沒有說明，為什麼電子只能在這些軌道上。下一站「軌域」從電子的本質找答案。</p></details>
+  </details>
+</section>
+
+<!-- ================= 軌域 ================= -->
+<section id="orbital" data-adv="1" role="tabpanel" hidden>
+  <h2>1924～1927，電子沒有固定的軌道</h2>
+  <div class="ctx">
+    <div><b>遇到的困難</b><p>波耳的模型只適用於一個電子的原子，也說不出為什麼只有固定的軌道。</p></div>
+    <div><b>大膽的想法</b><p>1924 年德布羅意：光是波，也有粒子的性質。那麼電子是粒子，會不會也有波的性質？</p></div>
+    <div><b>新的理論</b><p>1926 年薛丁格寫出電子波的方程式。玻恩提出：波越強的地方，找到電子的機會越大。</p></div>
+  </div>
+  <div class="bar" style="margin:16px 0 0"><span class="seg" data-seg="oexp"><button data-v="1">一　電子是波嗎</button><button data-v="2">二　尋找電子</button><button data-v="3">三　軌域的形狀</button></span></div>
+  <div class="pane" id="oexp1">
+    <p style="margin:12px 0 0">把電子一顆一顆射向狹縫，記下每一顆打在屏幕的位置。如果電子只是小球，打開兩條狹縫會看到什麼？</p>
+    <div class="lab">
+      <div class="bar"><div class="grp">狹縫 <span class="seg" data-seg="slit"><button data-v="1">開一條</button><button data-v="2">開兩條</button></span></div>
+      <button class="btn primary" data-shoot="1">再發射 1 顆</button><button class="btn primary" data-shoot="100">再 100 顆</button><button class="btn primary" data-shoot="2000">再 2,000 顆</button><button class="btn" id="w-clear">清除</button></div>
+      <canvas id="c-wave" role="img" aria-label="電子逐顆通過狹縫，在屏幕上累積成圖樣"></canvas>
+      <div class="side">
+      <div class="reads" id="r-wave" aria-live="polite"></div>
+      <p class="note">次數會累加，按「清除」重新開始。電腦模擬，條紋間距為示意。1989 年外村彰等人用電子逐顆累積，拍到同樣的條紋。</p>
+      <div class="scroll"><table><tr><th colspan="2">1927 年，戴維森與革末的實驗</th></tr><tr><td>德布羅意算出的電子波長</td><td>0.167 nm</td></tr><tr><td>電子射向鎳晶體，測得的波長</td><td>0.165 nm</td></tr></table></div>
+      </div>
+    </div>
+  </div>
+  <div class="pane" id="oexp2" hidden>
+    <p style="margin:12px 0 0">測量氫原子裡的電子在哪裡。每次測量得到一個位置，再換一個相同的氫原子，重新測量。</p>
+    <div class="lab">
+      <div class="bar"><button class="btn primary" data-find="1">再測 1 次</button><button class="btn primary" data-find="100">再測 100 次</button><button class="btn primary" data-find="2000">再測 2,000 次</button>
+      <label class="sw"><input type="checkbox" id="orbit-on">波耳的軌道</label><button class="btn" id="f-clear">清除</button></div>
+      <canvas id="c-find" role="img" aria-label="每次測量到的電子位置，以及離原子核距離的統計"></canvas>
+      <div class="side">
+      <div class="reads" id="r-find" aria-live="polite"></div>
+      <p class="note">次數會累加，按「清除」重新開始。依薛丁格的理論計算，再以亂數模擬測量。點圖是立體的位置壓成平面，統計圖用的是立體的距離。圖中的點不是許多電子，每一點都是一次測量。</p>
+      </div>
+    </div>
+  </div>
+  <div class="pane" id="oexp3" hidden>
+    <p style="margin:12px 0 0">能量較高時，電子出現的範圍會變大，形狀也會改變。左右拖曳圖形，從不同方向觀察。</p>
+    <div class="lab">
+      <div class="bar"><div class="grp">軌域 <span class="seg" data-seg="orb"><button data-v="1s">1s</button><button data-v="2s">2s</button><button data-v="2p">2p</button><button data-v="3s">3s</button><button data-v="3p">3p</button><button data-v="3d">3d</button></span></div>
+      <div class="grp" id="g-pd">方向 <span class="seg" data-seg="pd"><button data-v="x">x</button><button data-v="y">y</button><button data-v="z">z</button></span></div>
+      <div class="grp" id="g-dd">方向 <span class="seg" data-seg="dd"><button data-v="xy">xy</button><button data-v="xz">xz</button><button data-v="yz">yz</button><button data-v="x2">x²－y²</button><button data-v="z2">z²</button></span></div>
+      <div class="grp"><button class="btn" id="o-l" aria-label="向左轉">⟲</button><button class="btn" id="o-r" aria-label="向右轉">⟳</button><label class="sw"><input type="checkbox" id="same-on">固定比例</label></div></div>
+      <canvas id="c-orb" role="img" aria-label="軌域中電子出現位置的立體點圖"></canvas>
+      <div class="side">
+      <div class="reads" id="r-orb" aria-live="polite"></div>
+      <p class="note">氫原子的計算結果，點越密表示越常出現。勾選「固定比例」，可以比較不同軌域的大小。</p>
+      </div>
+    </div>
+  </div>
+  <details class="concl" id="concl-orbital"><summary>軌域的結論</summary>
+    <p style="margin:0">電子也有波的性質，沒有固定的路徑。<b>軌域</b>描述電子的狀態，由它可以算出在各處找到電子的機率。用點的疏密畫出機率，就像一團<b>電子雲</b>。</p>
+    <div class="fig">
+      <figure><svg viewBox="0 0 200 170" role="img" aria-label="電子在幾個固定的圓形軌道上"><circle cx="100" cy="85" r="24" fill="none" stroke="#8aa39e" stroke-width="2"/><circle cx="100" cy="85" r="48" fill="none" stroke="#8aa39e" stroke-width="2"/><circle cx="100" cy="85" r="76" fill="none" stroke="#8aa39e" stroke-width="2"/><circle cx="100" cy="85" r="9" fill="#c0392b"/><text x="100" y="90" font-size="14" fill="#fff" text-anchor="middle">＋</text><circle cx="134" cy="51" r="7" fill="#286c64"/><path d="M130 51h8" stroke="#fff" stroke-width="2"/></svg><br><b>波耳</b><br>固定的軌道</figure>
+      <figure><svg viewBox="0 0 200 170" role="img" aria-label="電子出現的位置以點表示，靠近原子核較密"><path d="M96 84h.1M103 79h.1M87 93h.1M78 67h.1M84 116h.1M93 91h.1M98 88h.1M113 81h.1M128 107h.1M98 86h.1M80 109h.1M103 81h.1M114 70h.1M93 90h.1M114 69h.1M95 89h.1M118 81h.1M86 82h.1M98 96h.1M120 68h.1M100 82h.1M82 73h.1M43 55h.1M91 79h.1M147 101h.1M68 78h.1M145 64h.1M101 62h.1M110 82h.1M88 88h.1M53 84h.1M95 78h.1M126 93h.1M108 84h.1M111 59h.1M104 93h.1M125 57h.1M90 64h.1M99 93h.1M91 88h.1M105 83h.1M114 94h.1M126 85h.1M97 77h.1M92 76h.1M83 73h.1M90 78h.1M83 55h.1M121 81h.1M84 98h.1M147 102h.1M112 82h.1M99 80h.1M97 76h.1M142 91h.1M111 93h.1M107 75h.1M92 96h.1M103 103h.1M99 94h.1M98 133h.1M82 54h.1M104 80h.1M98 90h.1M81 62h.1M89 82h.1M96 84h.1M91 78h.1M108 131h.1M73 90h.1M121 109h.1M109 105h.1M70 142h.1M110 81h.1M102 90h.1M106 103h.1M105 86h.1M102 111h.1M109 95h.1M96 79h.1M131 85h.1M121 53h.1M119 74h.1M113 58h.1M71 101h.1M104 84h.1M93 114h.1M101 84h.1M96 74h.1M107 68h.1M92 70h.1M93 60h.1M104 109h.1M114 53h.1M105 124h.1M86 87h.1M129 82h.1M142 96h.1M111 58h.1M110 75h.1M105 117h.1M117 51h.1M114 72h.1M90 86h.1M69 80h.1M81 70h.1M97 68h.1M96 108h.1M91 79h.1M84 64h.1M125 71h.1M86 81h.1M89 114h.1M101 106h.1M104 66h.1M116 113h.1M110 85h.1M110 72h.1M96 83h.1M83 84h.1M119 64h.1M82 64h.1M75 91h.1M90 92h.1M91 68h.1M89 107h.1M117 80h.1M82 76h.1M109 105h.1M86 83h.1M104 61h.1M80 94h.1M67 87h.1M119 84h.1M82 75h.1M81 107h.1M115 80h.1M115 63h.1M116 97h.1M132 84h.1M102 110h.1M98 92h.1M101 80h.1M111 63h.1M124 67h.1M83 95h.1M103 89h.1M103 88h.1M86 75h.1M120 98h.1M86 77h.1M81 69h.1M69 91h.1M113 102h.1M96 79h.1M107 82h.1M92 93h.1M88 81h.1M116 69h.1M69 92h.1M108 84h.1M103 99h.1M104 83h.1M99 100h.1M73 95h.1M117 56h.1M102 83h.1M46 71h.1M65 93h.1M92 74h.1M109 73h.1M113 47h.1M94 84h.1M93 88h.1M72 89h.1M109 72h.1M85 67h.1M115 92h.1M97 80h.1M96 43h.1M99 86h.1M120 57h.1M104 86h.1M115 81h.1M102 89h.1M99 83h.1M99 86h.1M83 71h.1M94 80h.1M121 77h.1M99 96h.1M107 96h.1M128 34h.1M104 60h.1M139 52h.1M94 91h.1M103 87h.1M121 88h.1M106 99h.1M111 115h.1M95 46h.1M94 82h.1M68 112h.1M101 105h.1M115 67h.1M67 71h.1M100 76h.1M120 65h.1M84 86h.1M100 77h.1M96 99h.1M112 82h.1M109 72h.1M100 97h.1M159 106h.1M104 81h.1M97 85h.1M102 78h.1M124 71h.1M82 106h.1M144 67h.1M87 74h.1M95 106h.1M108 131h.1M105 108h.1M96 79h.1M95 93h.1M93 82h.1M114 43h.1M64 94h.1M98 106h.1M85 81h.1M116 93h.1M100 105h.1M102 90h.1M57 105h.1M101 99h.1M85 81h.1M111 103h.1M96 94h.1M102 97h.1M101 101h.1M100 92h.1M103 80h.1M82 85h.1M118 85h.1M119 91h.1M99 91h.1M91 73h.1M77 83h.1M79 79h.1M96 84h.1M109 87h.1M95 69h.1M110 102h.1M87 135h.1M96 79h.1M135 97h.1M136 90h.1M101 89h.1M98 68h.1M132 91h.1M89 83h.1M113 88h.1M103 88h.1M110 88h.1M55 91h.1M98 62h.1M101 85h.1M89 122h.1M40 59h.1M98 97h.1M108 81h.1M110 106h.1M108 31h.1M80 92h.1M114 69h.1M96 84h.1M87 100h.1M99 44h.1M118 100h.1M111 55h.1M97 41h.1M114 94h.1M119 77h.1M103 103h.1M104 82h.1M89 49h.1M120 71h.1M86 68h.1M106 70h.1M115 61h.1M113 63h.1M99 93h.1M154 80h.1M95 94h.1M73 48h.1M91 85h.1M95 78h.1M108 37h.1M104 72h.1M92 75h.1M91 55h.1M85 81h.1M124 54h.1M74 112h.1M101 84h.1M104 92h.1M117 95h.1M98 69h.1M123 77h.1M85 85h.1M69 129h.1M102 82h.1M95 120h.1M119 69h.1M104 82h.1M111 85h.1M95 79h.1M74 60h.1M112 67h.1M80 95h.1M110 94h.1M93 86h.1M94 99h.1M66 72h.1M108 73h.1M98 109h.1M110 120h.1M123 126h.1M124 66h.1M151 99h.1M106 75h.1M106 94h.1M107 104h.1M145 119h.1M91 130h.1M89 82h.1M124 88h.1M89 95h.1M95 84h.1M73 82h.1M98 81h.1M112 49h.1M100 86h.1M56 71h.1M93 87h.1M105 120h.1M111 80h.1M98 87h.1M116 73h.1M113 87h.1M87 73h.1M120 66h.1M107 80h.1M94 73h.1M99 84h.1M75 68h.1M103 64h.1M104 80h.1M63 78h.1M97 98h.1M105 89h.1M98 84h.1M91 112h.1M131 66h.1M92 78h.1M111 84h.1M99 99h.1M115 65h.1M120 125h.1M78 57h.1M121 71h.1M101 117h.1M86 116h.1M86 85h.1M101 81h.1M114 77h.1M67 76h.1M71 54h.1M103 87h.1M95 70h.1M93 95h.1M86 88h.1M122 76h.1M115 91h.1M116 86h.1M103 50h.1M97 82h.1M113 87h.1M76 88h.1M105 87h.1M109 92h.1M91 99h.1M125 91h.1M165 100h.1M79 70h.1M100 119h.1M107 90h.1M101 102h.1M88 77h.1M62 66h.1M94 71h.1M105 133h.1M104 88h.1M95 76h.1M108 82h.1M73 77h.1M108 57h.1M79 71h.1M109 93h.1M84 46h.1M87 95h.1M105 51h.1M91 75h.1M86 72h.1M111 80h.1M119 52h.1M93 72h.1M112 78h.1" stroke="#286c64" stroke-width="3" stroke-linecap="round" opacity=".65"/><circle cx="100" cy="85" r="5" fill="#c0392b"/></svg><br><b>電子雲</b><br>點越密，越常出現</figure>
+    </div>
+    <div class="scroll"><table><tr><th>比較</th><th>軌道（波耳）</th><th>軌域</th></tr><tr><td>電子的位置</td><td>在固定的圓上</td><td>沒有固定路徑，各區域機率不同</td></tr><tr><td>形狀</td><td>圓形</td><td>球形、啞鈴形等</td></tr><tr><td>保留的想法</td><td colspan="2">電子受原子核束縛時，只能具有一系列特定的能量值</td></tr></table></div>
+    <p style="margin:12px 0 0"><b>被修正的地方：</b>電子在固定軌道上繞行。</p>
+    <p class="note">兩圖都以氫原子為例，原子核放大很多。電子雲的點不是許多電子，而是對許多同樣的原子各測一次，電子出現的位置。</p>
+    <details class="adv ask" id="q-orbital"><summary>這個模型還有什麼問題？</summary><p>兩個以上的電子會互相排斥，方程式沒有簡單的答案，只能用電腦求近似值。1925 年包立指出，每個軌域最多容納兩個電子。電子怎麼填入軌域，決定了元素的性質和週期表的排列。想回顧各種模型，可以到<a href="https://cwkuo99.github.io/test/atomic.html" style="color:var(--teal-dark)">原子模型的演進</a>。</p></details>
+  </details>
+</section>
+
+<!-- ================= 延伸：x-faraday ================= -->
+<section id="x-faraday" data-main="dalton" hidden>
+  <h2>1833 年，電也是一份一份的嗎</h2><span class="tag">資優延伸</span>
+  <div class="ctx two" style="margin-top:10px"><div><b>當時的問題</b><p>1800 年有人用電池把水分解成氫和氧。化學變化和電有關，但沒有人知道關係是什麼。</p></div><div><b>關鍵證據</b><p>法拉第讓相同的電量通過不同溶液，測量電極上產生的物質有多重。產生的質量和電量成正比。</p></div></div>
+  <div class="bar" style="margin-top:12px"><label class="sw"><input type="checkbox" data-ps="fara">粒子模擬</label><div class="grp ps-in" data-psin="fara" hidden><span class="seg"><button data-psstep="fara:0">通電前</button><button data-psstep="fara:1">通過 2 個電子</button><button data-psstep="fara:2">通過 4 個電子</button></span><button class="btn" data-psplay="fara">▶ 播放</button></div></div>
+  <canvas id="c-fara" role="img" aria-label="銀和銅的電解槽串聯，通過相同數目的電子" hidden></canvas><div class="ps-note" data-psnote="fara" hidden aria-live="polite"></div>
+  <h3>通過相同電量時</h3><div class="scroll"><table><tr><th>物質</th><th>產生的質量</th><th>原子量</th><th>原子量÷質量</th></tr><tr><td>氫</td><td>1.0 克</td><td>1.0</td><td>1</td></tr><tr><td>銀</td><td>107.9 克</td><td>107.9</td><td>1</td></tr><tr><td>氧</td><td>8.0 克</td><td>16.0</td><td>2</td></tr><tr><td>銅</td><td>31.8 克</td><td>63.5</td><td>2</td></tr></table></div><p class="note">以產生 1 克氫的電量為準，數值為現代值。法拉第當時還沒有一致的原子量。</p>
+  <details class="concl"><summary>這件事說明了什麼</summary><p style="margin:0">產生 1 個銅原子所需的電量，剛好是 1 個銀原子的 2 倍，沒有 1.3 倍或 1.7 倍。電似乎也有最小的一份。1891 年史東尼把這一份電量命名為 electron，後來成為電子的名稱。</p></details>
+  <button class="btn back" data-tab="dalton">回到主軸：道耳頓</button>
+</section>
+
+<!-- ================= 延伸：x-radio ================= -->
+<section id="x-radio" data-main="ray" hidden>
+  <h2>1896 年，看不見的射線</h2><span class="tag">資優延伸</span>
+  <div class="ctx two" style="margin-top:10px"><div><b>當時的問題</b><p>1895 年倫琴操作陰極射線管時，發現遠處的螢光屏也會發光，稱這種未知射線為 X 射線。</p></div><div><b>關鍵證據</b><p>1896 年貝克勒把鈾鹽放在包著黑紙的底片上。連日陰天，沒有照到陽光，底片卻清楚感光。</p></div></div>
+  <h3>1899 年起，拉塞福把射線分類</h3><div class="scroll"><table><tr><th>射線</th><th>電性</th><th>穿透力</th></tr><tr><td>α</td><td>正電</td><td>一張紙就能擋住</td></tr><tr><td>β</td><td>負電</td><td>要用幾毫米的鋁板</td></tr><tr><td>γ</td><td>不帶電</td><td>要用厚鉛板</td></tr></table></div><p class="note">γ 射線在 1900 年由維拉德發現。1898 年居禮夫婦從鈾礦中找到釙和鐳。</p>
+  <details class="concl"><summary>這件事說明了什麼</summary><p style="margin:0">鈾不需要外來的能量，就會自己放出射線，表示原子內部還有結構，也會改變。β 射線就是電子；α 粒子後來成為拉塞福探測原子內部的工具。</p></details>
+  <button class="btn back" data-tab="ray">回到主軸：陰極射線</button>
+</section>
+
+<!-- ================= 延伸：x-saturn ================= -->
+<section id="x-saturn" data-main="thomson" hidden>
+  <h2>1904 年，另一種原子模型</h2><span class="tag">資優延伸</span>
+  <div class="ctx two" style="margin-top:10px"><div><b>當時的問題</b><p>電子已經發現，但正電在哪裡還不知道。湯姆森認為正電均勻散開。</p></div><div><b>關鍵證據</b><p>日本的長岡半太郎以土星為比喻：中央是很重的正電球，許多電子排成環，繞著它轉。</p></div></div>
+  <h3>同一年的兩種模型</h3><div class="scroll"><table><tr><th>比較</th><th>湯姆森</th><th>長岡</th></tr><tr><td>正電的位置</td><td>均勻散開</td><td>集中在中央</td></tr><tr><td>電子的位置</td><td>嵌在正電中</td><td>在外圍成環</td></tr><tr><td>當時的困難</td><td>沒有實驗檢驗</td><td>環不穩定，光譜也不符</td></tr></table></div><div class="concl" style="padding:0;background:none;margin:0"><div class="fig"><figure><svg viewBox="0 0 200 170" role="img" aria-label="中央是帶正電的大球，電子排成一圈環"><ellipse cx="100" cy="85" rx="85" ry="28" fill="none" stroke="#8aa39e" stroke-width="2"/><circle cx="100" cy="85" r="34" fill="#c0392b"/><text x="100" y="94" font-size="26" fill="#fff" text-anchor="middle">＋</text><circle cx="184" cy="89" r="7" fill="#286c64"/><path d="M180 89h8" stroke="#fff" stroke-width="2"/><circle cx="161" cy="105" r="7" fill="#286c64"/><path d="M157 105h8" stroke="#fff" stroke-width="2"/><circle cx="114" cy="113" r="7" fill="#286c64"/><path d="M110 113h8" stroke="#fff" stroke-width="2"/><circle cx="62" cy="110" r="7" fill="#286c64"/><path d="M58 110h8" stroke="#fff" stroke-width="2"/><circle cx="25" cy="98" r="7" fill="#286c64"/><path d="M21 98h8" stroke="#fff" stroke-width="2"/><circle cx="16" cy="81" r="7" fill="#286c64"/><path d="M12 81h8" stroke="#fff" stroke-width="2"/><circle cx="39" cy="65" r="7" fill="#286c64"/><path d="M35 65h8" stroke="#fff" stroke-width="2"/><circle cx="175" cy="72" r="7" fill="#286c64"/><path d="M171 72h8" stroke="#fff" stroke-width="2"/></svg><br>長岡的土星模型（示意）</figure></div></div>
+  <details class="concl"><summary>這件事說明了什麼</summary><p style="margin:0">長岡的模型比較接近後來的原子核，但是當時沒有證據支持，他在 1908 年放棄了。1911 年拉塞福有了金箔實驗的數據，論文中也提到長岡的模型。科學模型要靠證據決定，只是「猜對」還不夠。</p></details>
+  <button class="btn back" data-tab="thomson">回到主軸：湯姆森</button>
+</section>
+
+<!-- ================= 延伸：x-brown ================= -->
+<section id="x-brown" data-main="thomson" hidden>
+  <h2>1908 年，原子真的存在嗎</h2><span class="tag">資優延伸</span>
+  <div class="ctx two" style="margin-top:10px"><div><b>當時的問題</b><p>道耳頓之後一百年，仍有科學家認為原子只是方便計算的想法，因為沒有人看過。</p></div><div><b>關鍵證據</b><p>1905 年愛因斯坦計算：水中的小顆粒會被水分子撞得不停晃動。1908 年起佩蘭用顯微鏡實際去數。</p></div></div>
+  <div class="bar" style="margin-top:12px"><label class="sw"><input type="checkbox" data-ps="brown">粒子模擬</label><div class="grp ps-in" data-psin="brown" hidden><span class="seg" id="br-w"><button data-water="1">畫出水分子</button><button data-water="0">顯微鏡看到的</button></span><button class="btn" data-psplay="brown">▶ 播放</button></div></div>
+  <canvas id="c-brown" role="img" aria-label="樹脂顆粒被水分子從四面八方撞擊而晃動" hidden></canvas><div class="ps-note" data-psnote="brown" hidden aria-live="polite"></div>
+  <h3>佩蘭數不同高度的樹脂顆粒</h3><div class="scroll"><table><tr><th>高度</th><th>顆粒數</th><th>理論預測</th></tr><tr><td>5 微米</td><td>100</td><td>100</td></tr><tr><td>35 微米</td><td>47</td><td>48</td></tr><tr><td>65 微米</td><td>22.6</td><td>23</td></tr><tr><td>95 微米</td><td>12</td><td>11.1</td></tr></table></div><p class="note">顆粒數以最低處為 100。顆粒半徑 0.212 微米，共數了約 13,000 顆。</p>
+  <details class="concl"><summary>這件事說明了什麼</summary><p style="margin:0">每升高 30 微米，顆粒約剩一半，和「被分子不停碰撞」的預測相符。佩蘭由此算出 1 莫耳的粒子數約 7×10²³（現代值 6.02×10²³）。多種方法得到相近的數目，連原本反對的奧士華也接受了原子。</p></details>
+  <button class="btn back" data-tab="thomson">回到主軸：湯姆森</button>
+</section>
+
+<!-- ================= 延伸：x-millikan ================= -->
+<section id="x-millikan" data-main="thomson" hidden>
+  <h2>1909 年，一個電子有多少電</h2><span class="tag">資優延伸</span>
+  <div class="ctx two" style="margin-top:10px"><div><b>當時的問題</b><p>湯姆森 1897 年只量到電子的質量與電量的比，還需要單獨量出其中一個。</p></div><div><b>關鍵證據</b><p>密立坎讓帶電的小油滴懸浮在電場中，由重力和電力算出油滴的電量。1913 年他發表 58 顆油滴的結果。</p></div></div>
+  <h3>結果</h3><div class="scroll"><table><tr><th>項目</th><th>數值</th></tr><tr><td>每顆油滴的電量</td><td>都是同一個最小電量的整數倍</td></tr><tr><td>密立坎的最小電量</td><td>1.592×10⁻¹⁹ 庫侖</td></tr><tr><td>現代值</td><td>1.602×10⁻¹⁹ 庫侖</td></tr></table></div>
+  <details class="concl"><summary>這件事說明了什麼</summary><p style="margin:0">最小的電量就是一個電子的電量。質量與電量的比，乘上電量，就能算出質量：</p><div class="scroll"><table><tr><th>比值（10⁻⁸ g/C）</th><th>電子質量（公斤）</th></tr><tr><td>1897 年：1.1～1.5</td><td>約 1.8～2.4×10⁻³⁰</td></tr><tr><td>現代：0.569</td><td>約 9.11×10⁻³¹</td></tr></table></div><p style="margin:8px 0 0">兩個結果都比氫離子小非常多。依現代值，電子的質量是質子的 1/1836。</p></details>
+  <button class="btn back" data-tab="thomson">回到主軸：湯姆森</button>
+</section>
+
+<!-- ================= 延伸：x-alpha ================= -->
+<section id="x-alpha" data-main="rutherford" hidden>
+  <h2>1908 年，α 粒子到底是什麼</h2><span class="tag">資優延伸</span>
+  <div class="ctx two" style="margin-top:10px"><div><b>當時的問題</b><p>含有鐳的礦物裡常常找得到氦。α 粒子帶 2 份正電，質量約是氫的 4 倍，和氦很像，但還沒有直接的證據。</p></div><div><b>關鍵證據</b><p>拉塞福和羅伊茲把會放出 α 粒子的氣體，封在極薄的玻璃管裡。管壁不到 0.01 毫米，α 粒子穿得過去。他們再檢查外管有沒有氦。</p></div></div>
+  <div class="fig" style="margin-top:12px"><svg viewBox="0 0 330 170" style="width:100%;max-width:430px" role="img" aria-label="薄玻璃內管放在外管中，α 粒子穿過內管管壁進入外管"><rect x="60" y="34" width="210" height="104" rx="26" fill="#eef3ef" stroke="#8aa39e" stroke-width="5"/><rect x="110" y="70" width="110" height="32" rx="14" fill="#f6d5c6" stroke="#b0522a" stroke-width="1.5"/><text x="165" y="92" text-anchor="middle" font-size="17" fill="#172726">內管</text><g stroke="#b0522a" stroke-width="2.5"><path d="M135 66V50M165 66V48M195 66V50M135 106V122M165 106V124M195 106V122"/></g><g fill="#b0522a"><path d="M130 51l5-9 5 9zM160 49l5-9 5 9zM190 51l5-9 5 9zM130 121l5 9 5-9zM160 123l5 9 5-9zM190 121l5 9 5-9z"/></g><text x="165" y="24" text-anchor="middle" font-size="17" fill="#172726">外管（原本抽真空）</text><text x="165" y="160" text-anchor="middle" font-size="17" fill="#b0522a">α 粒子穿過薄管壁</text></svg></div>
+  <h3>外管的氣體，通電後發出什麼光</h3><div class="scroll"><table><tr><th>內管裝的氣體</th><th>經過</th><th>外管的光譜</th></tr><tr><td>會放出 α 粒子（氡）</td><td>1 天</td><td>看不到氦</td></tr><tr><td>會放出 α 粒子（氡）</td><td>2 天</td><td>隱約有氦的黃線</td></tr><tr><td>會放出 α 粒子（氡）</td><td>4 天</td><td>氦的黃線、綠線明亮</td></tr><tr><td>會放出 α 粒子（氡）</td><td>6 天</td><td>氦的主要譜線都出現</td></tr><tr><td>氦（約 10 倍的量）</td><td>8 天</td><td>看不到氦</td></tr></table></div><p class="note">每種元素發出的光譜都不同，可以用來辨認元素。圖為示意，沒有依照比例。</p>
+  <details class="concl"><summary>這件事說明了什麼</summary><p style="margin:0">直接裝氦氣，氦漏不出來，所以外管的氦不是漏出來的，而是 α 粒子變成的。α 粒子就是<b>失去 2 個電子的氦原子</b>，停下來得到電子後，就成為氦原子。</p></details>
+  <button class="btn back" data-tab="rutherford">回到主軸：拉塞福</button>
+</section>
+
+<!-- ================= 延伸：x-moseley ================= -->
+<section id="x-moseley" data-main="rutherford" hidden>
+  <h2>1913 年，元素的編號</h2><span class="tag">資優延伸</span>
+  <div class="ctx two" style="margin-top:10px"><div><b>當時的問題</b><p>週期表原本大致依原子量排列，但是鈷和鎳依性質排列時，原子量的順序是反的。</p></div><div><b>關鍵證據</b><p>1913 年起，莫斯利用電子撞擊不同元素，測量放出的 X 射線。元素每往後一個，頻率的平方根就增加固定的量。</p></div></div>
+  <h3>鈷和鎳誰在前面</h3><div class="scroll"><table><tr><th>元素</th><th>原子量</th><th>由 X 射線得到的編號</th></tr><tr><td>鐵</td><td>55.8</td><td>26</td></tr><tr><td>鈷</td><td>58.9</td><td>27</td></tr><tr><td>鎳</td><td>58.7</td><td>28</td></tr><tr><td>銅</td><td>63.5</td><td>29</td></tr></table></div><p class="note">原子量為現代值。</p>
+  <details class="concl"><summary>這件事說明了什麼</summary><p style="margin:0">這個編號等於原子核的正電量，稱為原子序。原子序才是排列元素的依據。他也指出 43、61、75 號是空缺，這些元素後來都找到了。</p></details>
+  <button class="btn back" data-tab="rutherford">回到主軸：拉塞福</button>
+</section>
+
+<!-- ================= 延伸：x-isotope ================= -->
+<section id="x-isotope" data-main="rutherford" hidden>
+  <h2>1913 年，同一種元素，不同質量</h2><span class="tag">資優延伸</span>
+  <div class="ctx two" style="margin-top:10px"><div><b>當時的問題</b><p>原子說第 2 點認為相同元素的原子，質量都相同。</p></div><div><b>關鍵證據</b><p>湯姆森讓帶正電的氖通過電場和磁場，底片上出現兩條痕跡。1919 年阿斯頓用質譜儀確認。</p></div></div>
+  <h3>氖的兩種原子</h3><div class="scroll"><table><tr><th>氖原子</th><th>質量</th><th>約占</th></tr><tr><td>較輕</td><td>20</td><td>90%</td></tr><tr><td>較重</td><td>22</td><td>9%</td></tr><tr><td>平均</td><td>20.2</td><td></td></tr></table></div><p class="note">比例為現代值，另有約 0.3% 的質量 21。</p>
+  <details class="concl"><summary>這件事說明了什麼</summary><p style="margin:0">同一種元素可以有不同質量的原子。1913 年索迪把它們命名為同位素。原子說第 2 點需要修正。1932 年發現中子後，才知道原因：氖都有 10 個質子，中子可以是 10 個或 12 個。</p></details>
+  <button class="btn back" data-tab="rutherford">回到主軸：拉塞福</button>
+</section>
+
+<!-- ================= 延伸：x-blackett ================= -->
+<section id="x-blackett" data-main="chadwick" hidden>
+  <h2>1925 年，撞完之後，α 粒子去哪了</h2><span class="tag">資優延伸</span>
+  <div class="ctx two" style="margin-top:10px"><div><b>當時的問題</b><p>1919 年的實驗只數得到飛出來的質子，看不到 α 粒子撞完之後怎麼了。拉塞福認為氮原子核被撞碎了。</p></div><div><b>關鍵證據</b><p>布拉凱特用雲室拍照。帶電粒子飛過會留下一條霧狀的徑跡。他拍了約 2 萬 3 千張照片、40 多萬條徑跡，只有 8 條是撞出質子的分叉。</p></div></div>
+  <h3>這 8 條分叉，撞完只有兩條徑跡</h3><div class="scroll"><table><tr><th>粒子</th><th>核電荷數</th><th>質量數</th></tr><tr><td>撞前：α 粒子</td><td>2</td><td>4</td></tr><tr><td>撞前：氮原子核</td><td>7</td><td>14</td></tr><tr><td>撞後：質子</td><td>1</td><td>1</td></tr><tr><td>撞後：另一條</td><td>？</td><td>？</td></tr></table></div><p class="note">如果氮只是被撞碎，α 粒子會繼續飛，應該有三條徑跡。</p>
+  <details class="concl"><summary>這件事說明了什麼</summary><p style="margin:0">α 粒子沒有再出現，表示它被氮原子核吸收了。撞擊前後，核電荷數和質量數的總和都不變，所以另一條是 2＋7－1＝<b>8</b>、4＋14－1＝<b>17</b>。核電荷數 8 是<b>氧</b>：氮變成了氧-17。</p></details>
+  <button class="btn back" data-tab="chadwick">回到主軸：查兌克</button>
+</section>
+
+<!-- ================= 延伸：x-quark ================= -->
+<section id="x-quark" data-main="chadwick" hidden>
+  <h2>1968 年，質子還能再分嗎</h2><span class="tag">資優延伸</span>
+  <div class="ctx two" style="margin-top:10px"><div><b>當時的問題</b><p>質子和中子曾被當成最小的粒子。1964 年蓋爾曼和茲威格分別提出：它們由更小的夸克組成，但沒有證據。</p></div><div><b>關鍵證據</b><p>美國史丹佛的直線加速器用高能量電子撞質子。被大角度散射的電子，比「質子內部均勻」的預測多很多。</p></div></div>
+  <h3>和金箔實驗比一比</h3><div class="scroll"><table><tr><th>比較</th><th>1909 年</th><th>1968 年</th></tr><tr><td>用什麼撞</td><td>α 粒子</td><td>高能量電子</td></tr><tr><td>撞什麼</td><td>金屬箔的原子</td><td>質子</td></tr><tr><td>意外的結果</td><td>少數大角度折回</td><td>大角度的比預期多</td></tr></table></div>
+  <details class="concl"><summary>這件事說明了什麼</summary><p style="margin:0">質子裡也有很小的硬點，後來確認就是夸克。u 夸克帶 +2/3，d 夸克帶 −1/3。電子目前仍看不出內部結構。</p><div class="fig"><figure><svg viewBox="0 0 200 170" role="img" aria-label="質子有兩個 u 夸克和一個 d 夸克"><circle cx="100" cy="85" r="68" fill="#f6ebe4" stroke="#8aa39e" stroke-width="2"/><circle cx="72" cy="64" r="21" fill="#b0522a"/><text x="72" y="71" font-size="20" fill="#fff" text-anchor="middle">u</text><circle cx="128" cy="64" r="21" fill="#b0522a"/><text x="128" y="71" font-size="20" fill="#fff" text-anchor="middle">u</text><circle cx="100" cy="114" r="21" fill="#286c64"/><text x="100" y="121" font-size="20" fill="#fff" text-anchor="middle">d</text></svg><br><b>質子</b><br>2/3＋2/3－1/3＝1</figure><figure><svg viewBox="0 0 200 170" role="img" aria-label="中子有一個 u 夸克和兩個 d 夸克"><circle cx="100" cy="85" r="68" fill="#f6ebe4" stroke="#8aa39e" stroke-width="2"/><circle cx="72" cy="64" r="21" fill="#b0522a"/><text x="72" y="71" font-size="20" fill="#fff" text-anchor="middle">u</text><circle cx="128" cy="64" r="21" fill="#286c64"/><text x="128" y="71" font-size="20" fill="#fff" text-anchor="middle">d</text><circle cx="100" cy="114" r="21" fill="#286c64"/><text x="100" y="121" font-size="20" fill="#fff" text-anchor="middle">d</text></svg><br><b>中子</b><br>2/3－1/3－1/3＝0</figure></div></details>
+  <button class="btn back" data-tab="chadwick">回到主軸：查兌克</button>
+</section>
+
+<details class="adv" id="evo"><summary>原子模型的變化</summary><div class="evo" id="evo-in"></div></details>
+<footer>
+  <button class="btn" id="reset">重新開始（清除紀錄、收起結論）</button>
+  <p>史料：<a href="https://web.lemoyne.edu/GIUNTA/classicalcs/daltonmult.html">道耳頓的一氧化氮實驗</a>、<a href="https://nature.com/articles/020250a0.pdf">克魯克斯 1879 年演講</a>（<a href="https://en.wikisource.org/wiki/Popular_Science_Monthly/Volume_16/December_1879/On_Radiant_Matter_II">轉載</a>）、<a href="https://web.lemoyne.edu/GIUNTA/thomson1897.html">湯姆森 1897 年論文</a>、<a href="https://www.nssp.uni-saarland.de/lehre/Vorlesung/Kernphysik_SS19/History/Papers/Geiger_Marsden.pdf">蓋革與馬斯登 1913 年論文</a>、<a href="https://web.lemoyne.edu/GIUNTA/RUTHERFORD.HTML">拉塞福 1919 年論文</a>、<a href="https://web.lemoyne.edu/GIUNTA/ruth1920.html">拉塞福 1920 年演講</a>、<a href="https://www.gutenberg.org/files/69551/69551-h/69551-h.htm">1924 年演講</a>、<a href="https://chemteam.info/Chem-History/Chadwick-1932/Chadwick-neutron.html">查兌克 1932 年論文</a>、<a href="https://gutenberg.org/files/72787/72787-h/72787-h.htm">波耳 1913 年論文</a>、<a href="https://physics.nist.gov/PhysRefData/Handbook/Tables/heliumtable2_a.htm">氦的譜線（NIST）</a>、<a href="https://www.nature.com/articles/119558a0.pdf">戴維森與革末 1927 年論文</a>（<a href="https://scixplorer.org/abs/1927Natur.119..558D/abstract">書目</a>、<a href="https://www.nobelprize.org/uploads/2018/06/davisson-lecture.pdf">戴維森演講</a>）。延伸：<a href="https://web.lemoyne.edu/GIUNTA/royds.html">拉塞福與羅伊茲的論文</a>、<a href="https://nobelprize.org/uploads/2018/06/blackett-lecture.pdf">布拉凱特的諾貝爾演講</a>、<a href="https://web.lemoyne.edu/GIUNTA/perrin.html">佩蘭的論文</a>、<a href="https://www.aps.org/apsnews/2006/08/robert-millikan-oil-drop-results">密立坎的油滴</a>、<a href="https://www.aps.org/apsnews/2008/02/becquerel-discovers-radioactivity">貝克勒的發現</a>、<a href="https://web.lemoyne.edu/GIUNTA/Moseley-article.html">莫斯利的論文</a>、<a href="https://www.nature.com/articles/135686a0">同位素</a>（<a href="https://www.nobelprize.org/uploads/2018/06/aston-lecture.pdf">阿斯頓演講</a>）、<a href="https://en.wikipedia.org/wiki/Hantaro_Nagaoka">長岡半太郎</a>、<a href="https://physics.aps.org/articles/v7/81">夸克</a>。人名依課本用字，湯姆森也譯為湯木生。</p>
+</footer>
+</main>
+
+<script>
+(function(){
+'use strict';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const KEY='atomhist-state';
+const C={ink:'#172726',mut:'#56625f',line:'#cfd6cc',teal:'#286c64',org:'#b0522a',glass:'#8aa39e',ray:'#2fa84f'};
+const fresh=()=>({vac:'0',obs:'0',mag:'0',recR:[],exp:'1',b1:0,rec1:[],hv:'0',pol:'1',v2:0,rec2:[],gas:'0',met:'0',done3:[],rexp:'1',gmod:'T',gT:[0,0,0,0],gR:[0,0,0,0],pr:0,view:'0',aim:100,recA:[],deg:15,nd:false,recN:[],cexp:'0',hgas:'0',recH:[],be:'0',shield:'0',recB:[],mass:4,mshow:false,recM:[],ghost:null,bexp:'1',lamp:'0',recL:[],n1:'3',n2:'1',jumped:false,jumps:[],atom:'0',recZ:[],oexp:'1',slit:'1',ring:false,orb:'1s',pd:'z',dd:'xy',same:false,fbMini:false,seen:[],ext:true,guess:15,locked:false,shots:{T:[],R:[]},first:null,review:false,pending:0,pin:null});
+let S=fresh();
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&typeof o==='object')S=Object.assign(S,o);}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+
+let stage=false,minPx=0; // minPx：畫布縮小時的字級下限（畫布座標）
+const calm=window.matchMedia('(prefers-reduced-motion: reduce)');
+
+/* ---------- 畫布 ---------- */
+function ctx(id,ratioH){ // 以 CSS 像素為座標，字級不隨螢幕縮小
+  const c=$(id),W=c.clientWidth; if(!W)return null;
+  let s=1;const d=Math.min(3,window.devicePixelRatio||1);
+  const aimS=stage&&id==='#c-aim';
+  if(stage&&!aimS){const av=Math.max(260,innerHeight-c.getBoundingClientRect().top-window.scrollY-30);s=.7;for(let t=1.9;t>=.7;t-=.05)if(W/t>=600&&ratioH(W/t)*t<=av){s=t;break;}} // 投影：整張圖等比放大到填滿畫面
+  const w=W/s,H=aimS?Math.max(345,Math.min(570,innerHeight-333)):ratioH(w);
+  c.style.height=H*s+'px';
+  if(c.width!==Math.round(W*d)||c.height!==Math.round(H*s*d)){c.width=Math.round(W*d);c.height=Math.round(H*s*d);}
+  minPx=s<1?16/s:0;const g=c.getContext('2d');g.setTransform(d*s,0,0,d*s,0,0);g.clearRect(0,0,w,H);g.lineJoin='round';
+  return {g,W:w,H,nar:w<600};
+}
+function txt(g,s,x,y,o){o=o||{};g.font=(o.b?'700 ':'')+Math.max(minPx,o.s||16)+'px system-ui,-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif';g.fillStyle=o.c||(g.canvas.id==='c-aim'?'#e6f1f7':C.ink);g.textAlign=o.a||'left';g.textBaseline=o.v||'middle';g.fillText(s,x,y);}
+function arrowHead(g,x,y,ang,c,sz){sz=sz||8;g.save();g.translate(x,y);g.rotate(ang);g.beginPath();g.moveTo(sz,0);g.lineTo(-sz*.8,-sz*.65);g.lineTo(-sz*.8,sz*.65);g.closePath();g.fillStyle=c;g.fill();g.restore();}
+function line(g,p,c,w,dash){g.beginPath();p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.strokeStyle=c;g.lineWidth=w||2;g.setLineDash(dash||[]);g.stroke();g.setLineDash([]);}
+function rr(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath();}
+function badge(g,x,y,s,c){g.beginPath();g.arc(x,y,12,0,7);g.fillStyle=c;g.fill();txt(g,s,x,y+1,{a:'center',c:'#fff',b:1,s:18});}
+
+/* ---------- 道耳頓：直接呈現數據 ---------- */
+function drawDalton(){
+  drawPD();drawGL('gl');drawGL('av');
+  const k=ctx('#c-dalton',()=>340); if(!k)return; const {g,W,nar}=k;
+  const lx=nar?68:90, u=(W-lx-(nar?14:60))/172, bh=36;
+  const seg=(x,y,n,fill,label,c)=>{g.fillStyle=fill;g.fillRect(lx+x*u,y,n*u,bh);g.strokeStyle='#fff';g.lineWidth=2;g.strokeRect(lx+x*u,y,n*u,bh);txt(g,label,lx+(x+n/2)*u,y+bh/2+1,{a:'center',c:c||C.ink});};
+  const O='#f1c86a',R='#d5ddd6',N=C.org;
+  [['細管',36,20],['寬瓶',72,184]].forEach(q=>{const y=q[2];
+    txt(g,q[0]+'：加入一氧化氮 '+q[1]+' 份',12,y,{b:1,s:17});
+    txt(g,'混合前',12,y+36);seg(0,y+18,80,R,'其他 80');seg(80,y+18,20,O,nar?'氧':'氧 20');seg(100,y+18,q[1],N,nar&&q[1]<50?'36':'一氧化氮 '+q[1],'#fff');
+    txt(g,'混合後',12,y+86);seg(0,y+68,80,R,'剩下約 80');
+    g.setLineDash([5,4]);g.strokeStyle='#8b9692';g.lineWidth=1.5;g.strokeRect(lx+80*u+1,y+69,(20+q[1])*u-2,bh-2);g.setLineDash([]);
+    txt(g,nar?'溶進水裡':'反應後溶進水裡',lx+(80+(20+q[1])/2)*u,y+87,{a:'center',c:C.mut});});
+}
+
+/* ---------- 馬蹄形磁鐵：兩極一前一後，放在管子下方 ---------- */
+const POLE={N:'#c0392b',S:'#2c5f9e'},STEEL='#8b9692';
+function magSide(g,x,top,len,front,w){ // 從前方看：只看得到前面那一極
+  w=w||38;g.fillStyle=STEEL;g.fillRect(x-w/2,top,w,len);g.fillStyle=POLE[front];g.fillRect(x-w/2,top,w,26);g.strokeStyle=C.ink;g.lineWidth=1.5;g.strokeRect(x-w/2,top,w,len);txt(g,front,x,top+14,{a:'center',c:'#fff',b:1,s:18});}
+function magEnd(g,x,top,len,front,a,hw){ // 從右端看：U 形，左邊是前方
+  hw=hw||34;a=a||20;const q=front==='N'?'S':'N',tip=Math.min(24,len*.5),b=top+len-hw;
+  g.beginPath();g.moveTo(x-hw,top);g.lineTo(x-hw,b);g.arc(x,b,hw,Math.PI,0,true);g.lineTo(x+hw,top);g.strokeStyle=STEEL;g.lineWidth=a;g.stroke();
+  [[-hw,front],[hw,q]].forEach(e=>{g.fillStyle=POLE[e[1]];g.fillRect(x+e[0]-a/2,top,a,tip);txt(g,e[1],x+e[0],top+tip/2+1,{a:'center',c:'#fff',b:1,s:16});});}
+
+/* ---------- 克魯克斯管 ---------- */
+const VAC=['1 大氣壓','約 1/100 大氣壓','約 1/10,000 大氣壓','約 1/1,000,000 大氣壓'];
+function rayObs(){
+  const v=+S.vac;
+  if(v===0)return '沒有電流通過，管內不發光';
+  if(v===1)return '管內氣體發出粉紫色光';
+  if(v===2)return '氣體的光變弱，陰極前方出現暗區';
+  let s='右端管壁發綠光';
+  if(S.obs==='1')s+='，中間有十字形影子';
+  if(S.mag!=='0')s+='，整體向'+(S.mag==='N'?'下':'上')+'偏';
+  return s;
+}
+function drawRay(){
+  rayRead();psNote();if(ray3)drawRay3();
+  const k=ctx('#c-ray',W=>W<600?560:330); if(!k)return; const {g,W,nar}=k;
+  const tw=nar?W-24:W*.66, x0=12, y0=nar?46:62, h=nar?150:170, cy=y0+h/2, x1=x0+tw, v=+S.vac;
+  rr(g,x0,y0,tw,h,36);g.fillStyle='#fbfcfa';g.fill();
+  g.save();rr(g,x0,y0,tw,h,36);g.clip();
+  const catx=x0+40, anx=x0+tw*.3;
+  if(v===1){const q=g.createLinearGradient(catx,0,x1,0);q.addColorStop(0,'rgba(190,90,190,.65)');q.addColorStop(1,'rgba(230,140,180,.45)');g.fillStyle=q;g.fillRect(catx+6,y0,tw,h);}
+  if(v===2){const q=g.createLinearGradient(catx,0,x1,0);q.addColorStop(0,'rgba(190,150,210,0)');q.addColorStop(.35,'rgba(190,150,210,0)');q.addColorStop(.5,'rgba(190,150,210,.35)');q.addColorStop(1,'rgba(190,150,210,.12)');g.fillStyle=q;g.fillRect(catx,y0,tw,h);}
+  const ox=x0+tw*.52, mx=x0+tw*.64, dir=S.mag==='N'?1:S.mag==='S'?-1:0; // N 極在前：磁場由前往後（穿入畫面），向右的電子往下偏
+  const half=h*.27, bar=h*.09, mw=34,k0=dir*h*.17/(x1-mx),bend=x=>x<mx-mw?0:x<mx+mw?k0*(x-mx+mw)*(x-mx+mw)/(4*mw):k0*(x-mx); // 只在磁鐵上方彎曲，離開後走直線
+  if(v===3){
+    for(let i=-6;i<=6;i++){const dy=i/6*half,stop=S.obs==='1'&&Math.abs(dy)<bar;const p=[];const e=stop?ox:x1;for(let x=catx+6;x<=e;x+=4)p.push([x,cy+dy+bend(x)]);line(g,p,'rgba(47,168,79,.65)',2);}
+    // 管壁螢光
+    const s=dir*h*.17;g.fillStyle=C.ray;
+    if(S.obs==='1'){g.fillRect(x1-9,cy-half+s,9,half-bar);g.fillRect(x1-9,cy+bar+s,9,half-bar);}else g.fillRect(x1-9,cy-half+s,9,2*half);
+  }
+  if(PS.ray.on)gasRay(g,{x0,y0,tw,h,cy,x1,catx,ox,half,bar,bend,v,nar});
+  g.restore();
+  rr(g,x0,y0,tw,h,36);g.strokeStyle=C.glass;g.lineWidth=3;g.stroke();
+  // 電極
+  line(g,[[catx,cy-h*.3],[catx,cy+h*.3]],C.ink,7);line(g,[[x0,cy],[catx,cy]],C.ink,3);
+  line(g,[[anx-20,y0+h-16],[anx+20,y0+h-16]],C.ink,6);line(g,[[anx,y0+h-16],[anx,y0+h+14]],C.ink,3);
+  badge(g,catx,y0-16,'−',C.teal);txt(g,'陰極',catx+18,y0-15);
+  badge(g,anx,y0+h+24,'+',C.org);txt(g,'陽極',anx+18,y0+h+25);
+  if(S.obs==='1'){line(g,[[ox,cy-bar*2.4],[ox,cy+bar*2.4]],'#7a8582',4);line(g,[[ox,cy-bar],[ox,cy+bar]],C.ink,9);txt(g,'金屬十字',ox,y0-15,{a:'center'});}
+  if(dir){magSide(g,mx,y0+h+10,nar?62:66,S.mag);txt(g,'馬蹄形磁鐵',mx+28,y0+h+(nar?46:52),{});}
+  // 右端管壁正面
+  const R=nar?62:Math.min(64,W*.08), ix=nar?W/2:x1+(W-x1)/2+4, iy=nar?376:cy+2;
+  txt(g,'從右端看管壁',ix,iy-R-20,{a:'center'});
+  g.save();g.beginPath();g.arc(ix,iy,R,0,7);g.fillStyle='#fbfcfa';g.fill();g.clip();
+  if(v===1){g.fillStyle='rgba(230,140,180,.4)';g.fillRect(ix-R,iy-R,2*R,2*R);}
+  if(v===2){g.fillStyle='rgba(190,150,210,.15)';g.fillRect(ix-R,iy-R,2*R,2*R);}
+  if(v===3){const f=2*R/h,s=dir*h*.17*f,a=half*f,b=bar*f;g.fillStyle='#7fd596';g.beginPath();g.arc(ix,iy+s,a,0,7);g.fill();
+    if(S.obs==='1'){g.fillStyle='#24352f';g.fillRect(ix-b*2.4,iy+s-b,b*4.8,b*2);g.fillRect(ix-b,iy+s-b*2.4,b*2,b*4.8);}}
+  g.restore();g.beginPath();g.arc(ix,iy,R,0,7);g.strokeStyle=C.glass;g.lineWidth=3;g.stroke();
+  if(dir){magEnd(g,ix,iy+R+10,nar?86:76,S.mag);txt(g,'前方',ix-R-6,iy+R+6,{a:'center',c:C.mut});txt(g,'後方',ix+R+6,iy+R+6,{a:'center',c:C.mut});}
+}
+
+/* ---------- 克魯克斯管 3D：x 向右、y 向上、z 向前（面向觀看者） ---------- */
+let ray3=false,cam=[-.6,.32],camId=0;
+const CAMS=[[-.6,.32],[0,0],[-Math.PI/2,0],[0,Math.PI/2]];
+function drawRay3(){
+  const k=ctx('#c-ray3',W=>W<600?380:480); if(!k)return; const {g,W,H,nar}=k;
+  const [A,B]=cam,ca=Math.cos(A),sa=Math.sin(A),cb=Math.cos(B),sb=Math.sin(B),D=15,U=Math.min(W/6.6,H/4.7),v=+S.vac,L=2.6,XM=.73,XC=.1;
+  const rot=p=>{const x=p[0]*ca+p[2]*sa,z=-p[0]*sa+p[2]*ca,y=p[1]+.75;return [x,y*cb-z*sb,y*sb+z*cb];};
+  const P=p=>{const q=rot(p),f=D/(D-q[2]);return [W/2+q[0]*U*f,H/2-q[1]*U*f,q[2]];};
+  const path=(ps,cl)=>{g.beginPath();ps.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));if(cl)g.closePath();};
+  let list=[];const flush=()=>{list.sort((a,b)=>a.z-b.z).forEach(e=>e.f());list=[];};
+  const avg=q=>q.reduce((a,b)=>a+b[2],0)/q.length;
+  const poly=(ps,c,st)=>{const q=ps.map(P);list.push({z:avg(q),f(){path(q,1);g.fillStyle=c;g.fill();g.strokeStyle=st||c;g.lineWidth=1;g.stroke();}});};
+  const seg3=(a,b,c,w)=>{const q=[P(a),P(b)];list.push({z:avg(q),f(){line(g,q,c,w);}});};
+  const poly3=(ps,c,w)=>{for(let i=1;i<ps.length;i++)seg3(ps[i-1],ps[i],c,w);};
+  const halo=(s,p,o)=>{const q=P(p);g.lineWidth=5;g.strokeStyle='rgba(255,255,255,.9)';g.font=(o.b?'700 ':'')+Math.max(minPx,16)+'px system-ui,-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif';g.textAlign=o.a||'center';g.textBaseline='middle';const x=Math.max(36,Math.min(W-(o.a==='left'?90:36),q[0]+(o.dx||0))),y=q[1]+(o.dy||0);g.strokeText(s,x,y);txt(g,s,x,y,{a:o.a||'center',c:o.c,b:o.b});};
+  const circ=(x,R,n)=>Array.from({length:n+1},(_,i)=>[x,R*Math.cos(i/n*2*Math.PI),R*Math.sin(i/n*2*Math.PI)]);
+  const shade=(c,n)=>{const q=[n[0]*ca+n[2]*sa,0,-n[0]*sa+n[2]*ca],y=n[1]*cb-q[2]*sb,z=n[1]*sb+q[2]*cb,l=Math.max(0,q[0]*.25+y*.55+z*.75),f=.55+.5*l;return 'rgb('+c.map(e=>Math.min(255,Math.round(e*f))).join(',')+')';};
+  const RGB={N:[205,66,50],S:[52,108,176],m:[150,160,157]};
+  const dir=S.mag==='N'?1:S.mag==='S'?-1:0;
+  // 磁鐵：兩極並排（一前一後），整個在玻璃管下方
+  const T=-1.15,HW=.55,a=.2,w=.27,yb=T-.75;
+  function magnet(){
+    const face=(ps,n,c)=>poly(ps,shade(c,n));
+    [[1,S.mag],[-1,S.mag==='N'?'S':'N']].forEach(([sg,po])=>{
+      const z0=sg*HW-a,z1=sg*HW+a;
+      [[T,T-.42,RGB[po]],[T-.42,yb,RGB.m]].forEach(([t,b,c])=>{
+        face([[XM-w,t,z1],[XM+w,t,z1],[XM+w,b,z1],[XM-w,b,z1]],[0,0,1],c);face([[XM-w,t,z0],[XM+w,t,z0],[XM+w,b,z0],[XM-w,b,z0]],[0,0,-1],c);
+        face([[XM+w,t,z0],[XM+w,t,z1],[XM+w,b,z1],[XM+w,b,z0]],[1,0,0],c);face([[XM-w,t,z0],[XM-w,t,z1],[XM-w,b,z1],[XM-w,b,z0]],[-1,0,0],c);
+        if(t===T)face([[XM-w,t,z0],[XM+w,t,z0],[XM+w,t,z1],[XM-w,t,z1]],[0,1,0],c);});
+      // 字寫在最朝向觀看者的那一面
+      const F=[[[0,0,1],[XM,T-.21,z1]],[[0,0,-1],[XM,T-.21,z0]],[[1,0,0],[XM+w,T-.21,sg*HW]],[[-1,0,0],[XM-w,T-.21,sg*HW]],[[0,1,0],[XM,T,sg*HW]]].map(([n,p])=>{const z=-n[0]*sa+n[2]*ca;return [n[1]*sb+z*cb,p];}).sort((x,y)=>y[0]-x[0])[0],q=P(F[1]);
+      list.push({z:q[2]+.02,f(){txt(g,po,q[0],q[1]+1,{a:'center',c:'#fff',b:1,s:18});}});});
+    for(let i=0;i<10;i++){const t0=i/10*Math.PI,t1=(i+1)/10*Math.PI,q=(R,t,x)=>[x,yb-R*Math.sin(t),R*Math.cos(t)],o=HW+a,n=HW-a,tm=(t0+t1)/2,nn=[0,-Math.sin(tm),Math.cos(tm)];
+      face([q(o,t0,XM-w),q(o,t0,XM+w),q(o,t1,XM+w),q(o,t1,XM-w)],nn,RGB.m);face([q(n,t0,XM-w),q(n,t0,XM+w),q(n,t1,XM+w),q(n,t1,XM-w)],nn.map(e=>-e),RGB.m);
+      [1,-1].forEach(e=>face([q(n,t0,XM+e*w),q(o,t0,XM+e*w),q(o,t1,XM+e*w),q(n,t1,XM+e*w)],[e,0,0],RGB.m));}
+    flush();
+  }
+  const above=D*sb-.75>-1.07; // 觀看者在管子與磁鐵的分界面之上：磁鐵先畫
+  if(dir&&above)magnet();
+  // 玻璃管輪廓
+  const th=Math.atan2(-sb,ca*cb),sil=[th,th+Math.PI].map(t=>[-L,L].map(x=>P([x,Math.cos(t),Math.sin(t)])));
+  const hull=()=>{[-L,L].forEach(x=>{path(circ(x,1,40).map(P),1);g.fill();});path([sil[0][0],sil[0][1],sil[1][1],sil[1][0]],1);g.fill();};
+  g.fillStyle=['#f1f6f4','#edcfe2','#ece4f1','#f1f6f4'][v];g.globalAlpha=.8;hull();g.globalAlpha=1;
+  // 管內
+  const plate=(x,R)=>poly(circ(x,R,28),'#33413f');plate(-2.2,.6);seg3([-L,0,0],[-2.2,0,0],C.ink,3);
+  poly([[-1.3,-.8,-.25],[-.8,-.8,-.25],[-.8,-.8,.25],[-1.3,-.8,.25]],'#33413f');seg3([-1.05,-.8,0],[-1.05,-1.3,0],C.ink,3);
+  const b=.18,half=.54,mw=.4,sh=-dir*.34,k0=sh/(L-XM),bend=x=>x<XM-mw?0:x<XM+mw?k0*(x-XM+mw)*(x-XM+mw)/(4*mw):k0*(x-XM);
+  const inX=(y,z)=>S.obs==='1'&&((Math.abs(y)<b&&Math.abs(z)<b*2.4)||(Math.abs(z)<b&&Math.abs(y)<b*2.4)),cross=(x,dy)=>[[-b,2.4*b],[b,2.4*b],[b,b],[2.4*b,b],[2.4*b,-b],[b,-b],[b,-2.4*b],[-b,-2.4*b],[-b,-b],[-2.4*b,-b],[-2.4*b,b],[-b,b]].map(q=>[x,q[1]+dy,q[0]]);
+  if(S.obs==='1')poly(cross(XC,0),'#4b5956',C.ink);
+  if(v===3){
+    for(let i=-2;i<=2;i++)for(let j=-2;j<=2;j++){const y=i*.25,z=j*.25;if(y*y+z*z>.3)continue;const e=inX(y,z)?XC:L,p=[];for(let x=-2.15;x<e;x+=.25)p.push([x,y+bend(x),z]);p.push([e,y+bend(e),z]);poly3(p,'rgba(47,168,79,.6)',1.8);}
+    const q=circ(L,half,36).map(e=>P([e[0],e[1]+sh,e[2]])),c=cross(L,sh).map(P);list.push({z:avg(q)+.03,f(){path(q,1);g.fillStyle='rgba(90,205,120,.85)';g.fill();if(S.obs==='1'){path(c,1);g.fillStyle='#24352f';g.fill();}}});
+  }
+  if(dir)[.62,1.15,1.65].forEach((h,i)=>{const w0=HW+i*.1,p=[];for(let t=0;t<=20;t++){const f=t/20*Math.PI;p.push([XM,T+h*Math.sin(f),dir*w0*Math.cos(f)]);}
+    for(let t=0;t<20;t+=2)seg3(p[t],p[t+1],'#6a4fb0',2.2);
+    const o=P(p[10]),e=P(p[11]),n=Math.hypot(e[0]-o[0],e[1]-o[1]);if(n>4)list.push({z:o[2]+.05,f(){const ux=(e[0]-o[0])/n,uy=(e[1]-o[1])/n;path([[o[0]+ux*9,o[1]+uy*9],[o[0]-ux*5-uy*6,o[1]-uy*5+ux*6],[o[0]-ux*5+uy*6,o[1]-uy*5-ux*6]],1);g.fillStyle='#6a4fb0';g.fill();}});});
+  flush();
+  [-L,L].forEach(x=>{path(circ(x,1,40).map(P),1);g.strokeStyle=C.glass;g.lineWidth=2.5;g.stroke();});if(Math.hypot(ca*cb,sb)>.3)sil.forEach(q=>line(g,q,C.glass,2.5));
+  if(dir&&!above)magnet();
+  const end=Math.abs(ca*cb)+Math.abs(sb)<.3; // 正對右端時，只留必要的標示
+  const up=sb>.8,E=x=>up?[x,0,-1]:[x,1,0]; // 從上方看時，標示放在管子外側
+  if(!end){halo('陰極（−）',E(-2.2),{dy:-16,c:C.teal});halo('陽極（＋）',up?[-1.05,0,1]:[-1.05,-1.3,0],{dy:14,c:C.org});if(S.obs==='1')halo('金屬十字',E(XC),{dy:-16,dx:up?-30:0});}
+  halo('右端管壁',E(L),{dy:-16,c:C.mut});
+  if(dir){const f=P([XM,T-.4,1.15]),h=P([XM,T-.4,-1.15]);if(Math.hypot(f[0]-h[0],f[1]-h[1])>70){halo('前方',[XM,T-.4,1.2],{c:C.mut});halo('後方',[XM,T-.4,-1.2],{c:C.mut});}
+    halo('馬蹄形磁鐵',up?[XM,0,1]:[XM,yb-HW-a,0],{dy:up?40:16,b:1});}
+  $$('[data-cam]').forEach((e,i)=>e.setAttribute('aria-pressed',String(Math.abs(cam[0]-CAMS[i][0])+Math.abs(cam[1]-CAMS[i][1])<.02)));
+}
+function camTo(i){cancelAnimationFrame(camId);const f=cam.slice(),t=CAMS[i];while(f[0]-t[0]>Math.PI)f[0]-=2*Math.PI;while(t[0]-f[0]>Math.PI)f[0]+=2*Math.PI;if(calm.matches){cam=t.slice();drawRay3();return;}
+  const t0=performance.now();(function go(n){const u=Math.max(0,Math.min(1,(n-t0)/600)),e=1-Math.pow(1-u,3);cam=[f[0]+(t[0]-f[0])*e,f[1]+(t[1]-f[1])*e];drawRay3();if(u<1)camId=requestAnimationFrame(go);})(t0);}
+function setRay3(on){ray3=on;if(on)psSet('ray',false);$('#ray3-on').checked=on;$('#c-ray').hidden=on;$('#c-ray3').hidden=!on;$('#ray3-cam').hidden=!on;$('#ray3-note').hidden=!on;drawRay();}
+function rayRead(){const v=+S.vac;$('#r-ray').innerHTML='<span>氣壓 <b>'+VAC[v]+'</b></span><span>觀察：<b>'+rayObs()+'</b></span>';}
+
+/* ---------- 實驗一：收集電荷 ---------- */
+const SLIT=50; // 集電筒狹縫在射線入口正對面往下 50 度
+function e1(){const d=2*Math.atan(.8*S.b1/100)*180/Math.PI;return {d,q:Math.round(100*Math.exp(-Math.pow((d-SLIT)/4,2)))};}
+function drawE1(){
+  const k=ctx('#c-e1',W=>W<600?600:460); if(!k)return; const {g,W,nar}=k;
+  const R=nar?104:120, cx=nar?W*.52:W*.42, cy=nar?146:168, r=e1(), rad=Math.PI/180;
+  const near=S.b1/100;
+  // 玻璃瓶與左側管頸
+  const nx=Math.max(8,cx-R-(nar?70:170));
+  g.fillStyle='#fbfcfa';g.strokeStyle=C.glass;g.lineWidth=3;
+  g.beginPath();g.moveTo(cx-R*.98,cy-24);g.lineTo(nx,cy-24);g.lineTo(nx,cy+24);g.lineTo(cx-R*.98,cy+24);g.stroke();
+  g.beginPath();g.arc(cx,cy,R,Math.PI-.2,Math.PI+.2,true);g.fill();g.stroke();
+  // 磁鐵：越靠近，瓶內磁場越強
+  const mt=cy+R+10+(1-near)*(nar?50:62);magSide(g,cx-(nar?20:0),mt,60,'N');txt(g,'馬蹄形磁鐵',cx-(nar?48:28),mt+38,{a:'right'});
+  const tx=nar?84:W*.82,ty=nar?470:62;txt(g,'從右端看',tx,ty-42,{a:'center',b:1});
+  g.beginPath();g.arc(tx,ty,26,0,7);g.fillStyle='#fbfcfa';g.fill();g.strokeStyle=C.glass;g.lineWidth=2.5;g.stroke();
+  magEnd(g,tx,ty+32+(1-near)*20,46,'N',16,20);txt(g,'前方',tx-34,ty+18,{a:'right',c:C.mut});txt(g,'後方',tx+34,ty+18,{c:C.mut});
+  const ex=cx-R; line(g,[[nx+14,cy-15],[nx+14,cy+15]],C.ink,7);
+  line(g,[[ex-6,cy-22],[ex-6,cy-4]],C.ink,8);line(g,[[ex-6,cy+4],[ex-6,cy+22]],C.ink,8);
+  badge(g,nx+14,cy-42,'−',C.teal);txt(g,'陰極',nx+31,cy-41);
+  badge(g,ex-6,cy+44,'+',C.org);
+  // 射線：均勻磁場中的圓弧，與瓶壁正交
+  const kr=.8*S.b1/100/R,p=[[nx+18,cy],[ex,cy]],arc=kr?r.d*rad/kr:2*R;
+  for(let i=1;i<=60;i++){const s=arc*i/60;p.push(kr?[ex+Math.sin(kr*s)/kr,cy+(1-Math.cos(kr*s))/kr]:[ex+s,cy]);}
+  line(g,p,C.ray,3);
+  const q=p[p.length-1];if(r.q<50){g.beginPath();g.arc(q[0],q[1],8,0,7);g.fillStyle='#7fd596';g.fill();}
+  // 集電筒
+  g.save();g.translate(cx,cy);g.rotate(SLIT*rad);
+  g.fillStyle='#eef1ec';g.strokeStyle=C.ink;g.lineWidth=3;
+  g.fillRect(R-2,-19,44,38);g.beginPath();g.moveTo(R,-6);g.lineTo(R,-20);g.lineTo(R+44,-20);g.lineTo(R+44,20);g.lineTo(R,20);g.lineTo(R,6);g.stroke();
+  g.strokeStyle=C.teal;g.beginPath();g.moveTo(R+9,-5);g.lineTo(R+9,-12);g.lineTo(R+36,-12);g.lineTo(R+36,12);g.lineTo(R+9,12);g.lineTo(R+9,5);g.stroke();g.restore();
+  const bx=cx+(R+36)*Math.cos(SLIT*rad),by=cy+(R+36)*Math.sin(SLIT*rad);
+  // 靜電計
+  const mx=nar?W*.7:W*.82,my=nar?510:310,mr=nar?62:78;
+  line(g,nar?[[bx,by],[bx,my-Math.sqrt(Math.max(0,mr*mr-(bx-mx)*(bx-mx)))]]:[[bx,by],[bx,my+20],[mx-mr,my+20]],C.teal,2);
+  if(nar)txt(g,'集電筒',bx-10,by+40,{a:'right'});else txt(g,'集電筒',bx-34,by+20,{a:'right'});
+  g.beginPath();g.arc(mx,my,mr,Math.PI,0);g.closePath();g.fillStyle='#fff';g.fill();g.strokeStyle=C.ink;g.lineWidth=2;g.stroke();
+  const a=-Math.PI/2-r.q/100*1.2;line(g,[[mx,my],[mx+Math.cos(a)*mr*.8,my+Math.sin(a)*mr*.8]],C.org,3);
+  txt(g,'0',mx,my-mr-12,{a:'center'});txt(g,'負電',mx-mr+4,my-mr*.75-8,{a:'right',c:C.teal});
+  txt(g,'靜電計',mx,my+20,{a:'center'});
+  $('#r-e1').innerHTML='<span>磁場 <b>'+S.b1+'</b></span><span>射線偏轉 <b>'+r.d.toFixed(0)+'°</b></span><span>靜電計 <b>'+(r.q?'負電 '+r.q:'0')+'</b></span><span style="font-size:16px">（磁場與靜電計為相對值）</span>';
+  $('#b1').value=S.b1;$('#b1-dec').disabled=S.b1<=0;$('#b1-inc').disabled=S.b1>=100;
+}
+
+/* ---------- 實驗二：電場偏轉 ---------- */
+const P={L:50,d:15,D:110,th:8/110,V:225}; // mm；225 V 時 8/110 弧度
+function e2(q){q=q||S;return q.hv==='1'?+q.pol*P.D*P.th*q.v2/P.V:0;}
+const mm=y=>y?(y>0?'上 ':'下 ')+Math.abs(y).toFixed(1)+' mm':'0.0 mm',cond=q=>'真空 '+'AB'[+q.hv]+'、上方接'+(q.pol==='1'?'正':'負')+'極、'+q.v2+' V'; // 向上為正（偏向正極板）
+function drawE2(){
+  const k=ctx('#c-e2',W=>(W<600?250:300)+(PS.e2.on?236:0)); if(!k)return; const {g,W,nar}=k,H=nar?250:300;
+  const sc=(W-(nar?58:110))/190, x0=12, cy=H/2, X=mm=>x0+mm*sc, pm=80, y=e2(), hh=Math.max(20*sc,44);
+  g.beginPath();g.moveTo(X(0),cy-10*sc);g.lineTo(X(96),cy-13*sc);g.lineTo(X(pm+P.D),cy-hh);g.lineTo(X(pm+P.D),cy+hh);g.lineTo(X(96),cy+13*sc);g.lineTo(X(0),cy+10*sc);g.closePath();
+  g.fillStyle='#fbfcfa';g.fill();g.strokeStyle=C.glass;g.lineWidth=3;g.stroke();if(S.hv==='0'){g.save();g.clip();g.fillStyle='rgba(138,74,120,.35)';for(let i=0;i<90;i++){g.beginPath();g.arc(X((i*61.8)%191),cy+((i*37)%100/50-1)*hh,1.8,0,7);g.fill();}g.restore();}
+  // 陰極與兩道狹縫
+  line(g,[[X(5),cy-5*sc],[X(5),cy+5*sc]],C.ink,6);
+  [28,42].forEach(m=>{line(g,[[X(m),cy-8*sc],[X(m),cy-3]],C.ink,6);line(g,[[X(m),cy+3],[X(m),cy+8*sc]],C.ink,6);});
+  badge(g,X(5)+4,cy-10*sc-20,'−',C.teal);txt(g,'陰極',X(5)+20,cy-10*sc-19);
+  // 平板
+  const on=S.v2>0, up=+S.pol>0, a=X(pm-P.L/2), b=X(pm+P.L/2);
+  [[-1,up],[1,!up]].forEach(q=>{const yy=cy+q[0]*P.d/2*sc;line(g,[[a,yy],[b,yy]],on?(q[1]?C.org:C.teal):'#7a8582',5);
+    const yb=cy+q[0]*(13*sc+(nar?24:26));line(g,[[X(pm),yy],[X(pm),yb]],C.ink,2);if(on)badge(g,X(pm),yb,q[1]?'+':'−',q[1]?C.org:C.teal);});
+  // 射線：板間拋物線，出板後直線
+  const beam=y=>{const p=[[X(5)+4,cy],[a,cy]];for(let m=0;m<=P.L;m+=2)p.push([a+m*sc,cy-y/P.D*m*m/(2*P.L)*sc]);p.push([X(pm+P.D),cy-y*sc]);return p;};
+  line(g,beam(y),C.ray,3);
+  if(S.ghost){const q=e2(S.ghost);line(g,beam(q),C.org,2.5,[8,6]);g.beginPath();g.arc(X(pm+P.D),cy-q*sc,9,0,7);g.strokeStyle=C.org;g.lineWidth=2.5;g.stroke();}
+  g.beginPath();g.arc(X(pm+P.D),cy-y*sc,6,0,7);g.fillStyle=C.ray;g.fill();
+  // 刻度
+  const sx=X(pm+P.D);for(let m=-10;m<=10;m+=2){const yy=cy-m*sc;line(g,[[sx+7,yy],[sx+(m%10?13:19),yy]],C.ink,m%10?1:2);}
+  txt(g,'10',sx+22,cy-10*sc,{});txt(g,'0',sx+22,cy);txt(g,'10',sx+22,cy+10*sc);
+  txt(g,'mm',sx+(nar?6:22),cy+hh+16);
+  $('#r-e2').innerHTML='<span>這次（綠色）：'+cond(S)+' <b>'+mm(y)+'</b></span>'+(S.ghost?'<span>對照（橘色虛線）：'+cond(S.ghost)+' <b>'+mm(e2(S.ghost))+'</b></span>':'');
+  psNote();if(PS.e2.on)gasE2(g,{W,H,nar,X,cy,sc,a,b,y});
+  $('#e2-keep').textContent=S.ghost?'清除對照軌跡':'保留這條軌跡';
+  $('#v2').value=S.v2;$('#v2-dec').disabled=S.v2<=0;$('#v2-inc').disabled=S.v2>=225;
+}
+
+/* ---------- 實驗三：換材料（湯姆森 1897 第二表） ---------- */
+const MAT=[['空氣、鋁',[1.3,1.1,1.2]],['氫氣、鋁',[1.5]],['二氧化碳、鋁',[1.5]],['空氣、鉑',[1.3,1.1]]];
+const matNo=()=>S.met==='0'?+S.gas:S.gas==='0'?3:-1;   // -1：湯姆森沒有測的組合
+function drawE3(){
+  const k=ctx('#c-e3',W=>W<600?550:520); if(!k)return; const {g,W,nar}=k;
+  const bx=16,bw=W-32,any=S.done3.length>0,no=matNo();
+  // 管子：標出氣體與陰極金屬
+  const tw=Math.min(bw,560),gc=['#dfe6ea','#f3dede','#e6e0f0'][+S.gas],mc=S.met==='0'?'#9aa6ad':'#6d675c',gn=['空氣','氫氣','二氧化碳'][+S.gas],mn=S.met==='0'?'鋁':'鉑';
+  rr(g,bx,34,tw,64,28);g.fillStyle=gc;g.fill();g.save();g.clip();for(let i=0;i<26;i++){g.beginPath();g.arc(bx+60+(i*i*53+i*17)%(tw-80),40+(i*i*7+i*31)%52,2.5,0,7);g.fillStyle='rgba(23,39,38,.28)';g.fill();}g.restore();
+  rr(g,bx,34,tw,64,28);g.strokeStyle=C.glass;g.lineWidth=3;g.stroke();line(g,[[bx+40,66],[bx+tw-6,66]],C.ray,3);g.fillStyle=mc;g.fillRect(bx+26,42,14,48);g.strokeStyle=C.ink;g.lineWidth=1.5;g.strokeRect(bx+26,42,14,48);
+  txt(g,'陰極：'+mn,bx+8,18,{b:1});txt(g,'殘留的氣體：'+gn,bx+tw-10,18,{a:'right',b:1});
+  g.translate(0,120);
+  txt(g,'帶相同電量時的質量',bx,20,{b:1});
+  txt(g,'氫離子  1000',bx,50);g.fillStyle='#9db8b2';g.fillRect(bx,64,bw,22);
+  txt(g,'射線微粒'+(any?'  約 1（圖上只剩一條細線）':'  尚未測量'),bx,108);
+  if(any){g.fillStyle=C.org;g.fillRect(bx,122,Math.max(1,bw*1.3/1000),22);}
+  line(g,[[bx,166],[bx+bw,166]],C.line,1);
+  txt(g,'把 0～3 放大來看',bx,188,{b:1});
+  const ox=nar?122:150,gw=W-ox-24,X=v=>ox+gw*v/3,y0=212,rh=nar?42:36;
+  for(let v=0;v<=3;v+=.5){line(g,[[X(v),y0],[X(v),y0+rh*4]],v%1?'#eef1ea':'#d9dfd6',1);if(v%1===0)txt(g,v,X(v),y0+rh*4+14,{a:'center',c:C.mut});}
+  MAT.forEach((m,i)=>{const y=y0+rh*(i+.5);txt(g,m[0],ox-10,y,{a:'right',b:no===i});
+    if(S.done3.includes(i))m[1].forEach(v=>{g.beginPath();g.arc(X(v),y,7,0,7);g.fillStyle=C.org;g.fill();});else txt(g,'—',X(0)+12,y,{c:C.mut});});
+  const d=S.done3.includes(no);$('#e3-run').disabled=no<0;
+  $('#r-e3').innerHTML=no<0?'<span>湯姆森 1897 年的數據表沒有這一組</span>':'<span>'+MAT[no][0]+'：<b>'+(d?MAT[no][1].map(v=>v.toFixed(1)).join('、'):'尚未測量')+'</b></span>'+(d?'<span>湯姆森測了 <b>'+MAT[no][1].length+'</b> 次</span>':'');
+}
+
+/* ---------- 拉塞福一：1909 計數 ---------- */
+const D2R=Math.PI/180;
+
+function deflect(m){
+  if(m==='R'){const t=2*Math.atan(Math.sqrt(1/8000/Math.random()))/D2R;if(t>5)return t;}
+  return .8*Math.sqrt(-2*Math.log(1-Math.random()));
+}
+let job=null;
+const fmt23=n=>n.toLocaleString('en-US',{maximumFractionDigits:1});
+const screen23=(()=>{
+const view=$('#c-gold'),g=view.getContext('2d'),rad=D2R,angleText=a=>fmt23(a)+'°';
+let s,running,now;
+let W,H,cx,cy,R,scale,Xs;
+const tau=Math.PI*2,mint='#7df9da',amber='#ffcf71',coral='#ff986c',light='#deebf4',muted='#9db8ca';
+function line(x,y,a,b,c,w=1,d=[]){g.beginPath();g.setLineDash(d);g.moveTo(x,y);g.lineTo(a,b);g.lineWidth=w;g.strokeStyle=c;g.stroke();g.setLineDash([])}
+function arc(x,y,r,a,b,c,w=1){g.beginPath();g.arc(x,y,r,a,b);g.lineWidth=w;g.strokeStyle=c;g.stroke()}
+function dot(x,y,r,c){g.beginPath();g.arc(x,y,r,0,tau);g.fillStyle=c;g.fill()}
+function glow(x,y,r,c){const f=g.createRadialGradient(x,y,0,x,y,r);f.addColorStop(0,c);f.addColorStop(1,c.slice(0,7)+'00');dot(x,y,r,f)}
+function label(x,y,t,c=light,a='center',z=16,b=500){g.font=b+' '+z+'px system-ui,"PingFang TC",sans-serif';g.textAlign=a;g.textBaseline='middle';g.fillStyle=c;g.fillText(t,x,y)}
+function rect(x,y,w,h,c,r=0){g.fillStyle=c;g.beginPath();g.roundRect(x,y,w,h,r);g.fill()}
+function arrow(x,y,a,c,z=9){g.save();g.translate(x,y);g.rotate(a);g.beginPath();g.moveTo(z,0);g.lineTo(-z*.7,-z*.63);g.lineTo(-z*.4,0);g.lineTo(-z*.7,z*.63);g.fillStyle=c;g.fill();g.restore()}
+function paint(){
+ const box=view.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);
+ W=box.width;H=box.height;if(!W||!H)return;
+ if(view.width!==Math.round(W*d)||view.height!==Math.round(H*d)){view.width=Math.round(W*d);view.height=Math.round(H*d)}
+ g.setTransform(d,0,0,d,0,0);
+ rect(0,0,W,H,'#07141f');glow(W*.54,H*.48,W*.68,'#123e50b0');
+ for(let i=0;i<W;i+=27)for(let j=0;j<H;j+=27)dot(i,j,.75,'#82bbc321');
+ chamber();
+}
+function source(x,y,k){
+ g.save();g.translate(x,y);g.scale(k,k);
+ const metal=g.createLinearGradient(0,-22,0,22);
+ ['#25394a','#a8bfce','#466277','#243948','#0b1a28'].forEach((v,i)=>metal.addColorStop(i/4,v));
+ rect(-48,-24,44,48,metal,6);rect(-10,-14,19,28,metal,3);rect(6,-10,5,20,'#ffcd7c',2);
+ for(let j=0;j<4;j++)rect(-44+7*j,-22,3,44,'#071c2b9e',1);
+ glow(12,0,15,'#fff0a6aa');dot(12,0,3,'#fff6ce');g.restore();
+}
+function chamber(){
+ const small=W<480,fs=16;
+ cx=W*.54;cy=H*.5;R=Math.min(W*.346,H*.385,H/2-36);
+ const xy=(a,r=R)=>[cx+r*Math.cos(a*rad),cy-r*Math.sin(a*rad)];
+ const guide=(a,c,width,d=[])=>line(cx,cy,...xy(a),c,width,d);
+ glow(cx,cy,R*1.22,'#11435370');
+ for(let i=1;i<=3;i++)arc(cx,cy,R*i/4,0,tau,'#6cbeb421');
+ for(let i=0;i<360;i+=30)guide(i,'#9dd5cd21',1,[3,5]);
+ arc(cx,cy,R,Math.PI+.09,Math.PI*3-.09,'#1e3c4a',15);
+ arc(cx,cy,R,Math.PI+.09,Math.PI*3-.09,'#86d7ce',3);
+ arc(cx,cy,R-5,Math.PI+.09,Math.PI*3-.09,'#55bba548',4);
+ for(let i=0;i<360;i+=2){
+  if(Math.abs(i-180)<6)continue;
+  line(...xy(i,R+4),...xy(i,R+(i%30===0?15:i%10===0?11:7)),i%30===0?'#b5d8d7':'#619091',1);
+ }
+ if(!small)for(let i of [30,60,120,150])label(...xy(i,R+31),i+'°',muted,'center',16);
+ label(cx,cy-R-25,'90°',light,'center',fs);
+ label(cx+R+14,cy-14,'0°',light,'left',fs);
+ label(cx,cy+R+23,'環形螢光屏',muted,'center',fs);
+ const gun=cx-R-(small?9:17),k=Math.min(1,(gun-5)/49);
+ line(gun+8*k,cy,cx,cy,'#ffd38333',8);line(gun+7*k,cy,cx,cy,amber,2.1);arrow(cx-R*.52,cy,0,amber,7);
+ source(gun,cy,k);label(Math.max(gun-18,small?4:12),cy+38,'α 源',light,small?'left':'center',fs);
+ if(running&&!calm.matches)glow(gun+(cx-gun)*(now%470)/470,cy,9,'#fff0a6ff');
+ const h=R*.62,foil=g.createLinearGradient(cx-6,0,cx+6,0);
+ ['#834909','#ffc459','#fff4ae','#e5a037','#976117'].forEach((c,i)=>foil.addColorStop(i/4,c));
+ rect(cx-5,cy-h/2,10,h,foil,1.5);
+ for(let j=0;j<18;j++){const y=cy-h/2+h*j/18;line(cx-4,y,cx+4,y+Math.sin(j)*2,'#76490959')}
+ label(cx+(Math.abs(s.guess-90)<20?23:0),cy-h/2-18,'金屬箔',amber,'center',fs,650);
+ if(!s.locked){
+  g.beginPath();g.moveTo(cx,cy);g.arc(cx,cy,R,-s.guess*rad,s.guess*rad);g.closePath();g.fillStyle='#5ef5cc12';g.fill();
+  guide(0,'#d1ebe666',1.4,[5,5]);guide(-s.guess,'#91e8df77',1.6,[5,6]);guide(s.guess,mint,2.4,[7,5]);
+  const p=xy(s.guess);glow(...p,25,'#5cffe294');dot(...p,9,mint);dot(...p,5,'#0b3939');
+  label(15,23,'預測路徑',mint,'left',fs,650);
+ }else{
+  guide(s.guess,'#d1ebe685',1.6,[6,5]);
+  const f=s.focus&&s.first;
+  if(!f)s.last.forEach((a,i)=>{
+   const p=xy(a),b=Math.abs(a)>90;guide(a,b?coral:Math.abs(a)>=5?'#72f8d290':'#91edd425',b?2:1.2);
+   if(i>s.last.length-15||b){glow(...p,b?17:8,b?'#ff815d99':'#62ffc299');dot(...p,b?4:1.9,b?coral:mint)}
+  });
+  if(s.first){
+   const a=s.first.a,p=xy(a);
+   guide(a,coral,f?3:1.8);arrow(...xy(a,R*.71),-a*rad,coral,8);
+   glow(...p,28,'#ff8d53cb');dot(...p,5,'#fff6de');arc(...p,11,0,tau,coral,2);
+  }
+  label(13,21,f?'首次折返':running?'發射中':s.left?'暫停':S.gmod==='T'?'湯姆森模型':'1909 比例',f?coral:mint,'left',fs,650);
+  if(f)label(13,44,angleText(Math.abs(f.a)),coral,'left',fs+3,650);
+  if(!small){line(16,H-22,42,H-22,'#cadde7',1.5,[5,4]);label(49,H-22,'預測',muted,'left',16)}
+ }
+}
+
+function guess(e){
+ if(S.locked)return;
+ const box=view.getBoundingClientRect();
+ S.guess=Math.round(Math.atan2(Math.abs(e.clientY-box.top-cy),e.clientX-box.left-cx)/rad);
+ drawGold();
+}
+view.onpointerdown=e=>{if(!S.locked){view.setPointerCapture(e.pointerId);guess(e)}};
+view.onpointermove=e=>{if(view.hasPointerCapture(e.pointerId))guess(e)};
+view.onlostpointercapture=save;
+return ()=>{
+ const r=S.gmod==='R';
+ s={locked:S.locked,guess:S.guess,focus:S.review,first:r?S.first:null,last:S.shots[S.gmod],left:S.pending};
+ running=!!job;now=performance.now();
+ const h=stage?Math.max(345,Math.min(570,innerHeight-280)):view.clientWidth<480?295:Math.min(440,Math.max(340,innerHeight-396));
+ view.style.height=h+'px';view.style.touchAction=S.locked?'pan-y':'none';view.style.cursor=S.locked?'default':'crosshair';
+ paint();
+}
+})();
+function fire(n){
+ if(job||!S.locked)return;
+ frame23();S.pending=n;S.review=false;
+ const batch=job={per:calm.matches?n:Math.ceil(n/(n>=100000?210:88))};
+ const step=()=>{
+  if(job!==batch)return;
+  const c=S['g'+S.gmod],paths=S.shots[S.gmod];
+  for(let k=Math.min(batch.per,S.pending);k>0;k--){
+   const t=deflect(S.gmod),v=Math.random()<.5?t:-t;
+   S.pending--;c[0]++;c[t<5?1:t<=90?2:3]++;
+   if(k<6||t>=5)paths.push(v);
+   if(t>90&&S.gmod==='R'&&!S.first){
+    S.first={n:c[0],a:v};S.review=true;break;
+   }
+  }
+  if(paths.length>75)paths.splice(0,paths.length-75);
+  if(!S.pending||S.review){job=null;save();if($('#concl-rutherford').open)timeline23()}else requestAnimationFrame(step);
+  drawGold();
+ };
+ step();
+}
+function stopGold(){job=null;save()}
+function clearShots(){
+ stopGold();S.gT=[0,0,0,0];S.gR=[0,0,0,0];S.shots={T:[],R:[]};S.pending=0;S.review=false;S.first=null;save();drawGold();timeline23();
+}
+function drawGold(){
+ if(!$('#c-gold').clientWidth)return;
+ const r=S.gmod==='R',review=r&&S.review&&S.first,busy=!!job,ready=S.locked;
+ const text=(id,t)=>{const el=$(id);if(el.textContent!==t)el.textContent=t};
+ $('#predict23').hidden=ready;$('#count23').hidden=!ready;$('#after23').hidden=!ready;
+ $('#prediction').value=S.guess;text('#guessed',S.guess+'°');text('#prediction23','預測上限 '+S.guess+'°');
+ text('#goldQuestion',!ready?'α 粒子穿過金屬箔，最多會偏幾度？':review?'有一顆回來了。':r?'螢光屏後方也會亮嗎？':'先看湯姆森模型會預測什麼。');
+ text('#prompt1',!ready?'學習單二　第 1 題':review?'學習單二　第 2 題':r?'學習單二　第 2 題':'兩組各發射相同顆數，再比較折返數。');
+ const body=$('#t-gold tbody');
+ if(!body.children.length)for(const l of ['已發射','＜5°','5°～90°','＞90°']){
+  const tr=body.insertRow();tr.insertCell().textContent=l;tr.insertCell();tr.insertCell();
+ }
+ [...body.rows].forEach((tr,i)=>{tr.cells[1].textContent=fmt23(S.gT[i]);tr.cells[2].textContent=fmt23(S.gR[i])});
+ $('#t-gold').className='active'+S.gmod;
+ text('#goldMsg',review?'第 '+fmt23(S.first.n)+' 顆首次折返，偏轉 '+fmt23(Math.abs(S.first.a))+'°。':busy?'發射中…':S.pending?'暫停中，保留本批計數。':r?'依鉑片反射比例模擬，首次折返會停格。':'正電均勻分布的簡化模擬。');
+ $('#fire23').hidden=!!S.pending;$('#g-go').hidden=!S.pending;text('#g-go',busy?'暫停':'繼續發射 '+fmt23(S.pending)+' 顆');
+ $('#replay23').hidden=busy||!r||!S.first;text('#replay23',review?'整批抽樣':'重看折返');
+ $$('[data-seg=gmod] button').forEach(el=>el.disabled=!!S.pending);
+ $('#advance23').hidden=!ready||busy||(!r&&!S.gT[0])||(r&&!S.gR[0]);
+ text('#advance23',r?'放大看單顆　→':'換 1909 年比例　→');
+ screen23();
+}
+function frame23(){
+ if(stage)return;
+ const pane=$('#rutherford .pane:not([hidden]) .lab23');
+ if(!pane)return;
+ const a=pane.getBoundingClientRect(),t=$('.route').getBoundingClientRect().top;
+ if(a.bottom>innerHeight-4||a.top<0)window.scrollBy(0,innerWidth>800?t-8:a.top-4);
+}
+function phase23(n){
+ S.rexp=String(n);segs();DRAW.rexp();save();
+ frame23();
+}
+function timeline23(){
+ const a=S.first?'首次折返出現在第 '+fmt23(S.first.n)+' 顆。':'';
+ const p=S.locked?'你的預測上限為 '+S.guess+'°。':'';
+ const m=S.gR[0]?'1909 比例模擬共發射 '+fmt23(S.gR[0])+' 顆，其中 '+fmt23(S.gR[3])+' 顆折返。':'';
+ const rr=RS[S.pr],lim=maxAngle(rr);
+ const conclusion=p+m+a+'金原子模型的正電半徑為 '+fm(rr)+'，'+(lim<.1?'最大偏轉小於 0.1°':'最大偏轉約 '+deg(lim))+'。'+(lim<=90?'這個分布解釋不了金箔實測的折返。':'這個分布允許折返，還要檢查各方向的閃光數。');
+ if($('#trail23').textContent!==conclusion)$('#trail23').textContent=conclusion;
+}
+/* ---------- 拉塞福二：單一原子（精確解析庫侖散射＋均勻帶電球內解析解） ---------- */
+const DMIN=1.44*2*79/7.7; // 正對中心時的最近距離，fm（7.7 MeV α 粒子、金 Z=79）
+const RA=144000,RS=[RA,50000,15000,5000,1500,500,150,100,70,50,40,30,20,10,7];
+const fm=v=>v.toLocaleString('en-US')+' fm';
+
+// 精確解析：球外 1/r(φ) = sin(φ)/b - DMIN*(1+cos(φ))/(2b²)；球內 r̈ = ω²r (ω = √(DMIN/R³))
+function scatterInfo(b,R){
+  if(b===0){
+    const bounce=R<1.5*DMIN;
+    const rt=bounce?(R<=DMIN?DMIN:R*Math.sqrt(Math.max(0,3-2*R/DMIN))):0;
+    return {headOn:true,bounce,rt,ang:bounce?180:0};
+  }
+  const rmin=DMIN/2+Math.hypot(DMIN/2,b);
+  const c1=1/b,c2=-DMIN/(2*b*b),A=Math.hypot(c1,c2),alpha=Math.atan2(c1,c2);
+  if(rmin>=R){
+    return {outside:true,rmin,A,alpha,b,ang:2*Math.atan(DMIN/(2*b))/D2R};
+  }
+  const cosD=Math.max(-1,Math.min(1,(1/R+DMIN/(2*b*b))/A));
+  const phiIn=alpha+Math.acos(cosD);
+  const v2=2*(1-DMIN/R),vphi=-Math.SQRT2*b/R,vr=-Math.sqrt(Math.max(0,v2-vphi*vphi));
+  const x0=R*Math.cos(phiIn),y0=R*Math.sin(phiIn);
+  const vx0=vr*Math.cos(phiIn)-vphi*Math.sin(phiIn),vy0=vr*Math.sin(phiIn)+vphi*Math.cos(phiIn);
+  const w=Math.sqrt(DMIN/(R*R*R));
+  const rhs=(-2*w*R*vr)/(w*w*R*R+v2);
+  const tExit=rhs>=1-1e-12?1e6:Math.atanh(rhs)/w;
+  const ch=Math.cosh(w*tExit),sh=Math.sinh(w*tExit);
+  const x1=x0*ch+(vx0/w)*sh,y1=y0*ch+(vy0/w)*sh;
+  let phiOut=Math.atan2(y1,x1);
+  if(phiOut<0)phiOut+=2*Math.PI;
+  if(phiOut>phiIn+1e-9)phiOut-=2*Math.PI;
+  let ang=Math.abs(phiOut-(Math.PI-phiIn))/D2R;
+  ang=ang%360;if(ang>180)ang=360-ang;
+  return {outside:false,rmin,A,alpha,b,R,phiIn,phiOut,x0,y0,vx0,vy0,w,v2,tExit,ang};
+}
+function angle(b,R){return scatterInfo(Math.abs(b),R).ang;}
+function traceExact(b,R,Rc){
+  const s=scatterInfo(Math.abs(b),R),sgn=b<0?-1:1,pts=[];
+  if(s.headOn){
+    const N=40;
+    if(s.bounce){
+      for(let i=0;i<=N;i++)pts.push([-Rc+(Rc-s.rt)*i/N,0]);
+      for(let i=1;i<=N;i++)pts.push([-s.rt-(Rc-s.rt)*i/N,0]);
+    }else{
+      for(let i=0;i<=N;i++)pts.push([-Rc+2*Rc*i/N,0]);
+    }
+    return {pts,info:s};
+  }
+  const rHyp=ph=>{const u=Math.sin(ph)/s.b-DMIN*(1+Math.cos(ph))/(2*s.b*s.b);return u>1e-12?1/u:1e12;};
+  const phiAtR=rad=>s.alpha+Math.acos(Math.max(-1,Math.min(1,(1/rad+DMIN/(2*s.b*s.b))/s.A)));
+  if(s.outside){
+    if(s.rmin>=Rc)return {pts:[],info:s};
+    const pS=phiAtR(Rc),pE=2*s.alpha-pS,N=140;
+    for(let i=0;i<=N;i++){const ph=pS+(pE-pS)*i/N,r=rHyp(ph);pts.push([r*Math.cos(ph),sgn*r*Math.sin(ph)]);}
+    return {pts,info:s};
+  }
+  const inSeg=[];
+  if(R<Rc){
+    const pS=phiAtR(Rc),M=56;
+    for(let i=0;i<M;i++){const ph=pS+(s.phiIn-pS)*i/M,r=rHyp(ph);inSeg.push([ph,r]);pts.push([r*Math.cos(ph),sgn*r*Math.sin(ph)]);}
+  }
+  const tMid=s.tExit/2;
+  let t0=0,t1=s.tExit;
+  if(R>Rc){const dt=Math.min(tMid,(Rc*1.35)/Math.max(.3,Math.sqrt(Math.max(.01,s.v2))));t0=Math.max(0,tMid-dt);t1=Math.min(s.tExit,tMid+dt);}
+  const K=72;
+  for(let i=0;i<=K;i++){const t=t0+(t1-t0)*i/K,ch=Math.cosh(s.w*t),sh=Math.sinh(s.w*t);pts.push([s.x0*ch+(s.vx0/s.w)*sh,sgn*(s.y0*ch+(s.vy0/s.w)*sh)]);}
+  if(R<Rc){
+    for(let i=inSeg.length-1;i>=0;i--){const ph2=s.phiIn+s.phiOut-inSeg[i][0],r=inSeg[i][1];pts.push([r*Math.cos(ph2),sgn*r*Math.sin(ph2)]);}
+  }
+  return {pts,info:s};
+}
+const MAXA={};
+function maxAngle(R){
+  if(MAXA[R]==null){
+    let m=0;
+    if(R<1.5*DMIN)m=180;
+    else{
+      let u0=.5;
+      for(let u=.02;u<=1.4;u+=.02){const a=angle(u*R,R);if(a>m){m=a;u0=u;}}
+      for(let u=Math.max(.005,u0-.02);u<=u0+.02;u+=.002)m=Math.max(m,angle(u*R,R));
+    }
+    MAXA[R]=m;
+  }
+  return MAXA[R];
+}
+const deg=a=>a===0?'0°':a<.1?'小於 0.1°':a<3?a.toFixed(1)+'°':a.toFixed(0)+'°';
+let zoom=0,zid=0;
+function zoomTo(){const t=+S.view,z0=zoom;cancelAnimationFrame(zid);if(calm.matches){zoom=t;drawAim();return;}
+  const t0=performance.now(),f=n=>{const u=Math.min(1,(n-t0)/2200);zoom=z0+(t-z0)*(u*u*(3-2*u));drawAim();if(u<1)zid=requestAnimationFrame(f);};zid=requestAnimationFrame(f);}
+const scopeInk={ink:'#e0edf6',mut:'#aec8d5',org:'#83f8dc',teal:'#ffcb70',line:'#546d7d',glass:'#9bb3c2'};
+function reading(k,v,em=false){return '<div class="reading'+(em?' em':'')+'"><span>'+k+'</span><b>'+v+'</b></div>'}
+function drawAim(){
+  if($('#concl-rutherford').open)timeline23();
+  const C=scopeInk;
+  const k=ctx('#c-aim',W=>W<600?358:390); if(!k)return; const {g,W,H}=k,R=RS[S.pr];
+  const s0=Math.min(W/600,H/530),s1=(Math.min(W,H)/2-34)/RA,sc=s0*Math.pow(s1/s0,zoom),cx=W/2,cy=H/2,P=q=>[cx+q[0]*sc,cy-q[1]*sc],full=Math.hypot(W,H);
+  if(RA*sc<full){g.beginPath();g.arc(cx,cy,RA*sc,0,7);g.strokeStyle=C.glass;g.lineWidth=2;g.setLineDash([6,6]);g.stroke();g.setLineDash([]);}
+  g.beginPath();g.arc(cx,cy,Math.min(full,Math.max(1.2,R*sc)),0,7);g.fillStyle=R*sc<6?'#ffa662':'rgba(255,142,69,'+(R*sc>150?.09:.32)+')';g.fill();
+  const drawOutArrow=p=>{let i=p.length-1;while(i>1&&!(p[i][0]>14&&p[i][0]<W-14&&p[i][1]>14&&p[i][1]<H-14))i--;const e=p[i],f=p[Math.max(0,i-1)];arrowHead(g,e[0],e[1],Math.atan2(e[1]-f[1],e[0]-f[0]),C.org,10);};
+  if(zoom<.02){
+    if(R*sc<Math.hypot(cx,cy)){
+      g.beginPath();g.arc(cx,cy,R*sc,0,Math.PI*2);g.strokeStyle='#ffa66e';g.lineWidth=1.5;g.stroke();
+    }
+    const Rc=Math.hypot(W/2,H/2)/sc*1.12;
+    const path=b=>traceExact(b,R,Rc);
+    for(let b=-200;b<=200;b+=25)if(b!==S.aim){const tr=path(b);if(tr.pts.length)line(g,tr.pts.map(P),'rgba(177,211,224,.23)',1.5);}
+    if(S.pin){const old=traceExact(S.pin[0],S.pin[1],Rc);if(old.pts.length)line(g,old.pts.map(P),'#ffce78',2.8,[7,6])}
+    line(g,[[0,cy],[W,cy]],C.line,1.5,[6,6]);
+    const y0=cy-S.aim*sc;
+    if(S.aim>0)line(g,[[0,y0],[cx,y0]],'rgba(40,108,100,.25)',1.2,[4,4]);
+    const tr=path(S.aim);
+    if(tr.info.headOn&&tr.info.bounce){
+      // 正對折返：入射線微上移、出射線微下移，並標出折返點
+      const rtPx=P([-tr.info.rt,0]);
+      line(g,[[0,cy-2.5],[rtPx[0],cy-2.5]],C.org,3);
+      arrowHead(g,Math.max(48,(rtPx[0])/2),cy-2.5,0,C.org,8);
+      line(g,[[rtPx[0],cy+2.5],[0,cy+2.5]],C.org,3,[7,4]);
+      arrowHead(g,22,cy+2.5,Math.PI,C.org,9);
+      g.beginPath();g.arc(rtPx[0],cy,5.5,0,7);g.fillStyle='#fff';g.fill();g.strokeStyle=C.org;g.lineWidth=2.5;g.stroke();
+      txt(g,'折返點',rtPx[0],cy-18,{a:'center',s:16,c:C.org,b:1});
+    }else{
+      const p=tr.pts.map(P);
+      line(g,p,C.org,3.5);
+      drawOutArrow(p);
+    }
+    if(S.aim>=25){line(g,[[26,cy],[26,y0]],C.teal,2);txt(g,S.aim+' fm',34,(cy+y0)/2,{c:C.teal,b:1});}
+    txt(g,'α 粒子 →',10,Math.max(16,y0-16),{});
+    txt(g,R*sc>Math.hypot(cx,cy)?'正電的範圍比這張圖大':'橘色區域為正電範圍',cx,H-20,{a:'center',c:'#ffba81',b:1});
+  }else if(zoom>.98){
+    for(let i=-4;i<=4;i++)line(g,[[cx-RA*sc*1.12,cy+(i+.45)*RA*sc/4.6],[cx+RA*sc*1.12,cy+(i+.45)*RA*sc/4.6]],'rgba(135,253,205,.5)',1.5);
+    if(R*sc<12){g.beginPath();g.arc(cx,cy,16,0,7);g.strokeStyle='#ffba81';g.lineWidth=2;g.stroke();txt(g,'正電在圈內',cx,cy-30,{a:'center',c:'#ffba81',b:1});}
+    txt(g,'整個原子',cx,16,{a:'center',c:C.mut});
+  }
+  const d=200*R/RA,sz=d>=1?+d.toPrecision(2)+' 公尺':+(d*100).toPrecision(2)+' 公分',a=angle(S.aim,R),fr=RA/R;
+  const pinned=S.pin;
+  $('#r-aim').innerHTML=reading('正電範圍的半徑',fm(R))+(S.view==='1'?
+   '<p>如果原子像 200 公尺寬的操場，這團正電寬約 <b>'+sz+'</b>。</p>':
+   reading('偏離中心',S.aim+' fm')+reading('這一顆的偏轉角',deg(a),true)+reading('各入射位置的最大角',deg(maxAngle(R))));
+  $('#pin23').textContent=pinned?'移除對照':'留軌跡';
+  $('#pin23').disabled=S.view==='1';
+  $('#pinNote').textContent=S.view==='1'?'切回中央放大，可操作入射位置。':pinned?'金色虛線　半徑 '+fm(pinned[1])+'，偏移 '+pinned[0]+' fm，偏轉 '+deg(angle(...pinned))+'。':'上下拖動左側圓鈕，每次偏移 5 fm。按「留軌跡」後，調整上方正電範圍比較。';
+  $('#prompt2').textContent='學習單二　第 4 題';
+  const css=$('#c-aim').clientHeight/H,box=$('#aim'),span=200*s0*css;box.style.top=(cy*css-span-22)+'px';box.style.height=span+44+'px';box.lastChild.style.top=22+span*(1-S.aim/200)+'px';box.nextSibling.style.top=cy*css+28+'px';box.setAttribute('aria-valuenow',S.aim);box.setAttribute('aria-valuetext',S.aim+' fm');$('#aim-box').classList.toggle('off',S.view==='1');
+  box.inert=S.view==='1';$('#aim-dec').disabled=S.view==='1'||S.aim<=0;$('#aim-inc').disabled=S.view==='1'||S.aim>=200;
+  $('#pr').value=S.pr;$('#pr').setAttribute('aria-valuetext',fm(R));$('#pr-dec').disabled=S.pr<=0;$('#pr-inc').disabled=S.pr>=14;
+}
+
+/* ---------- 拉塞福三：1913 年金箔數據 ---------- */
+const GM=[[15,132000],[22.5,27300],[30,7800],[37.5,3300],[45,1435],[60,477],[75,211],[105,69.5],[120,51.9],[135,43],[150,33.1]];
+const lnN=d=>{let i=1;while(i<GM.length-1&&GM[i][0]<d)i++;const [a,p]=GM[i-1],[b,q]=GM[i];return Math.log10(p)+(Math.log10(q)-Math.log10(p))*(d-a)/(b-a);}; // 數據間以對數內插
+const dens=d=>Math.max(.35,lnN(Math.max(8,Math.min(165,d)))-1);  // 畫面疏密用對數壓縮（示意）
+let flash=[],seen=[];
+function spawn(age){let d;do{d=5+Math.random()*168;}while(Math.random()*5>dens(d));flash.push({d,t:age});}
+function look(age){const q=Math.sqrt(Math.random()),t=Math.random()*7;seen.push({x:q*Math.cos(t),y:q*Math.sin(t),t:age});}
+function tickAng(){ // 每 0.12 秒更新一次閃光；畫面看不到時不動
+  if(!$('#c-ang').clientWidth||document.hidden)return;
+  flash.forEach(f=>f.t++);seen.forEach(f=>f.t++);flash=flash.filter(f=>f.t<9);seen=seen.filter(f=>f.t<7);
+  for(let i=0;i<5;i++)spawn(0);const e=dens(S.deg);if(Math.random()<Math.pow(e/4.2,2)*3)for(let i=0;i<Math.max(1,Math.round(e-1.5));i++)look(0);
+  drawAng();
+}
+const gmAt=()=>GM.find(q=>q[0]===S.deg);
+const THK=GM.reduce((a,q)=>a+Math.log10(q[1])+4*Math.log10(Math.sin(q[0]*Math.PI/360)),0)/GM.length,thy=d=>THK-4*Math.log10(Math.sin(d*Math.PI/360)); // 1/sin⁴(θ/2)，高度取對數平均
+let angGeo=null,angDrag=false;
+function drawAng(){
+  const k=ctx('#c-ang',W=>W<600?(S.nd?640:424):(S.nd?450:410)); if(!k)return; const {g,W,H,nar}=k;
+  if(!flash.length)for(let i=0;i<45;i++)spawn(i%9);
+  const M='#a9b8c4',G='#35d6c0',Y='#f7c21a',cx=nar?W/2:W*.35,cy=nar?214:H-76,R=nar?Math.min(W/2-56,140):Math.min(W*.35-64,H-150),deg0=S.deg,at=(d,q)=>[cx+q*Math.cos(d*D2R),cy-q*Math.sin(d*D2R)];
+  angGeo={cx,cy,R,W};
+  g.fillStyle='#0c141c';g.fillRect(0,0,W,H);g.strokeStyle='rgba(120,160,190,.09)';g.lineWidth=1;g.beginPath();for(let x=30;x<W;x+=30){g.moveTo(x,0);g.lineTo(x,H);}for(let y=30;y<H;y+=30){g.moveTo(0,y);g.lineTo(W,y);}g.stroke();
+  g.beginPath();g.arc(cx,cy,R,Math.PI,0);g.strokeStyle='#235c43';g.lineWidth=10;g.stroke();
+  flash.forEach(f=>{const o=1-f.t/9,q=at(f.d,R);line(g,[[cx,cy],q],'rgba(226,140,70,'+(.42*o).toFixed(2)+')',1.2);[[9,.18],[5,.45],[2.6,1]].forEach(e=>{g.beginPath();g.arc(q[0],q[1],e[0]*(.6+.4*o),0,7);g.fillStyle='rgba(104,240,150,'+(e[1]*(.25+.75*o)).toFixed(2)+')';g.fill();});});
+  if(S.nd)GM.forEach(e=>{const q=at(e[0],R+12);g.beginPath();g.arc(q[0],q[1],3.5,0,7);g.fillStyle=Y;g.fill();});
+  [0,30,60,90,120,150].forEach(d=>{if(Math.abs(d-deg0)>=13){const q=at(d,R+(nar?30:32));txt(g,d+'°',q[0],q[1],{a:'center',c:M});}});
+  line(g,[[cx-R-16,cy],[cx,cy]],'#f0934a',3.5);line(g,[[cx,cy],[cx+R,cy]],'rgba(240,147,74,.45)',2,[7,6]);
+  line(g,[[cx,cy-34],[cx,cy+34]],Y,6);txt(g,'金箔',cx,cy+50,{a:'center',c:'#fff'});
+  g.fillStyle='#7d8b97';g.fillRect(cx-R-30,cy-13,22,26);txt(g,'α 源',cx-R-18,cy+32,{a:'center',c:'#fff'});
+  // 顯微鏡：直接沿螢光屏拖動
+  const m=at(deg0,R);g.save();g.translate(m[0],m[1]);g.rotate(-deg0*D2R);g.beginPath();g.arc(18,0,30,0,7);g.fillStyle=angDrag?'rgba(53,214,192,.32)':'rgba(53,214,192,.16)';g.fill();g.strokeStyle=G;g.lineWidth=3;g.strokeRect(-8,-16,16,32);g.fillStyle=G;g.fillRect(10,-10,28,20);g.fillRect(38,-6,8,12);g.restore();
+  // 顯微鏡視野
+  const vr=nar?62:S.nd?60:110,vx=nar?W/2:W*.84,vy=nar?348:S.nd?100:H/2+14;
+  if(nar)txt(g,'顯微鏡視野',vx-vr-8,vy,{a:'right',c:'#fff',b:1});else txt(g,'顯微鏡視野',vx,vy-vr-18,{a:'center',c:'#fff',b:1});
+  g.beginPath();g.arc(vx,vy,vr,0,7);g.fillStyle='#050d08';g.fill();g.strokeStyle=G;g.lineWidth=3.5;g.stroke();
+  const vs=vr>90?1.5:1;seen.forEach(f=>{const o=1-f.t/7,x=vx+f.x*(vr-12),y=vy+f.y*(vr-12);[[7,.2],[4,.5],[2.2,1]].forEach(e=>{g.beginPath();g.arc(x,y,e[0]*vs*(.5+.5*o),0,7);g.fillStyle='rgba(120,245,150,'+(e[1]*o).toFixed(2)+')';g.fill();});});
+  // 數據圖（開關）
+  if(S.nd){
+    const x0=nar?64:W*.7+18,x1=W-18,y0=nar?450:212,y1=nar?H-54:H-54,X=d=>x0+(x1-x0)*d/165,Yy=l=>y1-(y1-y0)*(l-1)/4.5;
+    txt(g,'閃光數（每格 10 倍）',(x0+x1)/2,y0-16,{a:'center',c:'#fff',b:1});
+    g.strokeStyle='#33424f';g.lineWidth=1;g.strokeRect(x0,y0,x1-x0,y1-y0);
+    [1,2,3,4,5].forEach(l=>{line(g,[[x0,Yy(l)],[x1,Yy(l)]],'#26333e',1);txt(g,['','10','100','1000','1 萬','10 萬'][l],x0-6,Yy(l),{a:'right',c:M});});
+    const p=[];for(let d=13;d<=160;d+=1)p.push([X(d),Yy(thy(d))]);line(g,p,G,2,[5,4]);
+    [30,60,90,120,150].forEach(d=>txt(g,d+'°',X(d),y1+14,{a:'center',c:M}));
+    line(g,[[X(deg0),y0],[X(deg0),y1]],'rgba(255,255,255,.35)',1.5);
+    GM.forEach(e=>{const on=e[0]===deg0;g.beginPath();g.arc(X(e[0]),Yy(Math.log10(e[1])),on?7:4,0,7);g.fillStyle=on?'#ff8a3c':Y;g.fill();if(on){g.strokeStyle='#fff';g.lineWidth=2;g.stroke();}});
+    txt(g,'虛線：拉塞福的預測',x1-6,y0+14,{a:'right',c:G});
+    txt(g,'散射角 θ',(x0+x1)/2,y1+36,{a:'center',c:M});
+  }
+  const e=gmAt();$('#r-ang').innerHTML='<span>角度 <b>'+deg0+'°</b></span>'+(S.nd?(e?'<span>閃光數 <b>'+e[1].toLocaleString('en-US')+'</b></span><span style="font-size:16px">（同一條件下的相對值）</span>':'<span>這組數據沒有這個角度</span>'):'');
+  $('#nd-on').checked=S.nd;$('#nd-note').hidden=$('#n-rec').hidden=$('#t-ang').hidden=!S.nd;$('#n-rec').disabled=!e;const c=$('#c-ang');c.setAttribute('aria-valuenow',deg0);c.setAttribute('aria-valuetext',deg0+' 度');
+}
+function setDeg(d){d=Math.max(15,Math.min(150,d));const n=GM.find(q=>Math.abs(q[0]-d)<=2);d=n?n[0]:Math.round(d);if(d===S.deg)return;S.deg=d;seen=[];for(let i=0;i<Math.round(Math.pow(dens(d),2)*1.6);i++)look(i%6);drawAng();}
+/* ---------- 查兌克一：撞擊氣體（1919） ---------- */
+const HG=[['抽真空','少量（比較的標準）',12],['氧','比抽真空少',8],['二氧化碳','比抽真空少',8],['乾燥空氣','約為抽真空的 2 倍',24],['氮','約為乾燥空氣的 1.25 倍',30]]; // 最後一欄：示意的光點數
+function drawH(){
+  const k=ctx('#c-h',W=>W<600?250:270);if(!k)return;const {g,W,nar}=k,q=HG[+S.hgas],x0=10,x1=nar?W*.55:W*.58,y0=48,y1=190,cy=(y0+y1)/2,R=nar?Math.min(60,(W-x1-34)/2):78,ex=W-R-12;
+  rr(g,x0,y0,x1-x0,y1-y0,12);g.fillStyle='#fffefa';g.fill();g.strokeStyle=C.glass;g.lineWidth=4;g.stroke();txt(g,'容器：'+q[0],(x0+x1)/2,y0-20,{a:'center',b:1});
+  const N='#4a78b8',O='#8c9499',mol=(x,y,i)=>{const t=S.hgas,cs=t==='1'?[O,O]:t==='2'?[O,'#3c4448',O]:t==='4'||i%5?[N,N]:[O,O],a=i*1.7;cs.forEach((c,j)=>{const d=(j-(cs.length-1)/2)*7;g.beginPath();g.arc(x+d*Math.cos(a),y+d*Math.sin(a),4.5,0,7);g.fillStyle=c;g.fill();});};
+  if(S.hgas!=='0'){const nx=nar?5:9;for(let i=0;i<nx*4;i++)mol(x0+30+(i%nx+.5+.5*(hsh(i)-.5))*(x1-x0-62)/nx,y0+8+((i/nx|0)+.5+.5*(hsh(i+50)-.5))*(y1-y0-16)/4,i);}
+  g.fillStyle=C.ink;g.fillRect(x0+12,cy-16,10,32);[-9,0,9].forEach(o=>{line(g,[[x0+24,cy+o],[x1-20,cy+o*2.4]],C.org,2);arrowHead(g,x1-20,cy+o*2.4,Math.atan2(o*1.4,x1-x0-44),C.org,6);});
+  g.fillStyle='#59636a';g.fillRect(x1-9,cy-36,9,72);g.fillStyle='#d8b93c';g.fillRect(x1+7,cy-36,5,72);
+  txt(g,'放射源',x0+4,y1+22);g.fillStyle='rgba(255,254,250,.88)';g.fillRect((x0+x1)/2-30,cy-46,60,24);txt(g,'α 粒子',(x0+x1)/2,cy-34,{a:'center',c:C.org,b:1});txt(g,'金屬片',x1+2,y1+22,{a:'right'});txt(g,'螢光屏',x1+10,y1+48,{a:'center'});line(g,[[x1+10,cy+38],[x1+10,y1+36]],C.mut,1);
+  line(g,[[x1+14,cy-34],[ex-R*.5,cy-R*.86]],C.line,1.5);line(g,[[x1+14,cy+34],[ex-R*.5,cy+R*.86]],C.line,1.5);
+  g.beginPath();g.arc(ex,cy,R,0,7);g.fillStyle='#122029';g.fill();txt(g,'放大看閃光',ex,cy-R-16,{a:'center'});
+  for(let i=0;i<q[2];i++){const a=i*2.39996,d=R*.88*Math.sqrt((i+.5)/q[2]),x=ex+d*Math.cos(a)+4*(hsh(i)-.5),y=cy+d*Math.sin(a)+4*(hsh(i+9)-.5);g.beginPath();g.arc(x,y,5,0,7);g.fillStyle='rgba(255,226,110,.28)';g.fill();g.beginPath();g.arc(x,y,2.3,0,7);g.fillStyle='#ffe26e';g.fill();}
+  $('#r-h').innerHTML='<span>閃光數 <b>'+q[1]+'</b></span>';
+}
+/* ---------- 查兌克三：未知射線 ---------- */
+function beObs(){return S.be==='0'?'每小時約 7 次':S.shield==='2'?'明顯增加':'每分鐘約 4 次';}
+function drawBe(){
+  psNote();const k=ctx('#c-be',()=>330+(PS.be.on?226:0)); if(!k)return; const {g,W,nar}=k;
+  const cy=108,X=f=>W*f,on=S.be==='1',a=X(.09),b=X(.3),s=X(.56),d=X(.84);
+  g.fillStyle=C.ink;g.fillRect(a-7,cy-18,14,36);txt(g,'釙',a,cy+40,{a:'center'});
+  [-10,0,10].forEach(o=>line(g,[[a+10,cy+o],[b-8,cy+o]],C.org,2.5));txt(g,'α',(a+b)/2,cy-26,{a:'center',c:C.org,b:1});
+  if(on){g.fillStyle='#8a979b';g.fillRect(b-7,cy-34,14,68);txt(g,'鈹',b,cy+52,{a:'center'});
+    const q=S.shield==='0'?d-34:s-14;[-20,-7,7,20].forEach(o=>line(g,[[b+10,cy+o],[S.shield==='1'?d-34:q,cy+o]],'#6b4fa0',2,[5,5]));
+    txt(g,'未知射線',(b+s)/2-4,cy-46,{a:'center',c:'#6b4fa0'});
+    if(S.shield==='2'){[-20,-7,7,20].forEach(o=>line(g,[[s+12,cy+o],[d-34,cy+o]],'#c0392b',3));txt(g,'質子',(s+d)/2-8,cy-46,{a:'center',c:'#c0392b'});}}
+  if(S.shield!=='0'){g.fillStyle=S.shield==='1'?'#59636a':'#efe3b4';g.fillRect(s-11,cy-36,22,72);g.strokeStyle=C.ink;g.lineWidth=1.5;g.strokeRect(s-11,cy-36,22,72);txt(g,S.shield==='1'?'鉛':'石蠟',s,cy+54,{a:'center'});}
+  rr(g,d-32,cy-34,64,68,8);g.fillStyle='#eef3ef';g.fill();g.strokeStyle=C.teal;g.lineWidth=3;g.stroke();txt(g,'游離室',d,cy+52,{a:'center'});
+  // 紀錄紙：10 分鐘
+  const y=270,n=!on?1:S.shield==='2'?80:40,x0=20,x1=W-20;txt(g,'10 分鐘的訊號',x0,y-54);line(g,[[x0,y],[x1,y]],C.ink,2);
+  for(let i=0;i<n;i++){const u=((i+.5+.38*Math.sin(i*12.9898))/n);line(g,[[x0+(x1-x0)*u,y],[x0+(x1-x0)*u,y-24-8*Math.abs(Math.sin(i*4.1))]],C.teal,1.6);}
+  if(on&&S.shield==='2')txt(g,nar?'只畫額外的訊號，不必數線':'只畫額外訊號的路徑，增加量為示意，不必數線',x1,y+20,{a:'right',c:C.mut});
+  if(PS.be.on)gasBe(g,W);
+  $('#r-be').innerHTML='<span>訊號 <b>'+beObs()+'</b></span>';
+}
+/* ---------- 查兌克四：推算質量（正面彈性碰撞） ---------- */
+const VH=33,VN=4.7;                       // 測量的最大速度，10⁶ m/s
+function vN(){return VH*(S.mass+1)/(S.mass+14);}
+function massRead(){
+  $('#r-mass').innerHTML='<span>假設微粒的質量 <b>'+S.mass.toFixed(2)+'</b></span><span>由氫推出微粒的速度 <b>'+(VH*(S.mass+1)/(2*S.mass)).toFixed(0)+'</b></span><span>氮的速度：預測 <b>'+vN().toFixed(1)+'</b>'+(S.mshow?'　測量 <b>'+VN.toFixed(1)+'</b>　差距 <b>'+Math.abs(+vN().toFixed(1)-VN).toFixed(1)+'</b>':'')+'</span><span style="font-size:16px">（速度單位：10⁶ 公尺／秒）</span>';
+  $('#m-show').textContent=S.mshow?'隱藏氮的測量值':'揭露氮的測量值';
+  $('#mass').value=S.mass;$('#m-dec').disabled=S.mass<=.2;$('#m-inc').disabled=S.mass>=4;
+}
+function drawMass(){
+  massRead();psNote();drawPM();
+  const k=ctx('#c-mass',W=>W<600?400:360); if(!k)return; const {g,W,nar}=k;
+  const x0=nar?70:110,gw=W-x0-(nar?62:80),ball=(x,y,m,c,t)=>{const q=9*Math.cbrt(m);g.beginPath();g.arc(x,y,q,0,7);g.fillStyle=c;g.fill();if(t)txt(g,t,x,y+1,{a:'center',c:'#fff',b:1});};
+  [['撞氫（質量 1）',1,VH,VH,40,24],['撞氮（質量 14）',14,VN,vN(),10,nar?212:194]].forEach(q=>{const [t,m,meas,pred,max,y]=q;
+    txt(g,t,12,y,{b:1});ball(W*.5,y+4,S.mass,'#6b4fa0');line(g,[[W*.5+18,y+4],[W*.5+44,y+4]],'#6b4fa0',2.5);ball(W*.5+76,y+4,m,'#c0392b',m===1?'':'氮');
+    [['測量',meas,C.teal],['預測',pred,C.org]].forEach((b,i)=>{const yy=y+42+i*36;txt(g,b[0],12,yy+13);if(m===14&&!i&&!S.mshow){g.setLineDash([5,4]);g.strokeStyle=C.mut;g.lineWidth=1.5;g.strokeRect(x0,yy+1,gw*.98,24);g.setLineDash([]);txt(g,'尚未揭露',x0+12,yy+14,{c:C.mut});return;}g.fillStyle=b[2];g.fillRect(x0,yy,gw*b[1]/max,26);txt(g,b[1].toFixed(1),x0+gw*b[1]/max+8,yy+14,{b:1});});
+    txt(g,m===1?'被撞後的速度（10⁶ 公尺／秒）':'單位相同，刻度放大 4 倍',x0,y+126,{c:C.mut});});
+}
+
+/* ---------- 波耳：光譜 ---------- */
+const RY=[1.0967758e7,4*1.0972227e7],AIR=1.00028;   // 氫、He⁺ 的雷德堡常數（含核質量修正），1/m；AIR 換成空氣中的波長
+const wl=(z,a,b)=>1e9/(RY[z]*(1/b/b-1/a/a))/AIR;     // a→b 放出的波長，nm
+const HL=[656.3,486.1,434.0,410.2],HEP=[656.0,541.2,485.9,468.6,454.2,433.9,420.0,410.0],HE=[706.5,667.8,587.6,501.6,471.3,447.1,402.6];
+const L0=390,L1=750;
+function hue(l){let r=0,g=0,b=0;if(l<440){r=(440-l)/60;b=1;}else if(l<490){g=(l-440)/50;b=1;}else if(l<510){g=1;b=(510-l)/20;}else if(l<580){r=(l-510)/70;g=1;}else if(l<645){r=1;g=(645-l)/65;}else r=1;
+  const f=l<420?.45+.55*(l-380)/40:l>700?.45+.55*(780-l)/80:1;return 'rgb('+[r,g,b].map(v=>Math.round(255*Math.pow(Math.max(0,v)*f,.8))).join(',')+')';}
+function strip(g,x,y,w,h,ls,o){o=o||{};const X=l=>x+w*(l-L0)/(L1-L0);g.fillStyle='#101514';g.fillRect(x,y,w,h);
+  if(o.cont)for(let i=0;i<w;i++){g.fillStyle=hue(L0+(L1-L0)*i/w);g.fillRect(x+i,y,1.5,h);}
+  ls.forEach(l=>{g.fillStyle=hue(l);g.fillRect(X(l)-1.5,y,3,h);});
+  if(o.num){const end=[];ls.slice().sort((a,b)=>a-b).forEach(l=>{let i=0;while(end[i]>X(l)-17)i++;end[i]=X(l)+17;txt(g,l.toFixed(0),X(l),y-11-19*i,{a:'center'});});} // 標籤太近就往上疊一層
+  if(o.axis)[400,500,600,700].forEach(l=>{line(g,[[X(l),y+h],[X(l),y+h+6]],C.ink,1.5);txt(g,l+(l===700?' nm':''),X(l),y+h+18,{a:'center',c:C.mut});});}
+const LAMP=[['白熾燈',[]],['氫',HL],['氦',HE]],lampObs=()=>S.lamp==='0'?'連續的彩虹':LAMP[+S.lamp][1].length+' 條分開的亮線';
+function drawSpec(){
+  const k=ctx('#c-spec',()=>330); if(!k)return; const {g,W,nar}=k,q=LAMP[+S.lamp],cy=80,a=W*.12,sl=W*.36,pr=W*.6;
+  const c=['#ffe9a8','#e79ab0','#f3c9a0'][+S.lamp];
+  if(S.lamp==='0'){g.beginPath();g.arc(a,cy,26,0,7);g.fillStyle=c;g.fill();g.strokeStyle=C.glass;g.lineWidth=2.5;g.stroke();line(g,[[a-10,cy+8],[a-5,cy-8],[a,cy+8],[a+5,cy-8],[a+10,cy+8]],C.org,2);}
+  else{rr(g,a-11,cy-46,22,92,10);g.fillStyle=c;g.fill();g.strokeStyle=C.glass;g.lineWidth=2.5;g.stroke();g.fillStyle=C.ink;g.fillRect(a-6,cy-54,12,10);g.fillRect(a-6,cy+44,12,10);}
+  txt(g,q[0],a,cy+72,{a:'center',b:1});
+  line(g,[[a+30,cy],[pr-14,cy]],c,5);g.fillStyle=C.ink;g.fillRect(sl-4,cy-42,8,36);g.fillRect(sl-4,cy+6,8,36);txt(g,'狹縫',sl,cy+58,{a:'center'});
+  const cols=S.lamp==='0'?[400,450,490,530,580,620,680]:q[1];cols.forEach(l=>line(g,[[pr+8,cy],[W-14,cy+(700-l)/300*62-6]],hue(l),2));
+  g.beginPath();g.moveTo(pr,cy-34);g.lineTo(pr+32,cy+28);g.lineTo(pr-32,cy+28);g.closePath();g.fillStyle='rgba(214,230,228,.9)';g.fill();g.strokeStyle=C.glass;g.lineWidth=2.5;g.stroke();txt(g,'稜鏡',pr,cy+48,{a:'center'});
+  strip(g,14,228,W-28,56,q[1],{cont:S.lamp==='0',num:1,axis:1});
+  $('#r-spec').innerHTML='<span>光譜 <b>'+lampObs()+'</b></span>';
+}
+/* ---------- 波耳：換軌道 ---------- */
+const EV=n=>-13.6/n/n,kind=l=>l<380?'紫外線':l>750?'紅外線':'可見光',jumpOK=()=>+S.n1>+S.n2;
+function drawJump(){
+  const k=ctx('#c-jump',W=>W<600?760:470); if(!k)return; const {g,W,nar}=k,a=+S.n1,b=+S.n2,done=S.jumped&&jumpOK(),l=jumpOK()?wl(0,a,b):0,vis=l>=380&&l<=750,pc=vis?hue(l):'#8a7bb0';
+  const R=nar?132:150,cx=nar?W/2:W*.26,cy=nar?150:168;
+  for(let n=6;n>=1;n--){g.beginPath();g.arc(cx,cy,R*n*n/36,0,7);g.strokeStyle=n===a||n===b?C.teal:'#b9c6c1';g.lineWidth=n===a||n===b?2.5:1.5;g.stroke();}
+  for(let n=3;n<=6;n++){const y=cy+R*n*n/36;g.fillStyle='#fff';g.fillRect(cx-6,y-9,12,18);txt(g,String(n),cx,y+1,{a:'center',c:C.mut});}
+  g.beginPath();g.arc(cx,cy,2,0,7);g.fillStyle='#c0392b';g.fill();
+  const at=n=>{const t=-.75,q=R*n*n/36;return [cx+q*Math.cos(t),cy+q*Math.sin(t)];},e=(p,h)=>{g.beginPath();g.arc(p[0],p[1],7,0,7);if(h){g.fillStyle='#fff';g.fill();g.setLineDash([3,2]);g.strokeStyle=C.teal;g.lineWidth=1.5;g.stroke();g.setLineDash([]);}else{g.fillStyle=C.teal;g.fill();line(g,[[p[0]-4,p[1]],[p[0]+4,p[1]]],'#fff',2);}};
+  if(done){const p=at(b),f=at(a),w=[],L=nar?138:170;for(let i=0;i<=L;i+=2)w.push([p[0]+i*.95+10,p[1]+8+i*.28+7*Math.sin(i/(l<380?3:l>750?11:6))]);line(g,w,pc,3);e(f,true);e(p);}else e(at(a));
+  txt(g,'氫原子的軌道',nar?12:cx,nar?14:cy+R+22,{a:nar?'left':'center',b:1});
+  // 能階
+  const x0=nar?66:W*.58,x1=nar?W-86:W-96,yt=nar?370:52,h=nar?220:246,Y=n=>yt+h*(-EV(n)/13.6);let last=1e9;
+  txt(g,'能階（eV）',(x0+x1)/2,nar?318:16,{a:'center',b:1});
+  for(let n=1;n<=6;n++){const y=Y(n),on=n===a||n===b,ly=Math.min(y,last-19);last=ly;line(g,[[x0,y],[x1,y]],on?C.teal:'#9fb0aa',on?3:1.5);line(g,[[x1,y],[x1+10,ly]],'#c4cfca',1);txt(g,EV(n).toFixed(2),x1+14,ly,{c:on?C.ink:C.mut,b:on});line(g,[[x0,y],[x0-8,ly]],'#c4cfca',1);txt(g,'n='+n,x0-12,ly,{a:'right',c:on?C.ink:C.mut,b:on});}
+  if(jumpOK()){const xm=(x0+x1)/2,ya=Y(a),yb=Y(b);line(g,[[xm,ya],[xm,yb-2]],done?pc:'#b9c6c1',3,done?[]:[5,4]);if(yb-ya>14){g.beginPath();g.moveTo(xm,yb-1);g.lineTo(xm-6,yb-11);g.lineTo(xm+6,yb-11);g.fillStyle=done?pc:'#b9c6c1';g.fill();}}
+  // 光譜對照
+  const y=nar?632:350,sx=nar?14:92,sw=W-sx-14;
+  if(nar){txt(g,'模型算出',14,y-14);txt(g,'實際測量',14,y+92,{c:C.ink});}else{txt(g,'模型算出',12,y+17);txt(g,'實際測量',12,y+59);}
+  strip(g,sx,y,sw,34,S.jumps.map(q=>wl(0,q[0],q[1])).filter(v=>v>L0&&v<L1));strip(g,sx,y+42,sw,34,HL,nar?{}:{axis:1});
+  $('#j-go').disabled=!jumpOK()||S.jumped;
+  $('#r-jump').innerHTML=!jumpOK()?'<span>起點要比終點高，電子才會放出光。</span>':!done?'<span>電子在 <b>n＝'+a+'</b></span><span>按「換軌道」，看放出什麼光</span>':'<span>放出的能量 <b>'+(EV(a)-EV(b)).toFixed(2)+' eV</b></span><span>波長 <b>'+l.toFixed(0)+' nm</b></span><span><b>'+kind(l)+'</b>'+(vis?'':'（眼睛看不到，不在下方光譜的範圍）')+'</span>';
+}
+/* ---------- 波耳：換原子檢驗 ---------- */
+const ser=(z,b,m)=>{const o=[];for(let a=b+1;a<=m;a++){const l=wl(z,a,b);if(l>L0&&l<L1)o.push(l);}return o;};
+const TEST=[['氫',ser(0,2,6),HL],['氦離子 He⁺',ser(1,3,12).concat(ser(1,4,12)),HEP],['氦',ser(1,3,12).concat(ser(1,4,12)),HE]];
+const match=q=>q[2].filter(l=>q[1].some(p=>Math.abs(p-l)<=.5)).length;
+function drawTest(){
+  const k=ctx('#c-test',W=>W<600?345:300); if(!k)return; const {g,W}=k,q=TEST[+S.atom];
+  txt(g,q[0]+'：波耳模型算出',14,18,{b:1});strip(g,14,W<600?90:72,W-28,48,q[1],{num:1});
+  txt(g,q[0]+'：實際測量',14,W<600?180:162,{b:1});strip(g,14,W<600?252:216,W-28,48,q[2],{num:1,axis:1});
+  $('#r-test').innerHTML='<span>測到 <b>'+q[2].length+'</b> 條</span><span>和模型相符 <b>'+match(q)+'</b> 條</span>';
+}
+/* ---------- 逐次累積：發射或測量 ---------- */
+let pumpId=0;
+function pump(n,add,draw){cancelAnimationFrame(pumpId);let left=n;const per=calm.matches?n:Math.max(1,Math.ceil(n/50));(function go(){for(let i=0;i<per&&left>0;i++,left--)add();draw();if(left>0)pumpId=requestAnimationFrame(go);})();}
+/* ---------- 軌域一：電子的波 ---------- */
+let hits=[];
+const sinc=u=>u?Math.sin(u)/u:1,wave=x=>{const e=sinc(Math.PI*x/1.05);return e*e*(S.slit==='2'?Math.pow(Math.cos(Math.PI*x/.3),2):1);}; // x：−1～1，條紋間距 0.3（示意）
+function shoot(){let x;do x=Math.random()*2-1;while(Math.random()>wave(x));hits.push([x,Math.random()]);}
+function drawWave(){
+  const k=ctx('#c-wave',W=>W<600?500:360); if(!k)return; const {g,W,nar}=k;
+  const cy=nar?86:165,a=nar?30:40,s=nar?W*.5:W*.24,scr=nar?W-34:W*.42,h=nar?62:120;
+  g.fillStyle=C.ink;g.fillRect(a-12,cy-12,24,24);txt(g,'電子源',Math.max(a,32),cy+30,{a:'center'});
+  const gap=nar?14:18,open=S.slit==='2'?[-gap,gap]:[-gap];g.fillStyle='#59636a';let y0=cy-h;[-gap,gap].forEach(o=>{g.fillRect(s-4,y0,8,cy+o-4-y0);if(!open.includes(o))g.fillRect(s-4,cy+o-4,8,8);y0=cy+o+4;});g.fillRect(s-4,y0,8,cy+h-y0);txt(g,'狹縫',s,cy+h+16,{a:'center'});
+  line(g,[[scr,cy-h],[scr,cy+h]],C.teal,5);txt(g,'屏幕',scr,cy+h+16,{a:'center'});
+  if(hits.length){const q=hits[hits.length-1];g.beginPath();g.arc(scr,cy+q[0]*h,5,0,7);g.fillStyle=C.ray;g.fill();}
+  // 屏幕正面與統計
+  const x0=nar?16:W*.5,w=W-x0-16,y=nar?210:36,H=nar?150:170,X=x=>x0+w*(x+1)/2;txt(g,'從正面看屏幕（狹縫左右排列）',x0,y-16,{b:1});
+  g.fillStyle='#101514';g.fillRect(x0,y,w,H);g.fillStyle='rgba(120,235,150,.85)';hits.forEach(q=>g.fillRect(X(q[0])-1,y+4+q[1]*(H-8)-1,2.4,2.4));
+  const N=50,bin=Array(N).fill(0);hits.forEach(q=>bin[Math.min(N-1,Math.floor((q[0]+1)/2*N))]++);const mx=Math.max(8,...bin),yb=y+H+(nar?102:112);
+  g.fillStyle=C.teal;bin.forEach((v,i)=>{const t=v/mx*78;g.fillRect(x0+w*i/N+.5,yb-t,w/N-1,t);});line(g,[[x0,yb],[x0+w,yb]],C.ink,1.5);txt(g,'各位置的電子數',x0,yb+16,{c:C.mut});
+  $('#r-wave').innerHTML='<span>已發射 <b>'+hits.length.toLocaleString('en-US')+'</b> 顆</span>';
+}
+/* ---------- 氫原子的電子分布（長度單位：波耳半徑 a0＝52.9 pm） ---------- */
+const A0=52.9,RAD={'1s':r=>Math.exp(-2*r),'2s':r=>(2-r)**2*Math.exp(-r),'2p':r=>r*r*Math.exp(-r),'3s':r=>(27-18*r+2*r*r)**2*Math.exp(-2*r/3),'3p':r=>r*r*(6-r)**2*Math.exp(-2*r/3),'3d':r=>r**4*Math.exp(-2*r/3)};
+const CDF={};
+function dist(o){if(CDF[o])return CDF[o];const D=.01,c=[0];let peak=0,m=0;for(let i=1;i<=4500;i++){const r=(i-.5)*D,v=r*r*RAD[o](r);c.push(c[i-1]+v);if(v>m){m=v;peak=r;}}const T=c[c.length-1],inv=u=>{let a=0,b=c.length-1;while(b-a>1){const h=(a+b)>>1;if(c[h]<u*T)a=h;else b=h;}return (a+(u*T-c[a])/(c[b]-c[a]))*D;};return CDF[o]={peak,inv,r90:inv(.9)};}
+const ANG={s:()=>1,x:(x)=>x*x,y:(x,y)=>y*y,z:(x,y,z)=>z*z,xy:(x,y)=>4*x*x*y*y,xz:(x,y,z)=>4*x*x*z*z,yz:(x,y,z)=>4*y*y*z*z,x2:(x,y)=>(x*x-y*y)**2,z2:(x,y,z)=>((3*z*z-1)/2)**2};
+function sample(o,f){let x,y,z;do{z=Math.random()*2-1;const t=Math.random()*2*Math.PI,q=Math.sqrt(1-z*z);x=q*Math.cos(t);y=q*Math.sin(t);}while(Math.random()>f(x,y,z));const r=dist(o).inv(Math.random());return [x*r,y*r,z*r,r];}
+/* ---------- 軌域二：測量電子的位置 ---------- */
+let found=[];
+function drawFind(){
+  const k=ctx('#c-find',W=>W<600?570:350); if(!k)return; const {g,W,nar}=k,R=nar?150:155,cx=nar?W/2:W*.24,cy=nar?160:172,u=R/(300/A0);
+  g.save();g.beginPath();g.rect(cx-R-4,cy-R-4,2*R+8,2*R+8);g.clip();g.fillStyle='rgba(40,108,100,.5)';found.forEach(p=>{g.beginPath();g.arc(cx+p[0]*u,cy+p[2]*u,found.length<200?2.6:1.6,0,7);g.fill();});g.restore();
+  if(found.length){const p=found[found.length-1];g.beginPath();g.arc(cx+p[0]*u,cy+p[2]*u,4.5,0,7);g.fillStyle=C.org;g.fill();}
+  if(S.ring){g.beginPath();g.arc(cx,cy,u,0,7);g.strokeStyle=C.org;g.lineWidth=2.5;g.setLineDash([6,4]);g.stroke();g.setLineDash([]);}
+  g.beginPath();g.arc(cx,cy,3,0,7);g.fillStyle='#c0392b';g.fill();
+  const bl=100/A0*u;line(g,[[cx-R,cy+R+4],[cx-R+bl,cy+R+4]],C.ink,2.5);txt(g,'100 pm',cx-R+bl+8,cy+R+4);
+  const x0=nar?16:W*.5,w=W-x0-16,yb=nar?510:290,X=d=>x0+w*d/300,N=30,bin=Array(N).fill(0);found.forEach(p=>{const i=Math.floor(p[3]*A0/10);if(i<N)bin[i]++;});const mx=Math.max(8,...bin),hh=nar?130:200;
+  txt(g,'離原子核的距離（次數）',x0,yb-hh-22,{b:1});g.fillStyle=C.teal;bin.forEach((v,i)=>g.fillRect(x0+w*i/N+.5,yb-v/mx*hh,w/N-1,v/mx*hh));line(g,[[x0,yb],[x0+w,yb]],C.ink,1.5);
+  [0,100,200,300].forEach(d=>txt(g,d+(d===300?' pm':''),X(d),yb+18,{a:d===300?'right':d?'center':'left',c:C.mut}));
+  if(S.ring){line(g,[[X(A0),yb],[X(A0),yb-hh-4]],C.org,2.5,[6,4]);txt(g,'波耳 53 pm',X(A0)+8,yb-hh+2,{c:C.org,b:1});}
+  const m=found.length?found.reduce((a,p)=>a+p[3],0)/found.length*A0:0,i=bin.indexOf(Math.max(...bin));
+  $('#r-find').innerHTML='<span>測量 <b>'+found.length.toLocaleString('en-US')+'</b> 次</span>'+(found.length?'<span>這次離原子核 <b>'+(found[found.length-1][3]*A0).toFixed(0)+' pm</b></span>':'')+(found.length>=1000?'<span>最常出現在 <b>'+i*10+'～'+(i*10+10)+' pm</b></span>':'');
+}
+/* ---------- 軌域三：形狀 ---------- */
+let cloud=null,rotA=.5,rotB=.3;
+function drawOrb(){
+  const o=S.orb,l=o[1];$('#g-pd').hidden=l!=='p';$('#g-dd').hidden=l!=='d';
+  const k=ctx('#c-orb',W=>W<600?380:430); if(!k)return; const {g,W,H}=k,f=l==='s'?'s':l==='p'?S.pd:S.dd,key=o+f,d=dist(o);
+  if(!cloud||cloud.key!==key){const p=[];for(let i=0;i<4000;i++)p.push(sample(o,ANG[f]));cloud={key,p};}
+  const cx=W/2,cy=H/2-4,R=Math.min(W,H)/2-22,ext=S.same?20:d.inv(.985),u=R/ext,ca=Math.cos(rotA),sa=Math.sin(rotA),cb=Math.cos(rotB),sb=Math.sin(rotB);
+  const pr=(x,y,z)=>{const X=x*ca+y*sa,Y=-x*sa+y*ca;return [cx+X*u,cy-(z*cb+Y*sb)*u,Y*cb-z*sb];};// z 軸朝上；第三個值越大離觀察者越遠
+  [[1,0,0,'x'],[0,1,0,'y'],[0,0,1,'z']].forEach(a=>{const L=ext*1.02,p=pr(-a[0]*L,-a[1]*L,-a[2]*L),q=pr(a[0]*L,a[1]*L,a[2]*L);line(g,[[p[0],p[1]],[q[0],q[1]]],'#c3cdc8',1.5);txt(g,a[3],q[0]+8,q[1]-6,{c:C.mut,b:1});});
+  cloud.p.map(p=>pr(p[0],p[1],p[2])).sort((a,b)=>b[2]-a[2]).forEach(q=>{const t=Math.max(0,Math.min(1,.5-q[2]/ext/2));g.fillStyle='rgba(40,108,100,'+(.22+.5*t)+')';const s=1.8+t;g.fillRect(q[0]-s/2,q[1]-s/2,s,s);});
+  g.beginPath();g.arc(cx,cy,3,0,7);g.fillStyle='#c0392b';g.fill();
+  const bar=ext*A0>600?500:ext*A0>250?200:100;line(g,[[16,H-18],[16+bar/A0*u,H-18]],C.ink,2.5);txt(g,bar+' pm',22+bar/A0*u,H-18);
+  $('#r-orb').innerHTML='<span>軌域 <b>'+o+(l==='s'?'':'（'+{x:'x',y:'y',z:'z',xy:'xy',xz:'xz',yz:'yz',x2:'x²－y²',z2:'z²'}[f]+'）')+'</b></span><span>最常出現的距離 <b>'+(d.peak*A0).toFixed(0)+' pm</b></span><span>90% 的機會在 <b>'+(d.r90*A0).toFixed(0)+' pm</b> 以內</span>';
+}
+
+/* ---------- 紀錄表 ---------- */
+function table(id,head,rows,key){
+  $(id).innerHTML=rows.length?'<table><tr>'+head.map(h=>'<th>'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</table><button class="btn" style="margin-top:8px" data-wipe="'+key+'">清除紀錄</button>':'';
+}
+function tables(){
+  table('#t-ray',['大氣壓','障礙','磁鐵','觀察'],S.recR,'recR');
+  table('#t-e1',['磁場','射線偏轉','靜電計'],S.rec1,'rec1');
+  table('#t-e2',['真空','上方平板','電壓','光點位置'],S.rec2,'rec2');
+  table('#t-aim',['正電半徑','偏離中心','偏轉角'],S.recA,'recA');
+  table('#t-ang',['角度','閃光數'],S.recN,'recN');
+  table('#t-h',['容器內','閃光數'],S.recH,'recH');
+  table('#t-be',['鈹片','中間','訊號'],S.recB,'recB');
+  table('#t-spec',['光源','看到的光譜'],S.recL,'recL');
+  table('#t-jump',['起點→終點','波長（nm）','種類'],S.jumps.map(q=>[q[0]+' → '+q[1],wl(0,q[0],q[1]).toFixed(0),kind(wl(0,q[0],q[1]))]),'jumps');
+  table('#t-test',['原子','測到','相符'],S.recZ,'recZ');
+  table('#t-mass',S.mshow?['質量','預測','測量','差距']:['質量','氮速度（預測）'],S.mshow?S.recM.map(r=>[r[0],r[1],VN.toFixed(1),Math.abs(r[1]-VN).toFixed(1)]):S.recM,'recM');
+}
+function rec(key,row){const s=JSON.stringify(row);if(!S[key].some(r=>JSON.stringify(r)===s)){S[key].push(row);if(S[key].length>12)S[key].shift();}save();tables();}
+
+/* ---------- 魚骨圖：主軸到拉塞福後分成兩支，延伸放在下方按鈕；滑動做法參考老師的社會科時間軸 ---------- */
+const FISH=[['dalton','1803','道耳頓',[['gay','1808','氣體體積'],['x-faraday','1833','電解']]],['ray','1869','陰極射線',[['x-radio','1896','放射性']]],
+  ['thomson','1897','湯姆森',[['x-saturn','1904','土星模型'],['x-brown','1908','布朗運動'],['x-millikan','1909','油滴']]],['rutherford','1911','拉塞福',[['x-alpha','1908','α 是什麼'],['x-moseley','1913','原子序'],['x-isotope','1913','同位素']]],
+  ['chadwick','1932','查兌克',[['x-blackett','1925','氮變成氧'],['x-quark','1968','夸克']]],['bohr','1913','波耳',[]],['orbital','1926','軌域',[]]];
+const ICON=['<circle cx="16" cy="16" r="11"/><path d="M9.5 13a7 7 0 0 1 5-4"/>','<rect x="3" y="9" width="26" height="14" rx="6"/><path d="M8 12v8M8 16h9l7-3"/>','<circle cx="16" cy="16" r="12"/><path d="M9 12h4M18 10h4M13 21h4M20 18h4M10 17h3"/>','<circle cx="16" cy="16" r="12" stroke-dasharray="3 3"/><circle cx="16" cy="16" r="2.5" fill="currentColor"/><path d="M3 11h26M3 21h9l7-17"/>','<circle cx="12" cy="11" r="5"/><circle cx="21" cy="13" r="5"/><circle cx="11" cy="20" r="5"/><circle cx="20" cy="22" r="5"/><path d="M12 9v4M10 11h4M20 20v4M18 22h4"/>','<circle cx="16" cy="16" r="12"/><circle cx="16" cy="16" r="7"/><circle cx="16" cy="16" r="2.5" fill="currentColor"/><circle cx="23" cy="16" r="2" fill="currentColor"/>','<g fill="currentColor" stroke="none"><circle cx="16" cy="4" r="1.5"/><circle cx="12" cy="7" r="1.5"/><circle cx="19" cy="8" r="1.8"/><circle cx="15" cy="10" r="1.8"/><circle cx="16" cy="13" r="1.3"/><circle cx="16" cy="19" r="1.3"/><circle cx="17" cy="22" r="1.8"/><circle cx="13" cy="24" r="1.8"/><circle cx="20" cy="25" r="1.5"/><circle cx="16" cy="28" r="1.5"/></g>'];
+$('#fb-in').innerHTML='<svg class="bone" id="fb-svg" aria-hidden="true"></svg>'+FISH.map((f,i)=>'<button class="m'+(i>4?' adv':'')+(i===1?' w':'')+'" id="fm'+i+'" data-tab="'+f[0]+'"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">'+ICON[i]+'</svg><div><span>'+f[1]+'</span>'+f[2]+'</div></button>').join('');
+let fbId=0,fbIdx=0,fbPos=null,lastId='';
+const fbN=()=>S.ext?7:5,FY=92,FD=52,PUR='#6a76b4',TEA='#3f8a78';
+const fbW=()=>Math.max($('#fb').clientWidth,1000);
+const fbY=(b,x,W)=>{const u=Math.max(0,Math.min(1,(x-W*.475)/(W*.06)));return FY+b*FD*u*u*(3-2*u);}; // 主軸在拉塞福之後分成上下兩支
+const fbAt=(i,W)=>({b:i<4?0:i===4?-1:1,x:W*[.108,.225,.338,.454,.845,.762,.93][i]});
+function fishDraw(){ // 畫骨架與各站位置；只有寬度或延伸開關改變時才重畫
+  const W=fbW(),n=fbN();let q='';$('#fb-in').style.width=W+'px';
+  const run=(b,a,z,c)=>{let p='';for(let x=a;x<z;x+=4)p+=(p?'L':'M')+x.toFixed(1)+' '+fbY(b,x,W).toFixed(1);return '<path d="'+p+'L'+z.toFixed(1)+' '+fbY(b,z,W).toFixed(1)+'" stroke="'+c+'" stroke-width="3.5" fill="none"/>';};
+  q+='<path d="M10 '+(FY-17)+'L48 '+FY+'L10 '+(FY+17)+'Q22 '+FY+' 10 '+(FY-17)+'Z" fill="#bfe0d3" stroke="#6fa592" stroke-width="2" stroke-linejoin="round"/>'+run(0,48,W*.475,'#7fab9b');
+  const lab=(b,t,c,z)=>{const x=W*.535+6;return run(b,W*.475,x-2,c)+'<text x="'+(x+5)+'" y="'+(FY+b*FD+6)+'" font-size="17" font-weight="700" fill="'+(b<0?'#164b46':'#4d5896')+'">'+t+'</text>'+run(b,x+(b<0?148:114),z,c);};
+  if(n===7)q+=lab(1,'電子在哪裡？',PUR,W*.93);q+=lab(-1,'原子核裡有什麼？',TEA,W*.845);
+  for(let i=0;i<7;i++){const p=fbAt(i,W),m=$('#fm'+i),up=i%2===0,cx=i<4?p.x-36:p.x,cy=i<4?(up?39:145):FY+p.b*FD,w=i===1?140:124;m.hidden=i>=n;m.style.left=(cx-w/2)+'px';m.style.top=(cy-30)+'px';
+    if(i<4)q+='<path d="M'+p.x+' '+FY+'L'+(p.x-18)+' '+(up?66:118)+'" stroke="#7fab9b" stroke-width="3.5"/><circle cx="'+p.x+'" cy="'+FY+'" r="5.5" fill="#fffefa" stroke="#4f8f7e" stroke-width="3"/>';}
+  q+='<g id="fb-ring"><circle r="14" fill="'+C.teal+'" fill-opacity=".22"/><circle r="7" fill="#fff" stroke="'+C.teal+'" stroke-width="5"/></g>';
+  const g=$('#fb-svg');g.setAttribute('width',W);g.setAttribute('height',184);g.innerHTML=q;
+}
+function ringAt(b,x,W){$('#fb-ring').setAttribute('transform','translate('+x.toFixed(1)+' '+fbY(b,x,W).toFixed(1)+')');}
+function fishBar(id){
+  const f=FISH[fbIdx],ext=id!==f[0];$('#fb').classList.toggle('mini',S.fbMini);const mi=$('#fb-mini');mi.textContent=S.fbMini?'展開導覽':'收合導覽';mi.setAttribute('aria-expanded',String(!S.fbMini));
+  $('#fb-now').textContent=(fbIdx+1)+' / '+fbN()+'　'+f[2];$('#fb-prev').disabled=fbIdx<=0;$('#fb-next').disabled=fbIdx>=fbN()-1;
+  $('#fb-x').innerHTML=(ext?'<button class="home" data-tab="'+f[0]+'">↩ 回到'+f[2]+'</button>':'')+f[3].map(e=>'<button class="x" '+(e[0]==='gay'?'data-go':'data-tab')+'="'+e[0]+'"'+(e[0]===id?' aria-current="page"':'')+'>'+e[1]+' '+e[2]+'</button>').join('');
+}
+function fish(jump){
+  if(stage)return;fishBar(lastId);FISH.forEach((f,i)=>$('#fm'+i).classList.toggle('on',i===fbIdx));if(!$('#fb').clientWidth)return;
+  cancelAnimationFrame(fbId);fishDraw();const W=fbW(),box=$('#fb'),to=fbAt(fbIdx,W),from=fbPos&&fbPos.W===W?fbPos:null,s0=box.scrollLeft,s1=Math.max(0,Math.min(W-box.clientWidth,to.x-20-box.clientWidth/2));
+  const fin=()=>{fbPos={b:to.b,x:to.x,W};ringAt(to.b,to.x,W);box.scrollLeft=s1;};
+  if(jump||!from||calm.matches||(from.x===to.x&&from.b===to.b))return fin();
+  const fk=W*.475,back=from.b&&to.b&&from.b!==to.b,d1=back?from.x-fk:0,d=back?d1+to.x-fk:Math.abs(to.x-from.x),t0=performance.now(); // 換支線時先退回分岔點
+  (function go(t){const u=Math.max(0,Math.min(1,(t-t0)/(back?600:350))),e=1-Math.pow(1-u,3),q=d*e;let b=to.b||from.b,x=from.x+(to.x-from.x)*e;if(back){b=q<d1?from.b:to.b;x=q<d1?from.x-q:fk+q-d1;}
+    fbPos={b,x,W};ringAt(b,x,W);box.scrollLeft=s0+(s1-s0)*e;if(u<1)fbId=requestAnimationFrame(go);else fin();})(t0);
+}
+function slideIn(sec,d){ // 新的一站從前進方向滑入
+  if(calm.matches||!sec.animate||!d)return;sec.animate([{transform:'translateX('+d*38+'%)',opacity:0},{transform:'none',opacity:1}],{duration:360,easing:'cubic-bezier(.2,.8,.3,1)'});}
+
+/* ---------- 介面 ---------- */
+const stopPump=()=>cancelAnimationFrame(pumpId);
+function unjump(){S.jumped=false;save();drawJump();}
+const panes=(n,k)=>()=>{stopPump();[0,1,2,3].forEach(i=>{const e=$('#'+n+i);if(e)e.hidden=S[k]!==String(i);});drawAll();};
+const DRAW={vac:drawRay,obs:drawRay,mag:drawRay,hv:drawE2,pol:drawE2,gas:drawE3,met:drawE3,exp:panes('exp','exp'),rexp:panes('rexp','rexp'),cexp:panes('cexp','cexp'),gmod:()=>{S.review=false;save();drawGold();},bexp:panes('bexp','bexp'),oexp:panes('oexp','oexp'),lamp:drawSpec,n1:unjump,n2:unjump,atom:drawTest,slit:()=>{hits=[];stopPump();drawWave();},orb:drawOrb,pd:drawOrb,dd:drawOrb,view:zoomTo,hgas:drawH,be:drawBe,shield:drawBe};
+function segs(){$$('[data-seg]').forEach(s=>s.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(S[s.dataset.seg])===b.dataset.v)));}
+
+/* ---------- 粒子模擬（預設關閉，不存檔；先看靜態圖，按播放才動） ---------- */
+const PS={dal:{on:false,p:0,to:0,end:2,draw:()=>drawPD()},gl:{on:false,p:0,to:0,end:1,cut:0,draw:()=>drawGL('gl')},av:{on:false,p:0,to:0,end:1,draw:()=>drawGL('av')},ray:{on:false,t:0,draw:()=>drawRay()},e2:{on:false,t:0,draw:()=>drawE2()},be:{on:false,t:0,draw:()=>drawBe()},mass:{on:false,p:0,to:0,end:1,draw:()=>drawPM()},brown:{on:false,t:0,water:1,draw:()=>drawBrown()},fara:{on:false,p:0,to:0,end:2,dur:3.4,draw:()=>drawFara()}};
+const PSC={dal:'#c-pd',gl:'#c-gl',av:'#c-av',ray:'#c-ray',e2:'#c-e2',be:'#c-be',mass:'#c-pm',brown:'#c-brown',fara:'#c-fara'};
+const hsh=n=>{const x=Math.sin(n*12.9898+4.1)*43758.5453;return x-Math.floor(x);},tri=(p,L)=>{p=((p%(2*L))+2*L)%(2*L);return p<L?p:2*L-p;},cl=x=>Math.max(0,Math.min(1,x)),lp=(a,b,u)=>a+(b-a)*u,ez=u=>u*u*(3-2*u);
+let psId=0,psT=0;
+function psLoop(now){psId=0;const dt=Math.min(.05,(now-psT)/1000);psT=now;let any=false;
+  for(const k in PS){const q=PS[k];if(!q.play)continue;if(!$(PSC[k]).clientWidth){q.play=false;psUI();continue;}
+    if(q.end){q.p=q.p<q.to?Math.min(q.to,q.p+dt/(q.dur||2.2)):q.to;if(q.p===q.to)q.play=false;}else q.t+=dt;
+    q.draw();if(q.play)any=true;else psUI();}
+  if(any)psId=requestAnimationFrame(psLoop);}
+function psRun(){if(!psId){psT=performance.now();psId=requestAnimationFrame(psLoop);}}
+function psSet(k,on){const q=PS[k];if(k==='brown')bro=null;q.on=on;q.play=false;if(q.end){q.p=q.to=0;}else q.t=0;psUI();}
+function psUI(){for(const k in PS){const q=PS[k];$('[data-ps='+k+']').checked=q.on;$('[data-psin='+k+']').hidden=!q.on;$('[data-psnote='+k+']').hidden=!q.on;
+    const b=$('[data-psplay='+k+']');b.textContent=q.play&&!q.end?'❚❚ 暫停':'▶ 播放';
+    $$('[data-psstep^="'+k+':"]').forEach(e=>e.setAttribute('aria-pressed',String(q.to===+e.dataset.psstep.split(':')[1])));}
+  $('#c-dalton').hidden=PS.dal.on;$('#c-pd').hidden=!PS.dal.on;
+  $('#c-mass').hidden=PS.mass.on;$('#c-pm').hidden=!PS.mass.on;$('#c-brown').hidden=!PS.brown.on;$('#c-fara').hidden=!PS.fara.on;$$('[data-water]').forEach(e=>e.setAttribute('aria-pressed',String(PS.brown.water===+e.dataset.water)));
+  for(const k of ['gl','av']){$('#c-'+k).hidden=!PS[k].on;$('#'+k+'-fig').hidden=PS[k].on;}
+  $$('[data-cut]').forEach(e=>e.setAttribute('aria-pressed',String(PS.gl.cut===+e.dataset.cut)));psNote();}
+const LEG=a=>a.map(q=>'<i style="background:'+q[0]+'"></i>'+q[1]).join('');
+const PC={O:'#f1c86a',NO:'#b0522a',N:'#d5ddd6',ox:'#c0392b',gas:'#7b6288',pb:'#8f999f',c:'#59636a',ag:'#c5ced4',cu:'#c9793f'},PU='#6b4fa0';
+function psNote(){
+  const put=(k,h)=>{const e=$('[data-psnote='+k+']');if(PS[k].on&&e.innerHTML!==h)e.innerHTML=h;};
+  put('dal',LEG([[PC.O,'氧'],[PC.NO,'一氧化氮'],[PC.N,'其他氣體']])+'<small>畫的是道耳頓當時的想法，不是今日的分子圖。他認為不同氣體的粒子大小不同，所以同體積的顆數也不同。粒子大小與數目為示意。</small>');
+  const g=PS.gl,tail='<small>粒子大小為示意。反應前後同溫、同壓。</small>',col=LEG([['#fff','氫'],[PC.ox,'氧']]);
+  put('gl',col+(g.to&&!g.play?(g.cut?'<br>裝滿 <b>2</b> 份（實驗測得 2 份）。每個水粒子：氫 1 顆、氧 <b>半顆</b>。':'<br>裝滿 <b>1</b> 份（實驗測得 2 份）。每個水粒子：氫 2 顆、氧 1 顆。'):'<br>每份放 4 顆原子。')+tail);
+  const a=PS.av;put('av',col+(a.to&&!a.play?'<br>裝滿 <b>2</b> 份（實驗測得 2 份）。每個水分子：氫原子 2 顆、氧原子 1 顆。':'<br>每份放 4 個分子。')+tail);
+  put('ray','空氣分子平均飛 <b>'+['0.07 微米','7 微米','0.7 公釐','7 公分'][+S.vac]+'</b> 才會撞到另一個分子。氣體越稀，射線的微粒也越不容易撞到氣體分子。<br>'+LEG([[PC.gas,'氣體分子'],[C.teal,'射線的微粒']])+(S.vac==='0'?'<br>電流通不過，沒有射線。':'')+'<small>氣體每級其實相差 100 倍，圖中的數目為示意。把射線畫成微粒是今日的看法，當時還在爭論。</small>');
+  const on=S.v2>0;put('e2',LEG([[PC.gas,'氣體分子'],[C.org,'帶正電'],[C.teal,'帶負電'],[C.ray,'射線的微粒']])+'<br>'+(!on?'平板沒有電壓。':S.hv==='0'?'帶電粒子聚到平板旁，抵消中間的電場。射線受到的推力幾乎是 <b>0</b>。':'氣體極少，電場沒有被抵消。射線被推向 <b>正極板</b>。')+'<small>粒子大小、數目與速度為示意，真實粒子小得多，也快得多。</small>');
+  const sh=S.shield,bn=[PU,'未知射線的微粒'];put('be',(S.be==='0'?'不放鈹片，沒有未知射線。':sh==='0'?LEG([bn])+'<br>沒有擋板，直接進入游離室。':sh==='1'?LEG([bn,[PC.pb,'鉛的原子核'],[C.org,'α 粒子（對照）']])+'<br>微粒不帶電，多半直接穿過。α 粒子帶正電，很快就停下。':LEG([bn,['#fff','氫的原子核（質子）'],[PC.c,'碳的原子核']])+'<br>多數直接穿過，少數撞上氫，把質子撞出來。質子帶電，容易測到。')+'<small>原子核放大非常多，實際上幾乎都是空隙，撞上的機會也比圖中少。</small>');
+  const M=S.mass,v0=VH*(M+1)/(2*M),aft=m=>v0*(M-m)/(M+m),say=v=>Math.abs(v)<.05?'停下':v>0?'繼續向前 <b>'+v.toFixed(1)+'</b>':'彈回 <b>'+(-v).toFixed(1)+'</b>';put('mass',LEG([[PU,'微粒（質量 '+M.toFixed(2)+'）'],['#c0392b','原子核']])+'<br>撞前，微粒的速度都是 <b>'+v0.toFixed(1)+'</b>。'+(PS.mass.to&&!PS.mass.play?'<br>撞氫後，微粒'+say(aft(1))+'；撞氮後，微粒'+say(aft(14))+'。':'')+'<small>速度單位：10⁶ 公尺／秒。只算正面碰撞；球的大小為示意，移動快慢依計算結果的比例。</small>');
+  put('brown',LEG([['#e0a44a','樹脂顆粒']].concat(PS.brown.water?[['#5b93c4','水分子']]:[]))+'<br>水分子從四面八方撞來，每一刻各方向撞擊的力道不會剛好抵消，顆粒就晃動。<small>深色線是顆粒中心走過的路徑。真實的顆粒直徑約是水分子的 1400 倍，每秒被撞的次數也多得多。圖中的水分子放大很多。</small>');
+  const fe=PS.fara.play?null:PS.fara.to*2;put('fara',LEG([[PC.ag,'銀'],[PC.cu,'銅'],[C.teal,'電子']])+'<br>'+(fe?'兩槽都通過 <b>'+fe+'</b> 個電子。負極多了銀 <b>'+fe+'</b> 顆、銅 <b>'+fe/2+'</b> 顆。':'銀離子帶 1 份正電，銅離子帶 2 份正電。兩槽串聯，通過的電子一樣多。')+'<small>用今日的看法畫，法拉第當時還不知道離子和電子。負離子不參加反應，沒有畫出。粒子大小與數目為示意。</small>');
+}
+function ball(g,x,y,r,c,sg){g.beginPath();g.arc(x,y,r,0,7);g.fillStyle=c;g.fill();if(sg==null){g.strokeStyle=C.ink;g.lineWidth=1.5;g.stroke();return;}
+  if(!sg)return;g.strokeStyle='#fff';g.lineWidth=Math.max(1.5,r*.28);g.beginPath();g.moveTo(x-r*.55,y);g.lineTo(x+r*.55,y);if(sg==='+'){g.moveTo(x,y-r*.55);g.lineTo(x,y+r*.55);}g.stroke();}
+function drawPD(){
+  if(!PS.dal.on)return;const k=ctx('#c-pd',()=>430);if(!k)return;const {g,W}=k,p=PS.dal.p,m=ez(cl(p)),d=ez(cl(p-1)),K=1.35,y0=62,yB=y0+172*K+62,r=9.5;
+  [['細管',36,1],['寬瓶',72,2]].forEach((q,i)=>{
+    const cw=W/2,vw=Math.min(cw-28,250),x=cw*i+(cw-vw)/2,G0=(100+q[1])*K,G=lp(G0,80*K,d),X=c=>x+vw*(c+.5)/5;
+    txt(g,q[0],x+vw/2,16,{a:'center',b:1,s:18});txt(g,'氣體 '+Math.round(lp(100+q[1],80,d))+' 份',x+vw/2,40,{a:'center',c:C.mut});
+    g.fillStyle='#d9ebf5';g.fillRect(x-12,yB-22,vw+24,34);g.fillRect(x,y0+G,vw,yB-y0-G);
+    if(m<1){g.globalAlpha=1-m;line(g,[[x,y0+100*K],[x+vw,y0+100*K]],'#8b9692',1.5,[5,4]);g.globalAlpha=1;}
+    for(let c=0;c<5;c++){const sl=(c*2)%5,cH=2*r*(q[2]+1),free=(G0-4*27-cH)/2;let row=0;
+      for(let j=0;j<5;j++){const y1=y0+13.5+27*j;if(j===sl)continue;const y2=y0+free+13.5+27*row+(row>=sl?cH:0),y3=y0+13.5+27*row;ball(g,X(c),lp(lp(y1,y2,m),y3,d),r,PC.N);row++;}
+      const oy1=y0+13.5+27*sl,oy2=y0+free+27*sl+cH/2+(q[2]===1?-r:0),wy=yB-(c%2?112:52)+(q[2]===1?-r:0),oy=lp(lp(oy1,oy2,m),wy,d);
+      for(let n=0;n<q[2];n++){const ny1=y0+100*K+(n+.5)*36*K,ny2=oy2+(n?-1:1)*2*r;ball(g,X(c),lp(lp(ny1,ny2,m),wy+(n?-1:1)*2*r,d),r,PC.NO);}
+      ball(g,X(c),oy,r,PC.O);}
+    line(g,[[x,yB],[x,y0],[x+vw,y0],[x+vw,yB]],C.glass,3);
+    if(m===1){const T='一氧化氮 '+5*q[2]+' 顆',o={a:'center',b:1,s:17};if(cw<240){txt(g,'氧 5 顆',x+vw/2,yB+30,o);txt(g,T,x+vw/2,yB+54,o);}else txt(g,'氧 5 顆：'+T,x+vw/2,yB+36,o);}});
+}
+function drawGL(id){
+  const q=PS[id];if(!q.on)return;const k=ctx('#c-'+id,()=>338);if(!k)return;const {g,W,nar}=k,B=id==='av',cut=q.cut,u=ez(q.p),gp=nar?12:44,bw=Math.min(150,(W-16-2*gp)/3),bh=104,y1=34,y2=222;
+  const x3=j=>W/2+(j-1)*(bw+gp)-bw/2,x2=j=>W/2+(j?gp/2:-gp/2-bw),Q=(x,y,i)=>[x+bw*(i%2?.75:.25),y+bh*(i>1?.75:.25)];
+  const box=(x,y,dash)=>{rr(g,x,y,bw,bh,10);g.fillStyle='#fbfcfa';g.fill();g.strokeStyle='#65716e';g.lineWidth=2;g.setLineDash(dash?[6,5]:[]);g.stroke();g.setLineDash([]);};
+  ['氫 1 份','氫 1 份','氧 1 份'].forEach((t,j)=>{box(x3(j),y1);txt(g,t,x3(j)+bw/2,18,{a:'center'});if(j)txt(g,'＋',x3(j)-gp/2,y1+bh/2,{a:'center',s:nar?14:20});});
+  txt(g,'↓',W/2,162,{a:'center',s:22});
+  [0,1].forEach(j=>{box(x2(j),y2,1);txt(g,'水蒸氣 1 份',x2(j)+bw/2,204,{a:'center'});});
+  const mv=(a,b)=>[lp(a[0],b[0],u),lp(a[1],b[1],u)],ro=Math.min(13,bw*.1),rh=ro*.78;
+  const H=(a,b)=>{const c=mv(a,b);ball(g,c[0],c[1],rh,'#fff');},O=(a,b)=>{const c=mv(a,b);ball(g,c[0],c[1],ro,PC.ox);};
+  const wat=(c)=>[[c[0],c[1]-4],[c[0]-ro*.95,c[1]+ro*.8],[c[0]+ro*.95,c[1]+ro*.8]];
+  if(B){for(let i=0;i<8;i++){const w=wat(Q(x2(i>>2),y2,i%4)),h=Q(x3(i>>2),y1,i%4),o=Q(x3(2),y1,i>>1);O([o[0]+(i%2?1:-1)*ro*.9,o[1]],w[0]);H([h[0]-rh*.9,h[1]],w[1]);H([h[0]+rh*.9,h[1]],w[2]);}}
+  else if(cut){for(let i=0;i<8;i++){const c=Q(x2(i>>2),y2,i%4),sd=i%2?1:-1,o=Q(x3(2),y1,i>>1),e=mv([o[0]+sd*2*(q.p>0?1:0),o[1]],[c[0]+(sd>0?2:ro+2),c[1]]);
+      g.beginPath();g.arc(e[0],e[1],ro,sd>0?-Math.PI/2:Math.PI/2,sd>0?Math.PI/2:Math.PI*1.5);g.closePath();g.fillStyle=PC.ox;g.fill();if(q.p>0){g.strokeStyle=C.ink;g.lineWidth=1.5;g.stroke();}
+      H(Q(x3(i>>2),y1,i%4),[c[0]-rh,c[1]]);}
+    if(!q.p)for(let i=0;i<4;i++){const o=Q(x3(2),y1,i);ball(g,o[0],o[1],ro,PC.ox);}}
+  else{for(let i=0;i<4;i++){const w=wat(Q(x2(0),y2,i));O(Q(x3(2),y1,i),w[0]);H(Q(x3(0),y1,i),w[1]);H(Q(x3(1),y1,i),w[2]);}if(q.p===1)txt(g,'空的',x2(1)+bw/2,y2+bh/2,{a:'center',c:C.org,b:1,s:18});}
+}
+function gasRay(g,o){ // 疊在克魯克斯管上：氣體分子與射線的微粒
+  const t=PS.ray.t,n=Math.round([230,110,34,4][o.v]*(o.nar?.6:1));
+  for(let i=0;i<n;i++){const a=hsh(i*3+1)*6.28,sp=22+20*hsh(i*3+7);ball(g,o.x0+6+tri(hsh(i)*2*o.tw+Math.cos(a)*sp*t,o.tw-12),o.y0+5+tri(hsh(i+500)*2*o.h+Math.sin(a)*sp*t,o.h-10),2.6,PC.gas,'');}
+  if(!o.v)return;
+  for(let i=-6;i<=6;i++){const dy=i/6*o.half,y=x=>o.cy+dy+o.bend(x),s0=o.catx+8,e=hsh(i+40);
+    if(o.v<3){const L=o.v===1?14+o.tw*.07*e:o.tw*(.14+.3*e),s=(t*150+hsh(i+90)*(L+60))%(L+60),x=s0+Math.min(s,L);
+      line(g,[[s0,y(s0)],[x,y(x)]],'rgba(40,108,100,.45)',1.5);
+      if(s<L)ball(g,x,y(x),4.5,C.teal,'-');else{for(let j=0;j<6;j++){const z=j*Math.PI/3;line(g,[[x+5*Math.cos(z),y(x)+5*Math.sin(z)],[x+10*Math.cos(z),y(x)+10*Math.sin(z)]],C.org,2);}ball(g,x,y(x),3.4,PC.gas,'');}}
+    else{const L=(S.obs==='1'&&Math.abs(dy)<o.bar?o.ox:o.x1-9)-s0;for(let j=0;j<3;j++){const x=s0+((t*190+(j+hsh(i+90))*L/3)%L);ball(g,x,y(x),4.5,C.teal,'-');}}}
+}
+function gasE2(g,o){ // 主圖下方：放大兩片平板之間
+  const t=PS.e2.t,x=14,w=o.W-28,y0=o.H+44,h=180,ym=y0+h/2,up=+S.pol>0,V=S.v2,A=S.hv==='0',gy=o.cy+P.d/2*o.sc+4;
+  line(g,[[o.a,gy],[x,y0-6]],'#8b9692',1.2,[4,4]);line(g,[[o.b,gy],[x+w,y0-6]],'#8b9692',1.2,[4,4]);
+  g.fillStyle='#fff';g.fillRect(o.W/2-84,o.H+12,168,24);txt(g,'放大：平板之間',o.W/2,o.H+24,{a:'center',b:1});
+  g.fillStyle='#fbfcfa';g.fillRect(x,y0,w,h);
+  [[y0,up],[y0+h,!up]].forEach(q=>{line(g,[[x,q[0]],[x+w,q[0]]],V?(q[1]?C.org:C.teal):'#7a8582',7);if(V)badge(g,x+w-14,q[0]+(q[0]===y0?18:-18),q[1]?'+':'−',q[1]?C.org:C.teal);});
+  for(let i=0;i<(A?24:2);i++){const a=hsh(i*5+2)*6.28,sp=16+14*hsh(i+9);ball(g,x+8+tri(hsh(i+20)*2*w+Math.cos(a)*sp*t,w-16),y0+10+tri(hsh(i+70)*2*h+Math.sin(a)*sp*t,h-20),4,PC.gas,'');}
+  if(A)[1,-1].forEach(c=>{const top=(c<0)===up,yp=top?y0+16:y0+h-16,col=c>0?C.org:C.teal,sg=c>0?'+':'-',n=Math.round(V/25),dir=top?-1:1;
+    for(let i=0;i<n;i++)ball(g,x+18+(w-66)*(i+.5)/Math.max(n,1)+3*Math.sin(t*3+i*2),yp-dir*(i%2?13:0)+2*Math.cos(t*4+i),7,col,sg);
+    for(let i=0;i<3;i++){const f=(hsh(i+(c>0?30:60))+t*.3)%1,xx=x+w*(.12+.27*i+(c>0?.1:0));ball(g,xx,V?lp(ym+dir*12,yp-dir*20,f):ym+c*26+8*Math.sin(t*2+i),7,col,sg);}});
+  const ex=o.y/P.D*P.L/2/(P.d/2)*(h/2),Y=f=>ym-ex*f*f,pts=[];for(let f=0;f<=1.001;f+=.05)pts.push([x+w*f,Y(f)]);line(g,pts,'rgba(47,168,79,.55)',2);
+  for(let i=0;i<6;i++){const f=((i+.4)/6+t*.3)%1;ball(g,x+w*f,Y(f),6,C.ray,'-');}
+  if(o.y){const d=o.y>0?-1:1,L=14+34*V/P.V;[.3,.62].forEach(f=>{const xx=x+w*f,yy=Y(f)+d*10;line(g,[[xx,yy],[xx,yy+d*L]],C.ink,3);arrowHead(g,xx,yy+d*L,d*Math.PI/2,C.ink,8);});txt(g,'推力',x+w*.3+10,Y(.3)+d*(12+L/2));}
+}
+
+function gasBe(g,W){ // 主圖下方：放大擋板內部
+  const t=PS.be.t,x=14,w=W-28,y0=376,h=166,sh=S.shield,xa=x+w*.13,xb=x+w*.87,Y=i=>y0+22+i*34;
+  txt(g,sh==='0'?'放大：沒有擋板':'放大：'+(sh==='1'?'鉛板':'石蠟')+'內部',W/2,y0-16,{a:'center',b:1});
+  g.fillStyle='#fbfcfa';g.fillRect(x,y0,w,h);
+  if(sh!=='0'){g.fillStyle=sh==='1'?'#e3e8ea':'#f8f1d6';g.fillRect(xa,y0,xb-xa,h);}
+  const rows=sh==='1'?3:4,hx=[0,.44,.62,0];
+  if(sh==='1')for(let c=0;c<6;c++)for(let k=0;k<4;k++)ball(g,xa+(xb-xa)*(c+.5+(k%2?.28:-.12))/6,y0+5+k*34+(k===3?16:0),9,PC.pb);
+  if(sh==='2')for(let c=0;c<7;c++)for(let k=0;k<5;k++)ball(g,xa+(xb-xa)*(c+.5+(k%2?.2:-.15))/7,y0+6+k*34+(k===4?4:0),(c+k)%3?5:8,(c+k)%3?'#fff':PC.c);
+  const pu=(a,b,c,d)=>line(g,[[a,b],[c,d]],'rgba(107,79,160,.45)',1.5,[5,5]),on=S.be==='1';
+  if(on)for(let i=0;i<rows;i++){const u=(t*.2+[.3,.84,.93,.62][i])%1,X=x+w*u,y=Y(i);
+    if(sh==='1'&&i===1){const f=.5,xc=x+w*f,L=Math.min(w*(1-f),66/.5),yy=q=>y+(q-xc)*.5;ball(g,xc+12,y-9,9,PC.pb);pu(x,y,xc,y);pu(xc,y,xc+L,yy(xc+L));const e=Math.min(X,xc+L);ball(g,e,X<xc?y:yy(e),6,PU,'');}
+    else if(sh==='2'&&(i===1||i===2)){const xc=x+w*hx[i],hit=X>xc;pu(x,y,xc,y);line(g,[[xc+12,y],[x+w-8,y]],'rgba(192,57,43,.55)',2);arrowHead(g,x+w-8,y,0,'#c0392b',7);
+      ball(g,hit?xc+(X-xc)*.02:X,y,6,PU,'');const px=hit?X+12:xc+12;ball(g,Math.min(px,x+w-6),y,6,'#fff');if(hit){g.strokeStyle='#c0392b';g.lineWidth=2;g.beginPath();const q=Math.min(px,x+w-6);g.moveTo(q-3.5,y);g.lineTo(q+3.5,y);g.moveTo(q,y-3.5);g.lineTo(q,y+3.5);g.stroke();}}
+    else{pu(x,y,x+w,y);ball(g,X,y,6,PU,'');}}
+  if(on&&sh==='1'){const y=y0+149,xs=xa+16,u=(t*.2+.5)%1;line(g,[[x,y],[xs,y]],C.org,2);ball(g,Math.min(xs,x+(xs-x)*u*2),y,7,C.org,'+');txt(g,'α 停在這裡',xs+14,y,{c:C.org,b:1});}
+}
+function drawPM(){
+  if(!PS.mass.on)return;const k=ctx('#c-pm',()=>330);if(!k)return;const {g,W}=k,p=PS.mass.p,M=S.mass,v0=VH*(M+1)/(2*M),rn=11*Math.cbrt(M),un=.5*W;
+  [[1,'撞氫（質量 1）',86],[14,'撞氮（質量 14）',242]].forEach(q=>{const [m,t,y]=q,rt=11*Math.cbrt(m),xt=W*(m>1?.56:.42),xn=xt-rt-rn,va=v0*(M-m)/(M+m),vt=v0*2*M/(M+m),a=Math.max(0,p-.5),b=Math.max(0,.5-p);
+    txt(g,t,12,y-62,{b:1});line(g,[[12,y+rt+6],[W-12,y+rt+6]],C.line,2);
+    g.setLineDash([4,4]);g.strokeStyle=C.mut;g.lineWidth=1.2;g.beginPath();g.arc(xt,y,rt,0,7);g.stroke();g.setLineDash([]);
+    const x1=xn-b*un+a*un*va/v0,x2=xt+a*un*vt/v0;ball(g,x1,y,rn,PU,'');ball(g,x2,y,rt,'#c0392b','');if(m>1)txt(g,'氮',x2,y+1,{a:'center',c:'#fff',b:1});
+    const lab=(v,x,r,c)=>{if(Math.abs(v)<.05){txt(g,'停下',x,y-r-14,{a:'center',c,b:1});return;}const d=Math.sign(v),e=x+d*(r+6),L=8+18*Math.abs(v)/v0;line(g,[[e,y],[e+d*L,y]],c,3);arrowHead(g,e+d*L,y,d>0?0:Math.PI,c,7);txt(g,Math.abs(v).toFixed(1),Math.max(24,Math.min(W-26,x)),y-r-14,{a:'center',c,b:1});};
+    if(p===0)lab(v0,x1,rn,PU);if(p===1){lab(va,x1,rn,PU);lab(vt,x2,rt,'#c0392b');}});
+  txt(g,'數字：速度（10⁶ 公尺／秒）',12,316,{c:C.mut});
+}
+let bro=null;
+function drawBrown(){ // 二維彈性碰撞：小球撞大球，晃動由碰撞算出
+  const q=PS.brown;if(!q.on)return;const k=ctx('#c-brown',()=>340);if(!k)return;const {g,W,H}=k,R=30,r=4,MB=8,n=Math.round(W*H/900);
+  if(!bro||bro.W!==W){bro={W,t:q.t,x:W/2,y:H/2,vx:0,vy:0,tr:[[W/2,H/2]],hit:[],m:[]};for(let i=0;i<n;i++){let x,y,j=0;do{x=r+hsh(i*7+j)*(W-2*r);y=r+hsh(i*11+j+300)*(H-2*r);j+=.37;}while(Math.hypot(x-W/2,y-H/2)<R+r+2);const a=hsh(i*3+900)*6.283,v=110*(.6+.8*hsh(i+77));bro.m.push([x,y,v*Math.cos(a),v*Math.sin(a)]);}}
+  const b=bro;let dt=q.t-b.t;b.t=q.t;
+  for(;dt>1e-6;dt-=.0125){const h=Math.min(dt,.0125);b.x+=b.vx*h;b.y+=b.vy*h;if(b.x<R){b.x=R;b.vx=Math.abs(b.vx);}if(b.x>W-R){b.x=W-R;b.vx=-Math.abs(b.vx);}if(b.y<R){b.y=R;b.vy=Math.abs(b.vy);}if(b.y>H-R){b.y=H-R;b.vy=-Math.abs(b.vy);}
+    for(const m of b.m){m[0]+=m[2]*h;m[1]+=m[3]*h;if(m[0]<r){m[0]=r;m[2]=Math.abs(m[2]);}if(m[0]>W-r){m[0]=W-r;m[2]=-Math.abs(m[2]);}if(m[1]<r){m[1]=r;m[3]=Math.abs(m[3]);}if(m[1]>H-r){m[1]=H-r;m[3]=-Math.abs(m[3]);}
+      const dx=m[0]-b.x,dy=m[1]-b.y,d=Math.hypot(dx,dy);if(d<R+r&&d>0){const nx=dx/d,ny=dy/d,vr=(m[2]-b.vx)*nx+(m[3]-b.vy)*ny;if(vr<0){const J=2*vr/(1+1/MB);m[2]-=J*nx;m[3]-=J*ny;b.vx+=J*nx/MB;b.vy+=J*ny/MB;b.hit.push([b.t,nx]);}m[0]=b.x+nx*(R+r);m[1]=b.y+ny*(R+r);}}}
+  const e=b.tr[b.tr.length-1];if(Math.hypot(e[0]-b.x,e[1]-b.y)>1.5)b.tr.push([b.x,b.y]);if(b.tr.length>900)b.tr.shift();b.hit=b.hit.filter(z=>b.t-z[0]<1);
+  g.fillStyle='#eef5fa';g.fillRect(0,0,W,H);
+  if(q.water)b.m.forEach(m=>ball(g,m[0],m[1],r,'#5b93c4',''));ball(g,b.x,b.y,R,'#e0a44a');if(b.tr.length>1)line(g,b.tr,'#7a2f12',2);ball(g,b.x,b.y,3,'#7a2f12','');
+  if(q.water){g.fillStyle='rgba(255,255,255,.88)';g.fillRect(8,8,256,30);txt(g,'最近 1 秒：左側撞 '+b.hit.filter(z=>z[1]<0).length+'　右側撞 '+b.hit.filter(z=>z[1]>=0).length,16,24);}
+}
+function drawFara(){
+  const q=PS.fara;if(!q.on)return;const k=ctx('#c-fara',()=>370);if(!k)return;const {g,W,nar}=k,p=q.p,u=Math.min(1,Math.floor(p+1e-9)),v=p-u,yT=122,yB=300,bw=Math.min(nar?W/2-14:250,W/2-14),bx=[W/4-bw/2+(nar?0:W*.02),W*3/4-bw/2-(nar?0:W*.02)],ew=12,rr0=nar?12:13;
+  const cx=i=>bx[i]+16,ax=i=>bx[i]+bw-16;
+  const pathA=[[W/2-12,34],[cx(0),34],[cx(0),yT+6]],pathL=[[ax(0),yT+6],[ax(0),92],[cx(1),92],[cx(1),yT+6]],pathB=[[ax(1),yT+6],[ax(1),34],[W/2+12,34]];
+  [pathA,pathL,pathB].forEach(a=>line(g,a,C.ink,2.5));line(g,[[W/2-8,24],[W/2-8,44]],C.ink,6);line(g,[[W/2+8,14],[W/2+8,54]],C.ink,3);txt(g,'電池',W/2,66,{a:'center'});
+  const along=(a,f)=>{let L=0;const l=a.slice(1).map((z,i)=>{const d=Math.hypot(z[0]-a[i][0],z[1]-a[i][1]);L+=d;return d;});let d=f*L;for(let i=0;i<l.length;i++){if(d<=l[i]||i===l.length-1){const z=cl(d/l[i]);return [lp(a[i][0],a[i+1][0],z),lp(a[i][1],a[i+1][1],z)];}d-=l[i];}};
+  ['銀','銅'].forEach((nm,i)=>{const x=bx[i],col=i?PC.cu:PC.ag;g.fillStyle=i?'#dcecf6':'#edf3f5';g.fillRect(x,yT+26,bw,yB-yT-26);line(g,[[x,yT],[x,yB],[x+bw,yB],[x+bw,yT]],C.glass,3);
+    [cx(i),ax(i)].forEach((z,j)=>{g.fillStyle=col;g.fillRect(z-ew/2,yT+4,ew,yB-yT-22);g.strokeStyle=C.ink;g.lineWidth=1.2;g.strokeRect(z-ew/2,yT+4,ew,yB-yT-22);txt(g,j?'正極':'負極',z,yB+18,{a:'center',c:j?C.org:C.teal,b:1});});
+    txt(g,nm+'的電解槽',x+bw/2,yB+44,{a:'center',b:1});
+    const N=i?2:4,per=i?1:2,wy=yT+44,gapY=(yB-24-wy)/3,sl=j=>wy+(i?(j*2+.5):j)*gapY,R=rr0,ion=(a,b)=>{ball(g,a,b,R,col);txt(g,i?'2+':'+',a,b+1,{a:'center',b:1,s:16});},atom=(a,b)=>ball(g,a,b,R-2,col);
+    for(let j=0;j<N;j++){const un=Math.floor(j/per),f=p>=un+1?1:un===u?cl(v):0,y=sl(j),xc=cx(i)+ew/2+R-2,xa=ax(i)-ew/2-R+2,home=x+bw*(j%2?.52:.4),h2=x+bw*(j%2?.68:.6);
+      const m=ez(cl(f/.75));if(f<.75)ion(lp(home,xc,m),y);else atom(xc,y);
+      if(f<=0)atom(xa,y);else ion(lp(xa,h2,ez(f)),y+(f>0?0:0));}});
+  if(v>0&&v<.75)[pathA,pathL,pathB].forEach(a=>[0,.16].forEach(o=>{const z=along(a,cl(v/.75*1.16-o));ball(g,z[0],z[1],7,C.teal,'-');}));
+}
+$$('[data-water]').forEach(e=>e.onclick=()=>{PS.brown.water=+e.dataset.water;psUI();drawBrown();});
+$$('[data-ps]').forEach(e=>e.onchange=()=>{const k=e.dataset.ps;if(k==='ray'&&e.checked&&ray3)setRay3(false);psSet(k,e.checked);drawAll();});
+$$('[data-psplay]').forEach(e=>e.onclick=()=>{const k=e.dataset.psplay,q=PS[k];if(q.end){q.p=0;q.to=q.end;q.play=true;}else q.play=!q.play;psUI();if(q.play)psRun();});
+$$('[data-psstep]').forEach(e=>e.onclick=()=>{const [k,n]=e.dataset.psstep.split(':'),q=PS[k];q.to=+n;q.play=q.to>q.p&&!calm.matches;if(!q.play)q.p=q.to;psUI();if(q.play)psRun();else q.draw();});
+$$('[data-cut]').forEach(e=>e.onclick=()=>{PS.gl.cut=+e.dataset.cut;PS.gl.p=PS.gl.to=0;PS.gl.play=false;psUI();PS.gl.draw();});
+function drawAll(){drawBrown();drawFara();drawDalton();drawRay();drawE1();drawE2();drawE3();drawGold();drawAim();drawAng();drawH();drawBe();drawMass();drawSpec();drawJump();drawTest();drawWave();drawFind();drawOrb();}
+function tab(id,push){let sec=[...$$('main>section')].find(s=>s.id===id);if(sec&&sec.dataset.main&&!S.ext)sec=$('#'+sec.dataset.main);if(sec&&sec.dataset.adv&&!S.ext)sec=$('#chadwick');stopPump();id=sec?sec.id:'dalton';$$('.tl [data-tab]').forEach(b=>b.dataset.tab===id?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));$$('main>section').forEach(s=>s.hidden=s.id!==id);if(job&&id!=='rutherford')stopGold();const main=$('#'+id).dataset.main;$('#evo').hidden=!!main;const mi=MAINS.indexOf(main||id);$('#st-name').textContent=FISH[mi][2]+(main?'（延伸）':'');$('#st-prev').disabled=mi<=0;$('#st-next').disabled=mi>=(S.ext?6:4);if(push){try{history.replaceState(null,'','#'+id);}catch(e){}window.scrollTo(0,0);}drawAll();
+  const rank=k=>{const q=$('#'+k);return q?MAINS.indexOf(q.dataset.main||k)*10+(q.dataset.main?1+FISH[MAINS.indexOf(q.dataset.main)][3].findIndex(e=>e[0]===k):0):0;};fbIdx=mi;if(push&&lastId&&lastId!==id)slideIn($('#'+id),Math.sign(rank(id)-rank(lastId)));lastId=id;save();fish(!push);}
+function showExt(){document.body.classList.toggle('no-ext',!S.ext);$('#ext-on').checked=S.ext;}
+const EVO=[['道耳頓','#concl-thomson figure:first-child svg','concl-dalton','提出','物質由原子組成，原子不可分割','','','電從哪裡來'],
+  ['湯姆森','#concl-thomson figure:last-child svg','concl-thomson','保留','物質由原子組成','修改','原子可以再分割，裡面有電子','正電怎麼分布'],
+  ['拉塞福','#concl-rutherford figure:last-child svg','concl-rutherford','保留','原子裡有帶負電的電子','修改','正電集中在原子核，不是均勻散開','氦的核電荷數是 2，質量為什麼約是質子的 4 倍'],
+  ['查兌克','#concl-chadwick figure:last-child svg','concl-chadwick','保留','正電與質量集中在原子核','修改','原子核可以再分成質子和中子','電子在核外怎麼分布'],
+  ['波耳','#concl-bohr figure:last-child svg','concl-bohr','保留','電子在原子核外','修改','電子只能在固定的軌道，具有一系列特定的能量值','為什麼只有這些軌道'],
+  ['軌域','#concl-orbital figure:last-child svg','concl-orbital','保留','電子受原子核束縛時，只能具有一系列特定的能量值','修改','電子沒有固定的路徑，只有出現的機率','多個電子怎麼互相影響']];
+function evo(){$('#evo-in').innerHTML=EVO.filter((e,i)=>S.ext||i<4).map(e=>S.seen.includes(e[2])?'<div>'+$(e[1]).outerHTML+'<h4>'+e[0]+'</h4><p><b>'+e[3]+'</b>'+e[4]+'</p>'+(e[5]?'<p><b>'+e[5]+'</b>'+e[6]+'</p>':'')+'<p><b>還不知道</b>'+e[7]+'</p></div>':'<div class="lock"><h4>'+e[0]+'</h4>看過這一站的結論後出現</div>').join('');}
+EVO.forEach(e=>$('#'+e[2]).addEventListener('toggle',ev=>{if(ev.target.id===e[2]&&ev.target.open&&!S.seen.includes(e[2])){S.seen.push(e[2]);save();evo();}}));
+const MAINS=['dalton','ray','thomson','rutherford','chadwick','bohr','orbital'];
+function cur(){return $$('main>section').find(s=>!s.hidden);}
+function setInfo(on){document.body.classList.toggle('info',on);const b=$('#st-info');b.setAttribute('aria-pressed',String(on));b.textContent=on?'回到操作':'說明與結論';window.scrollTo(0,0);drawAll();}
+function setStage(on){if(stage===on)return;stage=on;setInfo(false);document.body.classList.toggle('stage',on);window.scrollTo(0,0);if(!on)fish(true);
+  try{if(on&&document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{});else if(!on&&document.fullscreenElement)document.exitFullscreen().catch(()=>{});}catch(e){}
+  drawAll();}
+const hop=n=>{const c=cur(),i=MAINS.indexOf(c.dataset.main||c.id)+n;if(MAINS[i]&&(S.ext||i<5))tab(MAINS[i],true);};
+$$('main>section').forEach(s=>s.classList.toggle('haslab',!!s.querySelector('.lab')));
+$('#fb-prev').onclick=()=>hop(-1);$('#fb-next').onclick=()=>hop(1);
+$('#fb-mini').onclick=()=>{S.fbMini=!S.fbMini;save();fish();};
+$('#fb').addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();hop(e.key==='ArrowRight'?1:-1);$('#fm'+fbIdx).focus({preventScroll:true});}});
+$('#stage-on').onclick=()=>setStage(true);$('#stage-off').onclick=()=>setStage(false);$('#st-info').onclick=()=>setInfo(!document.body.classList.contains('info'));$('#st-prev').onclick=()=>hop(-1);$('#st-next').onclick=()=>hop(1);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')setStage(false);});
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)setStage(false);else drawAll();});
+function refresh(){zoom=+S.view;evo();showExt();segs();psUI();tables();DRAW.exp();DRAW.rexp();DRAW.cexp();DRAW.bexp();DRAW.oexp();$('#orbit-on').checked=S.ring;$('#same-on').checked=S.same;}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.tab)tab(d.tab,true);
+  else if(d.shoot)pump(hits.length>=20000?0:+d.shoot,shoot,drawWave);
+  else if(d.find)pump(found.length>=20000?0:+d.find,()=>found.push(sample('1s',ANG.s)),drawFind);
+  else if(d.go){tab('dalton',true);const t=$('#'+d.go);t.open=true;t.scrollIntoView();}
+  else if(d.v!=null&&b.parentNode.dataset.seg){const s=b.parentNode.dataset.seg;if(s==='rexp'&&job)stopGold();S[s]=d.v;save();segs();DRAW[s]();if(s==='rexp'||s==='gmod')frame23();}
+  else if(d.wipe){S[d.wipe]=[];save();tables();if(d.wipe==='jumps')unjump();}
+});
+$('#ray-rec').onclick=()=>rec('recR',[['1','1/100','1/10⁴','1/10⁶'][+S.vac],S.obs==='1'?'十字':'無',S.mag==='0'?'無':S.mag+' 在前',rayObs()]);
+const setB=v=>{S.b1=Math.max(0,Math.min(100,v));save();drawE1();};
+$('#b1').oninput=e=>setB(+e.target.value);$('#b1-dec').onclick=()=>setB(S.b1-2);$('#b1-inc').onclick=()=>setB(S.b1+2);
+$('#e1-rec').onclick=()=>{const r=e1();rec('rec1',[S.b1,r.d.toFixed(0)+'°',r.q?'負電 '+r.q:'0']);};
+const setV=v=>{S.v2=Math.max(0,Math.min(225,v));save();drawE2();};
+$('#v2').oninput=e=>setV(+e.target.value);$('#v2-dec').onclick=()=>setV(S.v2-25);$('#v2-inc').onclick=()=>setV(S.v2+25);
+$('#e2-rec').onclick=()=>{const y=e2();rec('rec2',['AB'[+S.hv],S.pol==='1'?'正極':'負極',S.v2+' V',mm(y)]);};
+$('#e2-keep').onclick=()=>{S.ghost=S.ghost?null:{hv:S.hv,pol:S.pol,v2:S.v2};save();drawE2();};
+$('#e3-run').onclick=()=>{const i=matNo();if(i<0)return;if(!S.done3.includes(i))S.done3.push(i);save();drawE3();};
+$('#e3-clear').onclick=()=>{S.done3=[];save();drawE3();};
+$('#prediction').oninput=e=>{S.guess=+e.target.value;drawGold();save();};
+$('#lock23').onclick=()=>{S.locked=true;drawGold();frame23();save();};
+$('#g-1k').onclick=()=>fire(1000);$('#g-10k').onclick=()=>fire(10000);$('#g-100k').onclick=()=>fire(100000);
+$('#g-go').onclick=()=>{if(job){stopGold();drawGold();}else if(S.pending)fire(S.pending);};
+$('#replay23').onclick=()=>{S.review=!S.review;save();drawGold();};
+$('#advance23').onclick=()=>{if(S.gmod==='T'){S.gmod='R';save();segs();drawGold();frame23();}else phase23(2);};
+$('#newGold').onclick=()=>{ // 只重做金箔這一站
+  stopGold();cancelAnimationFrame(zid);zoom=0;const f=fresh();
+  for(const q of ['locked','guess','gmod','gT','gR','shots','pending','review','first','pr','aim','pin','view','recA','recN','deg','nd'])S[q]=f[q];
+  S.seen=S.seen.filter(v=>v!=='concl-rutherford');$$('#rutherford details').forEach(d=>d.open=false);evo();tables();phase23(1);
+};
+$('#pin23').onclick=()=>{S.pin=S.pin?null:[S.aim,RS[S.pr]];drawAim();save();};
+$('#toCheck').onclick=()=>phase23(3);$('#revisit23').onclick=()=>phase23(2);
+$('#reveal23').onclick=()=>{$('#concl-rutherford').open=true;$('#concl-rutherford').scrollIntoView({block:'start'});};
+$('#concl-rutherford').addEventListener('toggle',timeline23);
+$('#g-clear').onclick=clearShots;
+function slider(id,key,min,max,step,draw){const el=$('#'+id),set=v=>{S[key]=Math.round(Math.max(min,Math.min(max,v))*100)/100;save();draw();};el.oninput=e=>set(+e.target.value);const b=id==='mass'?'m':id;$('#'+b+'-dec').onclick=()=>set(S[key]-step);$('#'+b+'-inc').onclick=()=>set(S[key]+step);}
+{const box=$('#aim'),set=v=>{S.aim=Math.max(0,Math.min(200,Math.round(v/5)*5));save();drawAim();},at=e=>{const q=box.getBoundingClientRect();set(200*(1-(e.clientY-q.top-22)/(q.height-44)));};
+  box.onpointerdown=e=>{e.preventDefault();box.focus({preventScroll:true});try{box.setPointerCapture(e.pointerId);}catch(x){}box.dataset.on='1';at(e);};
+  box.onpointermove=e=>{if(box.dataset.on)at(e);};box.onpointerup=box.onpointercancel=()=>{delete box.dataset.on;};
+  box.onkeydown=e=>{const d={ArrowUp:5,ArrowRight:5,ArrowDown:-5,ArrowLeft:-5,PageUp:25,PageDown:-25}[e.key];if(d)set(S.aim+d);else if(e.key==='Home')set(0);else if(e.key==='End')set(200);else return;e.preventDefault();};
+  $('#aim-inc').onclick=()=>set(S.aim+5);$('#aim-dec').onclick=()=>set(S.aim-5);}
+slider('pr','pr',0,14,1,drawAim);
+{const c=$('#c-ang'),loc=e=>{const b=c.getBoundingClientRect(),f=angGeo.W/b.width;return [(e.clientX-b.left)*f-angGeo.cx,angGeo.cy-(e.clientY-b.top)*f];},near=e=>{if(!angGeo)return false;const [x,y]=loc(e),q=Math.hypot(x,y);return y>-30&&q>angGeo.R-40&&q<angGeo.R+56;},
+  go=e=>{const [x,y]=loc(e);let d=Math.atan2(y,x)/D2R;if(d<-90)d+=360;setDeg(d);};
+  c.addEventListener('touchstart',e=>{if(near(e.touches[0]))e.preventDefault();},{passive:false}); // 只有按在圓弧上才攔住捲動
+  c.onpointerdown=e=>{if(!near(e))return;angDrag=true;try{c.setPointerCapture(e.pointerId);}catch(x){}go(e);drawAng();};
+  c.onpointermove=e=>{if(angDrag)go(e);else c.style.cursor=near(e)?'grab':'default';};
+  c.onpointerup=c.onpointercancel=()=>{if(angDrag){angDrag=false;save();drawAng();}};
+  c.onkeydown=e=>{const u=e.key==='ArrowUp'||e.key==='ArrowRight',n=e.key==='ArrowDown'||e.key==='ArrowLeft';if(!u&&!n&&e.key!=='Home'&&e.key!=='End')return;e.preventDefault();const q=GM.map(x=>x[0]);setDeg(e.key==='Home'?15:e.key==='End'?150:u?(q.find(x=>x>S.deg)||150):(q.filter(x=>x<S.deg).pop()||15));save();};
+  $('#nd-on').onchange=e=>{S.nd=e.target.checked;save();drawAng();};}
+{const c=$('#c-ray3');let p=null;c.onpointerdown=e=>{cancelAnimationFrame(camId);p=[e.clientX,e.clientY];try{c.setPointerCapture(e.pointerId);}catch(x){}};c.onpointermove=e=>{if(!p)return;cam=[cam[0]+(e.clientX-p[0])*.01,Math.max(-.6,Math.min(Math.PI/2,cam[1]+(e.clientY-p[1])*.01))];p=[e.clientX,e.clientY];drawRay3();};c.onpointerup=c.onpointercancel=()=>{p=null;};
+  $('#ray3-on').onchange=e=>setRay3(e.target.checked);$$('[data-cam]').forEach(b=>b.onclick=()=>camTo(+b.dataset.cam));}
+if(!calm.matches)setInterval(tickAng,120);
+slider('mass','mass',.2,4,.05,drawMass);
+$('#a-rec').onclick=()=>rec('recA',[fm(RS[S.pr]),S.aim+' fm',deg(angle(S.aim,RS[S.pr]))]);
+$('#n-rec').onclick=()=>{const e=gmAt();if(e)rec('recN',[e[0]+'°',e[1].toLocaleString('en-US')]);};
+$('#h-rec').onclick=()=>rec('recH',HG[+S.hgas].slice(0,2));
+$('#s-rec').onclick=()=>rec('recB',[S.be==='1'?'放':'不放',['無','鉛板','石蠟'][+S.shield],beObs()]);
+$('#m-show').onclick=()=>{S.mshow=!S.mshow;save();drawMass();tables();};
+$('#m-rec').onclick=()=>rec('recM',[S.mass.toFixed(2),vN().toFixed(1)]);
+$('#ext-on').onchange=e=>{S.ext=e.target.checked;save();showExt();evo();fbPos=null;const c=[...$$('main>section')].find(s=>!s.hidden);if(c)tab(c.id,!!(c.dataset.main||c.dataset.adv));};
+$('#l-rec').onclick=()=>rec('recL',[LAMP[+S.lamp][0],lampObs()]);
+$('#z-rec').onclick=()=>{const q=TEST[+S.atom];rec('recZ',[q[0],q[2].length+' 條',match(q)+' 條']);};
+$('#j-go').onclick=()=>{S.jumped=true;rec('jumps',[+S.n1,+S.n2]);drawJump();};
+$('#w-clear').onclick=()=>{stopPump();hits=[];drawWave();};$('#f-clear').onclick=()=>{stopPump();found=[];drawFind();};
+$('#orbit-on').onchange=e=>{S.ring=e.target.checked;save();drawFind();};$('#same-on').onchange=e=>{S.same=e.target.checked;save();drawOrb();};
+$('#o-l').onclick=()=>{rotA-=.3;drawOrb();};$('#o-r').onclick=()=>{rotA+=.3;drawOrb();};
+{const c=$('#c-orb');let p=null;c.onpointerdown=e=>{p=[e.clientX,e.clientY];try{c.setPointerCapture(e.pointerId);}catch(x){}};c.onpointermove=e=>{if(!p)return;rotA+=(e.clientX-p[0])*.01;rotB=Math.max(-1.5,Math.min(1.5,rotB+(e.clientY-p[1])*.01));p=[e.clientX,e.clientY];drawOrb();};c.onpointerup=c.onpointercancel=()=>{p=null;};}
+$('#reset').onclick=()=>{stopGold();stopPump();hits=[];found=[];zoom=0;const x=S.ext;S=fresh();S.ext=x;setRay3(false);Object.keys(PS).forEach(k=>psSet(k,false));PS.gl.cut=0;cam=CAMS[0].slice();fbPos=null;save();$$('details').forEach(d=>d.open=false);refresh();tab('dalton',true);};
+let rz;window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(stage&&innerWidth<900)setStage(false);drawAll();fish(true);},80);});
+window.addEventListener('hashchange',()=>tab(location.hash.slice(1)));
+refresh();tab(location.hash.slice(1));
+})();
+</script>
+</body>
+</html>
