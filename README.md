@@ -20,6 +20,7 @@
 | `mass_vs_weight.html` | 質量與重量 | — |
 | `matter_hub.html` | 第六章物質的基本結構學習站 | `matterhub-` |
 | `matter_lab.html` | 第六章物質的基本結構互動 | `matterlab-` |
+| `atom_history.html` | 6-3 原子的證據（科學史實驗） | `atomhist-` |
 | `mole_hub.html` | 粒子觀與莫耳 | — |
 | `optics_lab.html` | 光的探究實驗室 | `optics-`、`optlab-` |
 | `optics_lens_3d.html` | 凸透鏡成像 2D／3D | — |
